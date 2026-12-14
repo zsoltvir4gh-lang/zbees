@@ -57,7 +57,7 @@ jobs:
           sed -i 's#<application#<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application#' $M
           grep -n "REQUEST_INSTALL\|fileprovider\|screenOrientation" $M
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" app/build.gradle
-          sed -i "s/versionName \"1.0\"/versionName \"0.7.${{ github.run_number }}\"/" app/build.gradle
+          V=$(awk "BEGIN{printf \"%.2f\", 0.70+${{ github.run_number }}/100}"); sed -i "s/versionName \"1.0\"/versionName \"$V\"/" app/build.gradle
           grep -n "version" app/build.gradle
 
       - name: Build APK
@@ -69,6 +69,11 @@ jobs:
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../../zbees.apk
 
+      - name: Release notes
+        run: |
+          V=$(awk "BEGIN{printf \"%.2f\", 0.70+${{ github.run_number }}/100}")
+          { echo "build=${{ github.run_number }}"; echo "Zbees v$V béta (${{ github.sha }}). Tesztelésre."; } > beta.txt
+
       - uses: actions/upload-artifact@v4
         with:
           name: zbees-apk
@@ -79,9 +84,7 @@ jobs:
         with:
           tag_name: apk-beta
           name: Zbees APK – béta (teszt)
-          body: |
-            build=${{ github.run_number }}
-            Béta build v0.7.${{ github.run_number }} (${{ github.sha }}). Tesztelésre.
+          body_path: beta.txt
           files: zbees.apk
           prerelease: true
           make_latest: false

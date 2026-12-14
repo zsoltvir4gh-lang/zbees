@@ -126,6 +126,7 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
   <h2 id="mT"></h2>
   <div class="stats" id="mS"></div>
   <button class="btn" id="mA"></button>
+  <input id="mIn" autocomplete="off" autocapitalize="characters" style="display:none;font:800 20px Nunito;text-align:center;padding:12px;border-radius:12px;border:0;width:220px;letter-spacing:2px">
   <button class="btn sec" id="mB"></button>
 </div>
 
@@ -175,7 +176,7 @@ hu:{play:'Játék',apk:'Android app letöltése',shop:'Bolt',help:'Hogyan játss
  hive:'Kas',bees:'méh',power:'Erő',queenN:'DARÁZSKIRÁLYNŐ',miniN:'ZOMBIDARÁZS',
  team:'Csapat',dmg:'Sebzés',shots:'Lövés',pierce:'Átütés',cannon:'Ágyú',
  pause:'Szünet',resume:'Folytatás',quit:'Kilépés a menübe',
- testMode:'TESZT MÓD (béta)',newVer:'Új verzió érhető el',yourVer:'A te verziód',updInfo:'A letöltés az értesítési sávban látszik, a végén magától feljön a telepítés. A mentésed megmarad.',update:'Frissítés',later:'Később',latest:'ez a legfrissebb',checkFail:'Nem sikerült ellenőrizni (nincs net?)',
+ testMode:'ADMIN · béta',adCode:'Admin kód',adOff:'Kilépsz az admin módból?',adWrong:'Hibás kód',adOn:'Admin mód bekapcsolva',adLeave:'Kilépés',newVer:'Új verzió érhető el',yourVer:'A te verziód',updInfo:'A letöltés az értesítési sávban látszik, a végén magától feljön a telepítés. A mentésed megmarad.',update:'Frissítés',later:'Később',latest:'ez a legfrissebb',checkFail:'Nem sikerült ellenőrizni (nincs net?)',
  permT:'Engedély kell',permS:'A frissítéshez engedélyezd a beállításokban, hogy a Zbees alkalmazást telepíthessen, aztán gyere vissza.',permOpen:'Beállítások megnyitása',dl:'Letöltés…',dlFail:'A letöltés nem sikerült, próbáld újra később.',beta:'béta'},
 en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLvl:'Choose a level',back:'Back',
  help1:'Swipe left and right, the beekeeper shoots on his own.',
@@ -196,7 +197,7 @@ en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLv
  hive:'Hive',bees:'bees',power:'Power',queenN:'WASP QUEEN',miniN:'ZOMBIE WASP',
  team:'Team',dmg:'Damage',shots:'Shots',pierce:'Pierce',cannon:'Cannon',
  pause:'Paused',resume:'Resume',quit:'Quit to menu',
- testMode:'TEST MODE (beta)',newVer:'New version available',yourVer:'Your version',updInfo:'The download shows in the notification bar, then the installer opens by itself. Your progress is kept.',update:'Update',later:'Later',latest:'up to date',checkFail:"Couldn't check (no internet?)",
+ testMode:'ADMIN · beta',adCode:'Admin code',adOff:'Leave admin mode?',adWrong:'Wrong code',adOn:'Admin mode on',adLeave:'Leave',newVer:'New version available',yourVer:'Your version',updInfo:'The download shows in the notification bar, then the installer opens by itself. Your progress is kept.',update:'Update',later:'Later',latest:'up to date',checkFail:"Couldn't check (no internet?)",
  permT:'Permission needed',permS:'To update, allow Zbees to install apps in the settings, then come back.',permOpen:'Open settings',dl:'Downloading…',dlFail:'Download failed, try again later.',beta:'beta'},
 de:{play:'Spielen',apk:'Android-App herunterladen',shop:'Shop',help:'Spielanleitung',pickLvl:'Level wählen',back:'Zurück',
  help1:'Wische nach links und rechts, der Imker schießt von selbst.',
@@ -217,7 +218,7 @@ de:{play:'Spielen',apk:'Android-App herunterladen',shop:'Shop',help:'Spielanleit
  hive:'Stock',bees:'Bienen',power:'Stärke',queenN:'WESPENKÖNIGIN',miniN:'ZOMBIEWESPE',
  team:'Team',dmg:'Schaden',shots:'Schüsse',pierce:'Durchschlag',cannon:'Kanone',
  pause:'Pause',resume:'Weiter',quit:'Zum Menü',
- testMode:'TESTMODUS (Beta)',newVer:'Neue Version verfügbar',yourVer:'Deine Version',updInfo:'Der Download erscheint in der Benachrichtigungsleiste, danach startet die Installation von selbst. Dein Spielstand bleibt erhalten.',update:'Aktualisieren',later:'Später',latest:'aktuell',checkFail:'Prüfung fehlgeschlagen (kein Internet?)',
+ testMode:'ADMIN · Beta',adCode:'Admin-Code',adOff:'Admin-Modus verlassen?',adWrong:'Falscher Code',adOn:'Admin-Modus an',adLeave:'Verlassen',newVer:'Neue Version verfügbar',yourVer:'Deine Version',updInfo:'Der Download erscheint in der Benachrichtigungsleiste, danach startet die Installation von selbst. Dein Spielstand bleibt erhalten.',update:'Aktualisieren',later:'Später',latest:'aktuell',checkFail:'Prüfung fehlgeschlagen (kein Internet?)',
  permT:'Berechtigung nötig',permS:'Erlaube Zbees in den Einstellungen, Apps zu installieren, und komm dann zurück.',permOpen:'Einstellungen öffnen',dl:'Wird heruntergeladen…',dlFail:'Download fehlgeschlagen, versuch es später erneut.',beta:'Beta'}};
 let LANGBIND;
 const navL=((navigator.language||'en').slice(0,2)).toLowerCase();
@@ -648,6 +649,7 @@ function modal(t,s,a,fa,b,fb){
   $('mT').textContent=t;$('mS').innerHTML=s;
   $('mA').textContent=a;$('mA').onclick=fa;
   $('mB').style.display=b?'':'none';if(b){$('mB').textContent=b;$('mB').onclick=fb}
+  $('mIn').style.display='none';
   show('modal');
 }
 const toMenu=()=>{clearLevel();g=null;decals=[];refreshMenu();show('menu');state='menu'};
@@ -1051,17 +1053,18 @@ function loop(now){
 }
 applyTheme(0);refreshMenu();
 /* ---------- app version, download, updates ---------- */
-const BUILD=parseInt('__BUILD__')||0,REPO='zsoltvir4gh-lang/zbees';
+const BUILD=parseInt('__BUILD__')||0,REPO='zsoltvir4gh-lang/zbees',ADMIN_H='491250c6fa9106e3da98625de3132be5f3bea4046d1b9c33f8b4d1f9541b10bd';
+const VER=b=>(0.70+b/100).toFixed(2);
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const APK=tag=>`https://github.com/${REPO}/releases/download/${tag}/zbees.apk`;
-function verText(){$('ver').textContent=NATIVE?`v0.7.${BUILD}`+(save.beta?' · '+L.testMode:''):'v0.7 · web'}
+function verText(){$('ver').textContent=NATIVE?`v${VER(BUILD)}`+(save.beta?' · '+L.testMode:''):'web'}
 verText();
 if(!NATIVE){$('bApk').style.display='';$('bApk').onclick=()=>{location.href=APK('apk-latest')}}
 let pendingUpd=null;
 function showUpd(){
   if(!pendingUpd||state!=='menu'||!$('menu').classList.contains('on'))return;
   const u=pendingUpd;pendingUpd=null;
-  modal(L.newVer,`v0.7.${u.b}${save.beta?' ('+L.beta+')':''}<br>${L.yourVer}: v0.7.${BUILD}<br><br>${L.updInfo}`,
+  modal(L.newVer,`v${VER(u.b)}${save.beta?' ('+L.beta+')':''}<br>${L.yourVer}: v${VER(BUILD)}<br><br>${L.updInfo}`,
     L.update,()=>{show('menu');doUpdate(u)},L.later,()=>show('menu'));
 }
 async function doUpdate(u){
@@ -1071,7 +1074,7 @@ async function doUpdate(u){
     const c=await U.canInstall();
     if(!c.ok){pendingUpd=u;modal(L.permT,L.permS,L.permOpen,async()=>{show('menu');await U.openInstallSettings()},L.later,()=>{pendingUpd=null;show('menu')});return}
     $('ver').textContent=L.dl;
-    await U.download({url:u.url,title:'Zbees v0.7.'+u.b});
+    await U.download({url:u.url,title:'Zbees v'+VER(u.b)});
   }catch(e){location.href=u.url}
 }
 async function checkUpdate(manual){
@@ -1082,14 +1085,23 @@ async function checkUpdate(manual){
     const d=await r.json(),m=/build=(\d+)/.exec(d.body||''),nb=m?+m[1]:0;
     const a=(d.assets||[]).find(x=>x.name==='zbees.apk');
     if(nb>BUILD){pendingUpd={b:nb,url:a?a.browser_download_url:APK(tag)};showUpd()}
-    else if(manual){$('ver').textContent=`v0.7.${BUILD} · ${L.latest}`;setTimeout(verText,2500)}
+    else if(manual){$('ver').textContent=`v${VER(BUILD)} · ${L.latest}`;setTimeout(verText,2500)}
   }catch(e){if(manual){$('ver').textContent=L.checkFail;setTimeout(verText,2500)}}
 }
 let verTaps=[];
 $('ver').onclick=()=>{
   if(!NATIVE)return;
   const now=Date.now();verTaps=verTaps.filter(t=>now-t<3000);verTaps.push(now);
-  if(verTaps.length>=5){verTaps=[];save.beta=!save.beta;persist();verText();checkUpdate(true)}
+  if(verTaps.length>=5){verTaps=[];
+    if(save.beta){modal(L.adOff,'',L.adLeave,()=>{save.beta=false;persist();verText();show('menu');checkUpdate(true)},L.later,()=>show('menu'));return}
+    modal(L.adCode,'','OK',async()=>{
+      const v=$('mIn').value.trim().toUpperCase();let hx='';
+      try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));hx=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){}
+      if(hx===ADMIN_H){save.beta=true;persist();verText();show('menu');$('ver').textContent=L.adOn;setTimeout(verText,2500);checkUpdate(true)}
+      else{$('mS').textContent=L.adWrong;$('mIn').value=''}
+    },L.later,()=>show('menu'));
+    $('mIn').value='';$('mIn').style.display='';setTimeout(()=>$('mIn').focus(),100);
+  }
 };
 setTimeout(()=>checkUpdate(false),1500);
 try{const U=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Updater;if(U)U.addListener('done',ev=>{if(!ev.ok){$('ver').textContent=L.dlFail;setTimeout(verText,4000)}else verText()})}catch(e){}
