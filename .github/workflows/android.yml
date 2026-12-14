@@ -58,6 +58,7 @@ jobs:
           grep -n "REQUEST_INSTALL\|fileprovider\|screenOrientation" $M
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" app/build.gradle
           V=$(awk "BEGIN{printf \"%.2f\", 0.70+${{ github.run_number }}/100}"); sed -i "s/versionName \"1.0\"/versionName \"$V\"/" app/build.gradle
+          perl -0pi -e 's/android \{/android {\n    signingConfigs {\n        debug {\n            storeFile file("..\/..\/..\/android-keys\/debug.keystore")\n            storePassword "android"\n            keyAlias "androiddebugkey"\n            keyPassword "android"\n        }\n    }/' app/build.gradle
           grep -n "version" app/build.gradle
 
       - name: Build APK
@@ -68,6 +69,8 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
           cp app/build/outputs/apk/debug/app-debug.apk ../../zbees.apk
+          keytool -printcert -jarfile ../../zbees.apk | grep -E 'Owner|SHA256'
+          keytool -printcert -jarfile ../../zbees.apk | grep -q 'CN=Zbees Test'
 
       - name: Release notes
         run: |
