@@ -693,10 +693,11 @@ function spawnBee(kind,x,y){
 function swarm(dt){
   if(g.phase!=='wave'||g.waveLeft<=0)return;
   g.waveT+=dt;
-  if((g.swarmT-=dt)>0)return;g.swarmT=0.3;
+  if((g.swarmT-=dt)>0)return;
+  const iv=R(1.4,2.6);g.swarmT=iv;
   const rate=LV[g.lvl-1].rate*(0.6+0.25*g.wave)+g.waveT*0.12;
-  let n=rate*0.3;n=Math.floor(n)+(Math.random()<n%1?1:0);
-  for(let i=0;i<n&&g.waveLeft>0&&g.bees.length<MAXB-30;i++){g.waveLeft--;g.spawned++;const e=spawnBee(Math.random()<0.15+g.lvl*0.03?'fast':'bee',R(170,190),hiveLY()+R(0,12));e.tx=R(132,228);g.hiveP=0.25}
+  const n=Math.max(3,Math.round(rate*iv*R(0.8,1.25))),cx=R(150,210),spd=R(1.15,1.55);
+  for(let i=0;i<n&&g.waveLeft>0&&g.bees.length<MAXB-30;i++){g.waveLeft--;g.spawned++;const e=spawnBee(Math.random()<0.15+g.lvl*0.03?'fast':'bee',R(170,190),hiveLY()+R(0,30)+i*3);e.tx=cl(cx+R(-30,30),132,228);e.sp*=spd;g.hiveP=0.3}
 }
 function newBlock(side,slot,y){
   const k=g.blkN[side]++,lv=1+(g.lvl-1)*0.6;let bk;
@@ -858,8 +859,13 @@ function update(dt){
   for(const e of g.bees){
     if(e.dead)continue;e.flash=Math.max(0,e.flash-dt);
     if(e.y<-60){e.y+=(e.r>20?220:260+e.sp*2)*dt;if(e.tx!==undefined)e.x+=(e.tx-e.x)*Math.min(1,dt*0.9);continue}
-    if(e.kind==='queen'){if(e.y<210)e.y+=e.sp*dt;e.x=180+Math.sin(g.t*0.7)*40}
-    else if(e.kind==='mini'){if(e.y<160)e.y+=e.sp*dt;e.x=180+Math.sin(g.t*1.1+e.ph)*34}
+    if(e.kind==='queen'||e.kind==='mini'){
+      const q=e.kind==='queen';
+      if(e.kb>0){const d=Math.min(e.kb,320*dt);e.y-=d;e.kb-=d}
+      else e.y+=(e.y<120?70:(q?5:8)*(1+g.lvl*0.12))*dt;
+      e.x=180+Math.sin(g.t*(q?0.7:1.1)+e.ph)*(q?40:34);
+      if(!(e.kb>0)&&e.y>PY-40-e.r*0.4){hitTeam();e.kb=220;shake=Math.max(shake,0.8);burst(e.x,PY-40,'#ff8a2a',30,7)}
+    }
     else{
       e.y+=e.sp*dt;e.x+=Math.sin(g.t*3+e.ph)*12*dt;
       if(e.y>LH*0.45){const d=tgt-e.x;e.x+=Math.sign(d)*Math.min(Math.abs(d),22*dt)}
@@ -1098,8 +1104,8 @@ function setupWasp(gltf,queen){
   const clip=gltf.animations.find(a=>a.name.indexOf('Flying')>=0)||gltf.animations[0];mixer.clipAction(clip).play();
   const bb=new T.Box3().setFromObject(root),sz=bb.getSize(new T.Vector3()),ctr=bb.getCenter(new T.Vector3()),s=2.4/Math.max(sz.x,sz.z);
   const pivot=new T.Group(),inner=new T.Group();root.position.set(-ctr.x*s,-ctr.y*s,-ctr.z*s);root.scale.setScalar(s);inner.add(root);inner.rotation.y=-PI/2;pivot.add(inner);
-  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;const m=o.material.clone();m.color=srgb(m.color);if(queen&&/Orange|Yellow/.test(m.name))m.color.multiplyScalar(0.8).lerp(new T.Color('#9a2a60'),0.35);m.emissive=new T.Color(m.name==='LightBlue'?'#203040':'#000');o.material=m}});
-  if(queen){const cr=new T.Mesh(MG([P(Cyl(0.36,0.42,0.22,10),'#ffd84a'),...[0,1,2,3,4].map(i=>{const a=i/5*PI*2;return P(Cone(0.08,0.26,5),'#ffd84a',M4(Math.cos(a)*0.34,0.22,Math.sin(a)*0.34))})]),metalMat);cr.position.set(0,0.7,0.85);pivot.add(cr)}
+  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;const m=o.material.clone();m.color=srgb(m.color);if(queen&&/Orange/.test(m.name))m.color.lerp(new T.Color('#b0203a'),0.45);m.emissive=new T.Color(m.name==='LightBlue'?'#203040':'#000');o.material=m}});
+  if(queen){const cr=new T.Mesh(MG([P(Cyl(0.36,0.42,0.22,10),'#ffd84a'),...[0,1,2,3,4].map(i=>{const a=i/5*PI*2;return P(Cone(0.09,0.32,5),'#ffd84a',M4(Math.cos(a)*0.34,0.25,Math.sin(a)*0.34))}),...[0,1,2,3,4].map(i=>{const a=(i+0.5)/5*PI*2;return P(Sph(0.06,6,5),'#ff2a6a',M4(Math.cos(a)*0.4,0.02,Math.sin(a)*0.4))})]),new T.MeshStandardMaterial({vertexColors:true,metalness:0.8,roughness:0.25,emissive:'#5a3a00',emissiveIntensity:0.6}));pivot.updateMatrixWorld(true);const hb=new T.Box3().setFromObject(inner);cr.scale.setScalar(0.62);cr.position.set(0,hb.min.y+(hb.max.y-hb.min.y)*0.62,hb.max.z-0.38);pivot.add(cr);pivot.userData.crown=cr}
   return {pivot,mixer};
 }
 async function loadModels(){
