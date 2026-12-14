@@ -254,7 +254,7 @@ function persist(){try{localStorage.setItem('zbees_v1',JSON.stringify(save))}cat
 const skinCol=()=>(SKINS.find(s=>s.id===save.skin)||SKINS[0]).c;
 /* ================= languages ================= */
 const I18N={
-hu:{play:'Játék',apk:'Android app letöltése',shop:'Bolt',help:'Hogyan játssz?',pickLvl:'Válassz pályát',cdGo:"HARC!",bon:{"bDmg": "Sebzés +10%", "bRate": "Tűzgyorsaság +8%", "bPierce": "Átütés +1", "bCrit": "Kritikus +5%", "bHeal": "Erősítés"},spU:{"shield": "Pajzsos katona", "drone": "Drónpilóta"},shieldUp:"Pajzs!",blocked:"Hárítva!",warnT:"FIGYELEM!",warnS:"Boss közeledik",swarmIn:"A raj érkezik:",hats:"Sisakok",kfx:"Ölési effektek",flags:"Zászlók",none:"Nincs",enraged:'Feldühödött!',settings:"Beállítások",sfxL:"Hangeffektek",musL:"Zene",vibL:"Rezgés",gfxL:"Grafika",on:"Be",off:"Ki",gHi:"Magas",gLo:"Alacsony",gfxInfo:"Alacsony grafika: nincs ragyogás és árnyék – gyengébb telefonokra.",hsBtn:"Ranglista",tabLv:"Pályák",tabCamp:"Kampány",tabTot:"Összes pont",mine:"Saját",world:"Világ",soon:"Hamarosan! A felhős ranglista később érkezik.",nickT:"Add meg a beceneved",nickOk:"Mentés",pts:"Pont",bLives:"Életbónusz",bTeam:"Csapatbónusz",bClean:"Érintetlen bónusz",bTime:"Időbónusz",lvlScore:"Pálya pontszám",runScore:"Kampány összesen",newBest:"Új rekord!",noScores:"Még nincs eredmény.",reached:"Elért pálya",totalPts:"Összes szerzett pont",diffN:'Normál',diffH:'Nehéz',hardTag:'Nehéz',airN:'Légicsapás',mgN:'Harci helikopter',spReady:'Új fegyver: ',airGo:'Légicsapás!',mgGo:'Helikopter érkezik!',back:'Vissza',
+hu:{play:'Játék',apk:'Android app letöltése',shop:'Bolt',help:'Hogyan játssz?',pickLvl:'Válassz pályát',sigN:["Kettős fullánk-legyező!", "Jégeső!", "Méregfelhő!", "Homokörvény!", "Tűzgolyó-zápor!", "Buborékcsapda!", "Földrengető zuhanás!", "Lézerháló!", "Meteorzápor!", "Palotaőrök!"],trapped:"Csapdába estél!",guardsUp:"Az őrök védik!",guardsDown:"Pajzs leomlott!",cdGo:"HARC!",bon:{"bDmg": "Sebzés +10%", "bRate": "Tűzgyorsaság +8%", "bPierce": "Átütés +1", "bCrit": "Kritikus +5%", "bHeal": "Erősítés"},spU:{"shield": "Pajzsos katona", "drone": "Drónpilóta"},shieldUp:"Pajzs!",blocked:"Hárítva!",warnT:"FIGYELEM!",warnS:"Boss közeledik",swarmIn:"A raj érkezik:",hats:"Sisakok",kfx:"Ölési effektek",flags:"Zászlók",none:"Nincs",enraged:'Feldühödött!',settings:"Beállítások",sfxL:"Hangeffektek",musL:"Zene",vibL:"Rezgés",gfxL:"Grafika",on:"Be",off:"Ki",gHi:"Magas",gLo:"Alacsony",gfxInfo:"Alacsony grafika: nincs ragyogás és árnyék – gyengébb telefonokra.",hsBtn:"Ranglista",tabLv:"Pályák",tabCamp:"Kampány",tabTot:"Összes pont",mine:"Saját",world:"Világ",soon:"Hamarosan! A felhős ranglista később érkezik.",nickT:"Add meg a beceneved",nickOk:"Mentés",pts:"Pont",bLives:"Életbónusz",bTeam:"Csapatbónusz",bClean:"Érintetlen bónusz",bTime:"Időbónusz",lvlScore:"Pálya pontszám",runScore:"Kampány összesen",newBest:"Új rekord!",noScores:"Még nincs eredmény.",reached:"Elért pálya",totalPts:"Összes szerzett pont",diffN:'Normál',diffH:'Nehéz',hardTag:'Nehéz',airN:'Légicsapás',mgN:'Harci helikopter',spReady:'Új fegyver: ',airGo:'Légicsapás!',mgGo:'Helikopter érkezik!',back:'Vissza',
  help1:'Húzd az ujjad balra-jobbra, a méhész magától lő.',
  help2:'<b style="color:#7fe3ff">Jobb oldal:</b> mézblokkok segítő méhészekkel. Lődd szét őket, és megkapod az egységeket.',
  help3:'<b style="color:#d6a8ff">Bal oldal:</b> mézblokkok fegyverekkel. Szétlőve azonnal a tiéd a fejlesztés.',
@@ -264,7 +264,7 @@ hu:{play:'Játék',apk:'Android app letöltése',shop:'Bolt',help:'Hogyan játss
  themes:['Erdő','Hegyek','Mocsár','Sivatag','Vulkán','Korallzátony','Ősvadon','Neonváros','Holdbázis','Kaptárpalota'],
  weapons:{rate:'Gépfegyver',dmg:'Lőszeres láda',multi:'Sörétes',pierce:'Mesterlövész',turret:'Géppuskatorony',rocket:'Rakétavető',grenade:'Gránátvető',flame:'Lángszóró',tesla:'Tesla-tekercs',laser:'Lézerpuska'},
  lvl:n=>`${n}. pálya`,units:n=>`+${n} egység`,teamFull:'Csapat tele!',bonusDmg:'Sebzés +10%',waveN:n=>`${n}/3. hullám`,
- miniDown:n=>`Kisboss legyőzve! ${n}. hullám`,miniIn:n=>`Kisboss: ${n}!`,queenIn:n=>`${n}!`,miniNs:[['ZOMBIDARÁZS','ZOMBIFARKAS'],['JÉGPÓK','SARKI RÓKA'],['MOCSÁRI BÉKA','MOCSÁRI PIÓCA'],['HOMOKI KÍGYÓ','SIVATAGI RÁK'],['LÁNGPÓK','MAGMAKÍGYÓ'],['ZOMBICÁPA','GÖMBHAL'],['VELOCIRAPTOR','TRICERATOPSZ'],['HARCI DRÓN','HARCI ROBOT'],['ŰRLÉNY','ŰRBOGÁR'],['ARANY BIKA','ZOMBI T-REX']],queenNs:['DARÁZSKIRÁLYNŐ','JÉGKIRÁLYNŐ','MÉRGES KIRÁLYNŐ','HOMOKKIRÁLYNŐ','LÁVAKIRÁLYNŐ','KORALLKIRÁLYNŐ','ŐSKIRÁLYNŐ','KIBERKIRÁLYNŐ','CSILLAGKIRÁLYNŐ','ANYAKIRÁLYNŐ'],slowed:'Lelassítva!',queenDown:'A kas elpusztult!',
+ miniDown:n=>`Kisboss legyőzve! ${n}. hullám`,miniIn:n=>`Kisboss: ${n}!`,queenIn:n=>`${n}!`,miniNs:[['ZOMBIDARÁZS','ZOMBIFARKAS'],['JÉGPÓK','SARKI RÓKA'],['MOCSÁRI BÉKA','MOCSÁRI PIÓCA'],['HOMOKI KÍGYÓ','SIVATAGI RÁK'],['LÁNGPÓK','MAGMAKÍGYÓ'],['ZOMBICÁPA','GÖMBHAL'],['VELOCIRAPTOR','TRICERATOPSZ'],['HARCI DRÓN','HARCI ROBOT'],['ŰRLÉNY','ŰRBOGÁR'],['ARANY BIKA','ZOMBI T-REX']],queenNs:['DARÁZSKIRÁLYNŐ','JÉGDONGÓ KIRÁLY','MÉRGES DARÁZSANYA','HOMOKI LÓDARÁZS','LÁNGDONGÓ','KORALLKIRÁLYNŐ','ŐS-ÓRIÁSDARÁZS','KIBERMÉH','CSILLAGDARÁZS','MÉHCSÁSZÁRNŐ'],slowed:'Lelassítva!',queenDown:'A kas elpusztult!',
  rain:'Méreg-eső!',fan:'Fullánk-legyező!',summon:'Raj-hívás!',
  hitBoss:'Eltalált a boss!',caught:'Egy méh elkapott!',breach:'Áttörtek a méhek!',
  livesLeft:'Megmaradt életek',collected:'Gyűjtött érme',restartInfo:'A pálya újraindul, nulláról.',retry:'Újra',menu:'Menü',
@@ -275,7 +275,7 @@ hu:{play:'Játék',apk:'Android app letöltése',shop:'Bolt',help:'Hogyan játss
  pause:'Szünet',resume:'Folytatás',quit:'Kilépés a menübe',
  testMode:'ADMIN · béta',adCode:'Admin kód',adOff:'Kilépsz az admin módból?',adWrong:'Hibás kód',adOn:'Admin mód bekapcsolva',adLeave:'Kilépés',newVer:'Új verzió érhető el',yourVer:'A te verziód',updInfo:'A letöltés az értesítési sávban látszik, a végén magától feljön a telepítés. A mentésed megmarad.',update:'Frissítés',later:'Később',latest:'ez a legfrissebb',checkFail:'Nem sikerült ellenőrizni (nincs net?)',
  permT:'Engedély kell',permS:'A frissítéshez engedélyezd a beállításokban, hogy a Zbees alkalmazást telepíthessen, aztán gyere vissza.',permOpen:'Beállítások megnyitása',dl:'Letöltés…',dlFail:'A letöltés nem sikerült, próbáld újra később.',beta:'béta'},
-en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLvl:'Choose a level',cdGo:"FIGHT!",bon:{"bDmg": "Damage +10%", "bRate": "Fire rate +8%", "bPierce": "Pierce +1", "bCrit": "Critical +5%", "bHeal": "Reinforcements"},spU:{"shield": "Shield trooper", "drone": "Drone pilot"},shieldUp:"Shield!",blocked:"Blocked!",warnT:"WARNING!",warnS:"Boss approaching",swarmIn:"Swarm incoming:",hats:"Helmets",kfx:"Kill effects",flags:"Flags",none:"None",enraged:'Enraged!',settings:"Settings",sfxL:"Sound effects",musL:"Music",vibL:"Vibration",gfxL:"Graphics",on:"On",off:"Off",gHi:"High",gLo:"Low",gfxInfo:"Low graphics: no glow or shadows – for weaker phones.",hsBtn:"Leaderboard",tabLv:"Levels",tabCamp:"Campaign",tabTot:"Total points",mine:"Mine",world:"World",soon:"Coming soon! The online leaderboard will arrive later.",nickT:"Enter your nickname",nickOk:"Save",pts:"Points",bLives:"Lives bonus",bTeam:"Team bonus",bClean:"Flawless bonus",bTime:"Time bonus",lvlScore:"Level score",runScore:"Campaign total",newBest:"New record!",noScores:"No scores yet.",reached:"Level reached",totalPts:"Total points earned",diffN:'Normal',diffH:'Hard',hardTag:'Hard',airN:'Airstrike',mgN:'Gunship',spReady:'New weapon: ',airGo:'Airstrike!',mgGo:'Gunship inbound!',back:'Back',
+en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLvl:'Choose a level',sigN:["Double stinger fan!", "Hailstorm!", "Poison cloud!", "Sand tornado!", "Fireball barrage!", "Bubble trap!", "Earthquake slam!", "Laser grid!", "Meteor shower!", "Palace guards!"],trapped:"Trapped!",guardsUp:"Guards protect her!",guardsDown:"Shield down!",cdGo:"FIGHT!",bon:{"bDmg": "Damage +10%", "bRate": "Fire rate +8%", "bPierce": "Pierce +1", "bCrit": "Critical +5%", "bHeal": "Reinforcements"},spU:{"shield": "Shield trooper", "drone": "Drone pilot"},shieldUp:"Shield!",blocked:"Blocked!",warnT:"WARNING!",warnS:"Boss approaching",swarmIn:"Swarm incoming:",hats:"Helmets",kfx:"Kill effects",flags:"Flags",none:"None",enraged:'Enraged!',settings:"Settings",sfxL:"Sound effects",musL:"Music",vibL:"Vibration",gfxL:"Graphics",on:"On",off:"Off",gHi:"High",gLo:"Low",gfxInfo:"Low graphics: no glow or shadows – for weaker phones.",hsBtn:"Leaderboard",tabLv:"Levels",tabCamp:"Campaign",tabTot:"Total points",mine:"Mine",world:"World",soon:"Coming soon! The online leaderboard will arrive later.",nickT:"Enter your nickname",nickOk:"Save",pts:"Points",bLives:"Lives bonus",bTeam:"Team bonus",bClean:"Flawless bonus",bTime:"Time bonus",lvlScore:"Level score",runScore:"Campaign total",newBest:"New record!",noScores:"No scores yet.",reached:"Level reached",totalPts:"Total points earned",diffN:'Normal',diffH:'Hard',hardTag:'Hard',airN:'Airstrike',mgN:'Gunship',spReady:'New weapon: ',airGo:'Airstrike!',mgGo:'Gunship inbound!',back:'Back',
  help1:'Swipe left and right, the beekeeper shoots on his own.',
  help2:'<b style="color:#7fe3ff">Right:</b> honey blocks with helper beekeepers. Shoot them apart to get the units.',
  help3:'<b style="color:#d6a8ff">Left:</b> honey blocks with weapons. Break one and the upgrade is yours right away.',
@@ -285,7 +285,7 @@ en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLv
  themes:['Forest','Mountains','Swamp','Desert','Volcano','Coral Reef','Primal Jungle','Neon City','Moon Base','Hive Palace'],
  weapons:{rate:'Machine gun',dmg:'Ammo crate',multi:'Shotgun',pierce:'Sniper rifle',turret:'Sentry gun',rocket:'Rocket launcher',grenade:'Grenade launcher',flame:'Flamethrower',tesla:'Tesla coil',laser:'Laser rifle'},
  lvl:n=>`Level ${n}`,units:n=>`+${n} units`,teamFull:'Team full!',bonusDmg:'Damage +10%',waveN:n=>`Wave ${n}/3`,
- miniDown:n=>`Miniboss down! Wave ${n}`,miniIn:n=>`Miniboss: ${n}!`,queenIn:n=>`${n}!`,miniNs:[['ZOMBIE WASP','ZOMBIE WOLF'],['ICE SPIDER','ARCTIC FOX'],['SWAMP FROG','SWAMP LEECH'],['SAND SNAKE','DESERT CRAB'],['FLAME SPIDER','MAGMA SNAKE'],['ZOMBIE SHARK','PUFFERFISH'],['VELOCIRAPTOR','TRICERATOPS'],['COMBAT DRONE','BATTLE MECH'],['ALIEN','SPACE BEETLE'],['GOLDEN BULL','ZOMBIE T-REX']],queenNs:['WASP QUEEN','ICE QUEEN','VENOM QUEEN','SAND QUEEN','LAVA QUEEN','CORAL QUEEN','PRIMAL QUEEN','CYBER QUEEN','STAR QUEEN','MOTHER QUEEN'],slowed:'Slowed!',queenDown:'The hive is destroyed!',
+ miniDown:n=>`Miniboss down! Wave ${n}`,miniIn:n=>`Miniboss: ${n}!`,queenIn:n=>`${n}!`,miniNs:[['ZOMBIE WASP','ZOMBIE WOLF'],['ICE SPIDER','ARCTIC FOX'],['SWAMP FROG','SWAMP LEECH'],['SAND SNAKE','DESERT CRAB'],['FLAME SPIDER','MAGMA SNAKE'],['ZOMBIE SHARK','PUFFERFISH'],['VELOCIRAPTOR','TRICERATOPS'],['COMBAT DRONE','BATTLE MECH'],['ALIEN','SPACE BEETLE'],['GOLDEN BULL','ZOMBIE T-REX']],queenNs:['WASP QUEEN','FROST BUMBLE KING','VENOM WASP MOTHER','DESERT HORNET','FLAME BUMBLEBEE','CORAL QUEEN','PRIMAL TITAN WASP','CYBER BEE','STAR WASP','BEE EMPRESS'],slowed:'Slowed!',queenDown:'The hive is destroyed!',
  rain:'Poison rain!',fan:'Stinger fan!',summon:'Swarm call!',
  hitBoss:'Hit by the boss!',caught:'A bee got you!',breach:'The bees broke through!',
  livesLeft:'Lives left',collected:'Coins collected',restartInfo:'The level restarts from zero.',retry:'Retry',menu:'Menu',
@@ -296,7 +296,7 @@ en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLv
  pause:'Paused',resume:'Resume',quit:'Quit to menu',
  testMode:'ADMIN · beta',adCode:'Admin code',adOff:'Leave admin mode?',adWrong:'Wrong code',adOn:'Admin mode on',adLeave:'Leave',newVer:'New version available',yourVer:'Your version',updInfo:'The download shows in the notification bar, then the installer opens by itself. Your progress is kept.',update:'Update',later:'Later',latest:'up to date',checkFail:"Couldn't check (no internet?)",
  permT:'Permission needed',permS:'To update, allow Zbees to install apps in the settings, then come back.',permOpen:'Open settings',dl:'Downloading…',dlFail:'Download failed, try again later.',beta:'beta'},
-de:{play:'Spielen',apk:'Android-App herunterladen',shop:'Shop',help:'Spielanleitung',pickLvl:'Level wählen',cdGo:"KAMPF!",bon:{"bDmg": "Schaden +10%", "bRate": "Feuerrate +8%", "bPierce": "Durchschlag +1", "bCrit": "Kritisch +5%", "bHeal": "Verstärkung"},spU:{"shield": "Schildsoldat", "drone": "Drohnenpilot"},shieldUp:"Schild!",blocked:"Abgewehrt!",warnT:"WARNUNG!",warnS:"Boss nähert sich",swarmIn:"Schwarm kommt:",hats:"Helme",kfx:"Kill-Effekte",flags:"Flaggen",none:"Keine",enraged:'Wütend!',settings:"Einstellungen",sfxL:"Soundeffekte",musL:"Musik",vibL:"Vibration",gfxL:"Grafik",on:"An",off:"Aus",gHi:"Hoch",gLo:"Niedrig",gfxInfo:"Niedrige Grafik: kein Leuchten, keine Schatten – für schwächere Handys.",hsBtn:"Bestenliste",tabLv:"Level",tabCamp:"Kampagne",tabTot:"Gesamtpunkte",mine:"Eigene",world:"Welt",soon:"Demnächst! Die Online-Bestenliste kommt später.",nickT:"Gib deinen Spitznamen ein",nickOk:"Speichern",pts:"Punkte",bLives:"Lebensbonus",bTeam:"Teambonus",bClean:"Makellos-Bonus",bTime:"Zeitbonus",lvlScore:"Levelpunkte",runScore:"Kampagne gesamt",newBest:"Neuer Rekord!",noScores:"Noch keine Ergebnisse.",reached:"Erreichtes Level",totalPts:"Insgesamt erzielte Punkte",diffN:'Normal',diffH:'Schwer',hardTag:'Schwer',airN:'Luftschlag',mgN:'Kampfhubschrauber',spReady:'Neue Waffe: ',airGo:'Luftschlag!',mgGo:'Hubschrauber im Anflug!',back:'Zurück',
+de:{play:'Spielen',apk:'Android-App herunterladen',shop:'Shop',help:'Spielanleitung',pickLvl:'Level wählen',sigN:["Doppelter Stachelfächer!", "Hagelsturm!", "Giftwolke!", "Sandtornado!", "Feuerballhagel!", "Blasenfalle!", "Erdbebensturz!", "Lasergitter!", "Meteoritenschauer!", "Palastwachen!"],trapped:"Gefangen!",guardsUp:"Die Wachen schützen sie!",guardsDown:"Schild gefallen!",cdGo:"KAMPF!",bon:{"bDmg": "Schaden +10%", "bRate": "Feuerrate +8%", "bPierce": "Durchschlag +1", "bCrit": "Kritisch +5%", "bHeal": "Verstärkung"},spU:{"shield": "Schildsoldat", "drone": "Drohnenpilot"},shieldUp:"Schild!",blocked:"Abgewehrt!",warnT:"WARNUNG!",warnS:"Boss nähert sich",swarmIn:"Schwarm kommt:",hats:"Helme",kfx:"Kill-Effekte",flags:"Flaggen",none:"Keine",enraged:'Wütend!',settings:"Einstellungen",sfxL:"Soundeffekte",musL:"Musik",vibL:"Vibration",gfxL:"Grafik",on:"An",off:"Aus",gHi:"Hoch",gLo:"Niedrig",gfxInfo:"Niedrige Grafik: kein Leuchten, keine Schatten – für schwächere Handys.",hsBtn:"Bestenliste",tabLv:"Level",tabCamp:"Kampagne",tabTot:"Gesamtpunkte",mine:"Eigene",world:"Welt",soon:"Demnächst! Die Online-Bestenliste kommt später.",nickT:"Gib deinen Spitznamen ein",nickOk:"Speichern",pts:"Punkte",bLives:"Lebensbonus",bTeam:"Teambonus",bClean:"Makellos-Bonus",bTime:"Zeitbonus",lvlScore:"Levelpunkte",runScore:"Kampagne gesamt",newBest:"Neuer Rekord!",noScores:"Noch keine Ergebnisse.",reached:"Erreichtes Level",totalPts:"Insgesamt erzielte Punkte",diffN:'Normal',diffH:'Schwer',hardTag:'Schwer',airN:'Luftschlag',mgN:'Kampfhubschrauber',spReady:'Neue Waffe: ',airGo:'Luftschlag!',mgGo:'Hubschrauber im Anflug!',back:'Zurück',
  help1:'Wische nach links und rechts, der Imker schießt von selbst.',
  help2:'<b style="color:#7fe3ff">Rechts:</b> Honigblöcke mit Helfer-Imkern. Zerschieß sie und du bekommst die Einheiten.',
  help3:'<b style="color:#d6a8ff">Links:</b> Honigblöcke mit Waffen. Zerschossen gehört das Upgrade sofort dir.',
@@ -306,7 +306,7 @@ de:{play:'Spielen',apk:'Android-App herunterladen',shop:'Shop',help:'Spielanleit
  themes:['Wald','Berge','Sumpf','Wüste','Vulkan','Korallenriff','Urwald','Neonstadt','Mondbasis','Bienenpalast'],
  weapons:{rate:'Maschinengewehr',dmg:'Munitionskiste',multi:'Schrotflinte',pierce:'Scharfschützengewehr',turret:'Geschützturm',rocket:'Raketenwerfer',grenade:'Granatwerfer',flame:'Flammenwerfer',tesla:'Teslaspule',laser:'Lasergewehr'},
  lvl:n=>`Level ${n}`,units:n=>`+${n} Einheiten`,teamFull:'Team voll!',bonusDmg:'Schaden +10%',waveN:n=>`Welle ${n}/3`,
- miniDown:n=>`Miniboss besiegt! Welle ${n}`,miniIn:n=>`Miniboss: ${n}!`,queenIn:n=>`${n}!`,miniNs:[['ZOMBIEWESPE','ZOMBIEWOLF'],['EISSPINNE','POLARFUCHS'],['SUMPFFROSCH','SUMPFEGEL'],['SANDSCHLANGE','WÜSTENKRABBE'],['FLAMMENSPINNE','MAGMASCHLANGE'],['ZOMBIEHAI','KUGELFISCH'],['VELOCIRAPTOR','TRICERATOPS'],['KAMPFDROHNE','KAMPFROBOTER'],['AUSSERIRDISCHER','WELTRAUMKÄFER'],['GOLDENER STIER','ZOMBIE-T-REX']],queenNs:['WESPENKÖNIGIN','EISKÖNIGIN','GIFTKÖNIGIN','SANDKÖNIGIN','LAVAKÖNIGIN','KORALLENKÖNIGIN','URKÖNIGIN','CYBERKÖNIGIN','STERNENKÖNIGIN','MUTTERKÖNIGIN'],slowed:'Verlangsamt!',queenDown:'Der Bienenstock ist zerstört!',
+ miniDown:n=>`Miniboss besiegt! Welle ${n}`,miniIn:n=>`Miniboss: ${n}!`,queenIn:n=>`${n}!`,miniNs:[['ZOMBIEWESPE','ZOMBIEWOLF'],['EISSPINNE','POLARFUCHS'],['SUMPFFROSCH','SUMPFEGEL'],['SANDSCHLANGE','WÜSTENKRABBE'],['FLAMMENSPINNE','MAGMASCHLANGE'],['ZOMBIEHAI','KUGELFISCH'],['VELOCIRAPTOR','TRICERATOPS'],['KAMPFDROHNE','KAMPFROBOTER'],['AUSSERIRDISCHER','WELTRAUMKÄFER'],['GOLDENER STIER','ZOMBIE-T-REX']],queenNs:['WESPENKÖNIGIN','FROSTHUMMELKÖNIG','GIFTWESPENMUTTER','WÜSTENHORNISSE','FLAMMENHUMMEL','KORALLENKÖNIGIN','URZEIT-RIESENWESPE','CYBERBIENE','STERNENWESPE','BIENENKAISERIN'],slowed:'Verlangsamt!',queenDown:'Der Bienenstock ist zerstört!',
  rain:'Giftregen!',fan:'Stachelfächer!',summon:'Schwarmruf!',
  hitBoss:'Vom Boss getroffen!',caught:'Eine Biene hat dich erwischt!',breach:'Die Bienen sind durchgebrochen!',
  livesLeft:'Verbleibende Leben',collected:'Gesammelte Münzen',restartInfo:'Das Level startet neu, von null.',retry:'Nochmal',menu:'Menü',
@@ -675,6 +675,25 @@ const TLIGHT=[[['#ffd890',0.5,0,6,-20,40]],[['#a0d0ff',0.5,0,8,-10,45]],[['#80ff
  [['#ff4a10',1.6,-4.5,1.2,-8,16],['#ff6a10',1.6,4.5,1.2,-26,16],['#ff3a00',1.2,0,3,-44,24]],[['#3ac8ff',1.0,-4,4,-10,24],['#5ae0ff',1.0,4,4,-30,24]],
  [['#c8ff6a',0.5,0,6,-18,30],['#ffe0a0',0.4,0,8,-40,40]],[['#ff2aa0',1.8,-5,2.5,-8,18],['#2af0ff',1.8,5,2.5,-22,18],['#b07aff',1.2,0,4,-40,26]],[['#c8d8ff',0.9,-6,10,-6,50],['#7af0ff',0.8,0,2,-30,20]],[['#ffc040',1.3,-4,3,-10,22],['#ffd860',1.3,4,3,-30,22],['#ffb020',1.0,0,5,-48,30]]];
 const rays=new T.Group();{const rg=new T.ConeGeometry(1.6,18,12,1,true);rg.translate(0,-9,0);for(let i=0;i<5;i++){const m=new T.Mesh(rg,new T.MeshBasicMaterial({color:'#a8f0ff',transparent:true,opacity:0.07,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,fog:false}));m.position.set((i-2)*5.5,14,-10-i*8);m.rotation.z=0.25;rays.add(m)}rays.visible=false;scene.add(rays)}
+const WXD=[{n:120,c:'#d8f080',s:0.12,v:[0.5,-0.4,0.3],sw:1},{n:600,c:'#ffffff',s:0.17,v:[-5,-3.2,1.2],sw:2,fog:0.6},{n:450,c:'#b0d0e0',rain:1,v:[0.3,-24,2],light:1},{n:550,c:'#e0b870',s:0.15,v:[9,-0.6,1.5],sw:3,fog:0.55},
+ {n:300,c:'#7a7070',s:0.13,v:[0.6,-1.6,0.4],sw:1},null,{n:380,c:'#b0d0b0',rain:1,v:[0.2,-21,1.5],light:1},{n:450,c:'#8ae0ff',rain:1,v:[0.2,-25,2]},{n:5,c:'#ffffff',meteor:1},{n:200,c:'#ffd060',s:0.11,v:[0.3,0.5,0.1],sw:1}];
+let wxO=null,wxD=null,wxA=null,lightT=5,lightF=0;
+function setWeather(i){if(wxO){scene.remove(wxO);wxO.geometry.dispose();wxO.material.dispose();wxO=null}wxD=WXD[i];if(!wxD)return;const lo=SET().gfx==='lo',n=Math.round(wxD.n*(lo?0.4:1));const B=[30,16,70];
+  if(wxD.rain||wxD.meteor){const pos=new Float32Array(n*6);wxA=[];for(let k=0;k<n;k++)wxA.push([R(-15,15),R(0,16),R(-62,8)]);const gg=new T.BufferGeometry();gg.setAttribute('position',new T.BufferAttribute(pos,3));wxO=new T.LineSegments(gg,new T.LineBasicMaterial({color:wxD.c,transparent:true,opacity:wxD.meteor?0.9:0.45,depthWrite:false,blending:wxD.meteor?T.AdditiveBlending:T.NormalBlending}))}
+  else{const pos=new Float32Array(n*3);wxA=[];for(let k=0;k<n;k++)wxA.push([R(-15,15),R(0,16),R(-62,8)]);const gg=new T.BufferGeometry();gg.setAttribute('position',new T.BufferAttribute(pos,3));wxO=new T.Points(gg,new T.PointsMaterial({map:dotTex,color:wxD.c,size:wxD.s,transparent:true,opacity:0.85,depthWrite:false}))}
+  wxO.frustumCulled=false;wxO.renderOrder=40;wxO.n=n;scene.add(wxO)}
+const NIGHT={top:new T.Color('#05081a'),hor:new T.Color('#1a2040'),bot:new T.Color('#0a0c18')},thC={top:new T.Color(),hor:new T.Color(),bot:new T.Color(),fog:new T.Color()};let nightF=0,thFog=[30,80];
+function syncWeather(dt,t){if(!wxO||!wxD)return;const a=wxO.geometry.attributes.position.array,v=wxD.v||[0,0,0],gust=0.65+0.35*Math.sin(t*0.35)+(wxD.sw===2||wxD.sw===3?0.25*Math.sin(t*1.7):0);
+  if(wxD.meteor){for(let k=0;k<wxO.n;k++){const p=wxA[k];if(!p.v||p[1]<-2||Math.random()<0.002&&!p.v){p[0]=R(-30,10);p[1]=R(14,22);p[2]=R(-70,-30);p.v=[R(12,20),R(-8,-4),R(2,6)]}p[0]+=p.v[0]*dt;p[1]+=p.v[1]*dt;p[2]+=p.v[2]*dt;a.set([p[0],p[1],p[2],p[0]-p.v[0]*0.12,p[1]-p.v[1]*0.12,p[2]-p.v[2]*0.12],k*6)}}
+  else for(let k=0;k<wxO.n;k++){const p=wxA[k];p[0]+=v[0]*dt*gust+Math.sin(t*2+k)*0.01;p[1]+=v[1]*dt*(wxD.rain?1:gust);p[2]+=v[2]*dt*gust;if(p[1]<0){p[1]+=16;p[0]=R(-15,15)}if(p[0]>15)p[0]-=30;if(p[0]<-15)p[0]+=30;if(p[2]>8)p[2]-=70;
+    if(wxD.rain)a.set([p[0],p[1],p[2],p[0]-v[0]*0.03,p[1]-v[1]*0.03,p[2]-v[2]*0.03],k*6);else a.set(p,k*3)}
+  wxO.geometry.attributes.position.needsUpdate=true;
+  if(wxD.fog&&SET().gfx!=='lo'){scene.fog.near=thFog[0]*(1-wxD.fog*0.5*gust);scene.fog.far=thFog[1]*(1-wxD.fog*0.45*gust)}
+  if(wxD.light&&g&&state==='play'){lightT-=dt;if(lightT<=0){lightT=R(6,13);lightF=1;setTimeout(()=>AU.play('bigboom',0.45,0.55,0.1),R(300,900))}}
+  if(lightF>0){lightF=Math.max(0,lightF-dt*3);hemi.intensity=TH.hemi[2]*0.45*(1+lightF*(Math.random()<0.5?4:1.5))}}
+function syncNight(dt){const want=g&&(g.wave>=2||g.phase==='queen')?1:0;nightF+=(want-nightF)*Math.min(1,dt*0.35);if(Math.abs(want-nightF)<0.001&&want===0&&nightF===0)return;
+  const k=nightF*0.75;skyU.top.value.copy(thC.top).lerp(NIGHT.top,k);skyU.hor.value.copy(thC.hor).lerp(NIGHT.hor,k);skyU.bot.value.copy(thC.bot).lerp(NIGHT.bot,k);scene.fog.color.copy(thC.fog).lerp(NIGHT.hor,k);
+  if(!(lightF>0))hemi.intensity=TH.hemi[2]*0.45*(1-nightF*0.5);sun.intensity=1.0*(1-nightF*0.55);if(grade)grade.uniforms.exposure.value=TH.exp*(1-nightF*0.12);PL.forEach(l=>{if(l.userData.base)l.intensity=l.userData.base*(1+nightF*0.8)})}
 function applyLights(i){const L3=TLIGHT[i]||[],lo=SET().gfx==='lo';PL.forEach((l,k)=>{const d=L3[k];if(d&&!lo){l.color.set(d[0]);l.intensity=d[1];l.position.set(d[2],d[3],d[4]);l.distance=d[5];l.userData.base=d[1]}else{l.intensity=0;l.userData.base=0}});rays.visible=i===5&&!lo}
 function flashAt(x,y,k=1){if(SET().gfx==='lo')return;FLASHL.position.set(wx(x),2.2,wz(y));FLASHL.intensity=Math.max(FLASHL.intensity,2.6*k)}
 const GLOWK=new Set(['lavaPool','neonPost','holo','crystal','goldOrb']);
@@ -683,7 +702,7 @@ function applyTheme(i){
   if(grade)grade.uniforms.exposure.value=TH.exp;if(bloom)bloom.threshold=TH.bl;skyU.top.value.set(TH.top);skyU.hor.value.set(TH.sky);skyU.bot.value.set(TH.bot);skyU.sunCol.value.set(TH.sun);scene.fog.color.set(TH.sky);buildEnv();setAtmos(i);scene.fog.near=TH.fog[0];scene.fog.far=TH.fog[1];
   hemi.color.set(TH.hemi[0]);hemi.groundColor.set(TH.hemi[1]);hemi.intensity=TH.hemi[2]*0.45;sun.color.set(TH.sun);
   paint(texM,BRIDGES[TH.bridge]);paint(texL,sidePaint(TH.bridge,'rgba(150,90,255,0.2)'));paint(texR,sidePaint(TH.bridge,'rgba(40,190,255,0.2)'));paint(texG,groundPaint(TH));
-  railMat.color.set(TH.rail);sideMat.color.set(TH.side);applyLights(i);
+  railMat.color.set(TH.rail);sideMat.color.set(TH.side);applyLights(i);setWeather(i);nightF=0;thC.top.set(TH.top);thC.hor.set(TH.sky);thC.bot.set(TH.bot);thC.fog.set(TH.sky);thFog=[TH.fog[0],TH.fog[1]];
   {const fx=LANEFX[i];laneFXM.forEach(m=>m.visible=!!fx);if(fx){laneFX.mode.value=fx[0];laneFX.c1.value.set(fx[1]);laneFX.c2.value.set(fx[2]);laneFX.inten.value=fx[3]}}
   decIMs.forEach(m=>{world.remove(m);if(!Object.values(MODELS.nat).includes(m.geometry))m.geometry.dispose()});decIMs=[];decor=[];
   for(const [k,n,x0,x1,s0,s1] of TH.decor){
@@ -843,6 +862,22 @@ function hiveGeo(){
 const hiveMat=new T.MeshStandardMaterial({vertexColors:true,roughness:0.7});
 const hive3=new T.Mesh(hiveGeo(),hiveMat);hive3.castShadow=true;hive3.visible=false;scene.add(hive3);
 const HIVE_Y=-120;
+const crawlIM=new T.InstancedMesh(MG([P(Sph(0.14,8,6),'#2b2a14',M4(0,0,0,0,0,0,1,0.7,1.4)),P(Sph(0.1,6,5),'#e8c030',M4(0,0.03,0.1))]),vMat,26);crawlIM.count=0;crawlIM.frustumCulled=false;scene.add(crawlIM);
+const orbIM=new T.InstancedMesh(MG([P(Sph(0.13,8,6),'#e8c030',M4(0,0,0,0,0,0,1,0.8,1.3)),P(Box(0.3,0.02,0.12),'#e6f6ff',M4(0,0.1,0))]),vMat,34);orbIM.count=0;orbIM.frustumCulled=false;scene.add(orbIM);
+const HCR=[...Array(26)].map(()=>({a:R(0,6.28),h:R(0.3,2.9),v:R(-0.4,0.4),vh:R(-0.25,0.25)})),HOR=[...Array(34)].map(()=>({a:R(0,6.28),r:R(2.6,4.2),h:R(-0.5,3.5),sp:R(0.6,1.4)*(Math.random()<.5?-1:1),ph:R(0,6)}));
+const debIM=new T.InstancedMesh(MG([P(new T.DodecahedronGeometry(0.5,0),'#d9961a'),P(new T.DodecahedronGeometry(0.3,0),'#f0b830',M4(0.25,0.2,0))]),new T.MeshStandardMaterial({vertexColors:true,roughness:0.6}),24);debIM.count=0;debIM.frustumCulled=false;debIM.castShadow=true;scene.add(debIM);
+let hdeb=[];
+function hiveBreak(){const p=hive3.position;hdeb=[...Array(24)].map(()=>({x:p.x+R(-1.5,1.5),y:p.y+R(0,3),z:p.z+R(-1,1),vx:R(-7,7),vy:R(3,10),vz:R(-2,8),rx:R(0,6),rv:R(-8,8),s:R(0.6,1.4),t:0}))}
+function syncHive(t,dt){
+  const on=hive3.visible;crawlIM.count=on?26:0;orbIM.count=on?34:0;
+  if(on){const hp=hive3.position,sc=hive3.scale.x,fr=g&&g.total?Math.min(1,g.spawned/g.total):0;
+    HCR.forEach((c,i)=>{c.a+=c.v*dt;c.h=cl(c.h+c.vh*dt,0.2,3);if(c.h<=0.2||c.h>=3)c.vh*=-1;const r=(0.9+Math.sin((c.h/3.25)*PI)*1.35)*1.12+0.25;setM(crawlIM,i,hp.x+Math.cos(c.a)*r*sc,hp.y+c.h*sc,hp.z+Math.sin(c.a)*r*sc,0,-c.a,0,sc,sc,sc)});
+    const act=(g&&g.hiveP>0?1.6:1);HOR.forEach((o,i)=>{o.a+=o.sp*dt*act;const r=o.r+Math.sin(t*2+o.ph)*0.4;setM(orbIM,i,hp.x+Math.cos(o.a)*r,hp.y+o.h+Math.sin(t*3+o.ph)*0.3,hp.z+Math.sin(o.a)*r*0.6,0,-o.a+(o.sp>0?0:PI),Math.sin(t*20+i)*0.2,1,1,1)});
+    if(g&&g.parts.length<MAXP&&Math.random()<fr*0.5)g.parts.push({x:hp.x+R(-1.2,1.2)*sc,y:hp.y+0.1,z:hp.z+R(-0.5,1)*sc,vx:0,vy:-0.5,vz:0,t:R(0.6,1.1),c:HONEYC,s:R(0.06,0.12),add:0});
+    hive3.rotation.y=Math.sin(t*0.5)*0.05;hiveMat.emissive.setRGB(fr*0.25,fr*0.08,0)}
+  crawlIM.instanceMatrix.needsUpdate=orbIM.instanceMatrix.needsUpdate=true;
+  debIM.count=hdeb.length;for(let i=hdeb.length-1;i>=0;i--){const d=hdeb[i];d.t+=dt;d.vy-=18*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.z+=d.vz*dt;d.rx+=d.rv*dt;if(d.y<0.3){d.y=0.3;d.vy*=-0.3;d.vx*=0.7;d.vz*=0.7}if(d.t>3.5)hdeb.splice(i,1)}
+  hdeb.forEach((d,i)=>{const k=Math.min(1,(3.5-d.t)*2);setM(debIM,i,d.x,d.y,d.z,d.rx,d.rx*0.7,0,d.s*k,d.s*k,d.s*k)});debIM.count=hdeb.length;debIM.instanceMatrix.needsUpdate=true}
 function hiveZ(){if(!g||!g.total)return wz(HIVE_Y);const fr=Math.min(1,g.spawned/g.total);return g.phase==='queen'||g.phase==='done'?wz(HIVE_Y):-58+(wz(HIVE_Y)+58)*fr*fr*(3-2*fr)}
 const hiveLY=()=>PY+hiveZ()/S;
 /* ---------- hazards ---------- */
@@ -1042,7 +1077,7 @@ const RINGN=14,rings=[];{const rg=new T.RingGeometry(0.82,1,40);for(let i=0;i<RI
 let ringI=0;
 function shock(x,y,r,c,d=0.45){const q=rings[ringI++%RINGN];q.m.position.set(wx(x),0.25,wz(y));q.m.material.color.set(c||'#ffd080');q.t=0;q.d=d;q.r=r*S;q.m.visible=true}
 function syncRings(dt){for(const q of rings){if(!q.m.visible)continue;q.t+=dt;const f=q.t/q.d;if(f>=1){q.m.visible=false;continue}const sc=q.r*(0.25+f*1.1);q.m.scale.set(sc,sc,sc);q.m.material.opacity=(1-f)*0.9}}
-const FIREBALL=new T.Color('#ffb040'),FIRECORE=new T.Color('#ffd890'),SMOKE2=new T.Color('#5a5048');
+const SANDC=new T.Color('#d8b070'),CLOUDC=new T.Color('#5ad02a'),FIREBALL=new T.Color('#ffb040'),FIRECORE=new T.Color('#ffd890'),SMOKE2=new T.Color('#5a5048');
 function blast(x,y,r){if(!g)return;const lo=SET().gfx==='lo';
   if(g.parts.length<MAXP)g.parts.push({x:wx(x),y:0.9,z:wz(y),vx:0,vy:0.5,vz:0,t:0.22,c:FIRECORE,s:r*S*0.55,m:1});
   if(g.parts.length<MAXP)g.parts.push({x:wx(x),y:0.8,z:wz(y),vx:0,vy:0.8,vz:0,t:0.4,c:FIREBALL,s:r*S*0.45,gr:1.2,add:1});
@@ -1064,9 +1099,10 @@ function killBee(b){
   else{burst(b.x,b.y,'#9be04a',3,3.5);burst(b.x,b.y,b.kind==='fast'?'#a9b83a':'#c9d64a',2,4.5,1.0,1.5);burst(b.x,b.y,'#2b2a14',2,4,1.0,1.4);burst(b.x,b.y,'#eaf6ff',1,3,1.2,1.6)}
   if(big){burst(b.x,b.y,'#ffd84a',25,6);shake=Math.max(shake,0.5);addFloat(b.x,b.y,'+'+c+' ◉','#ffd35c')}
   if(b.kind==='mini'||b.kind==='queen')bossDie(b);
+  if(b.kind==='guard'){blast(b.x,b.y,50);AU.play('bigboom',0.6,1.2);if(!(g.guards||[]).some(e=>!e.dead)){banner(L.guardsDown,1.3);shock(g.boss?g.boss.x:180,g.boss?g.boss.y:150,160,'#ffd84a',0.6)}}
   if(b.kind==='mini'&&g.hard){g.noBlocks=false;for(const sd of['L','R'])for(let i=g.cols[sd].length;i<8;i++)g.cols[sd].push(newBlock(sd,i,slotY(i)-60))}
   if(b.kind==='mini'){g.drop={x:180,y:Math.max(b.y,80),k:g.wave?'mg':'air',t:0};g.miniB=null;clearHaz();g.wave++;g.phase='wave';g.waveLeft=g.W;g.waveT=0;g.swarmT=1.5;banner(L.miniDown(g.wave+1),2)}
-  if(b.kind==='queen'){g.won=2;g.phase='done';banner(L.queenDown,2.2);clearHaz();hive3.visible=false;
+  if(b.kind==='queen'){g.won=2;g.phase='done';banner(L.queenDown,2.2);clearHaz();hiveBreak();hive3.visible=false;
     for(let k=0;k<4;k++){burst(180+R(-40,40),HIVE_Y+R(-10,10),k%2?'#ffb020':'#c98a18',40,9,2.5,1.8)}
     g.bees.forEach(o=>{if(!o.dead){o.dead=true;g.coins++;if(Math.random()<.3)burst(o.x,o.y,'#9be04a',4,4)}});buzz(80);shake=1}
 }
@@ -1178,7 +1214,7 @@ const AU=(()=>{let ac=null,mst,sfxG,musG,hum=null,humG,noiseB,mus={on:false,step
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))AU.sfx('click')});
 /* ---------- scoring & highscores ---------- */
 const fmtS=n=>Math.round(n).toLocaleString(L===I18N.de?'de-DE':L===I18N.hu?'hu-HU':'en-US');
-const PTS={bee:10,fast:15,tiny:5,split:15,spit:20,boom:20,armor:25,mini:2000,queen:5000};
+const PTS={guard:1500,bee:10,fast:15,tiny:5,split:15,spit:20,boom:20,armor:25,mini:2000,queen:5000};
 const lvMul=()=>(1+0.2*(g.lvl-1))*(g.hard?1.5:1);
 function addPts(kind){const base=PTS[kind]||10,cm=1+Math.min(1,(g.cmb||0)/100);g.cmb=(g.cmb||0)+1;const v=Math.round(base*lvMul()*cm);g.score+=v;return v}
 function brk(){g.cmb=0;if(g.phase&&g.phase!=='wave')g.bossHit=true}
@@ -1227,9 +1263,10 @@ function cdShow(t,go){const el=$('cd');el.textContent=t;el.classList.toggle('go'
 function showWarn(){const el=$('warnB');el.querySelector('b').textContent=L.warnT;el.querySelector('small').textContent=L.warnS;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');AU.play('warn',0.6,0.9,0);setTimeout(()=>AU.play('warn',0.6,0.9,0),550);setTimeout(()=>AU.play('warn',0.6,0.9,0),1100);buzz([80,80,80,80,80])}
 function bossIntro(b){g.camF={x:180,y:b.y+60,t:0,d:1.4,z:0.14}}
 /* ---------- boss attack FX ---------- */
+const TORN=new T.Mesh(new T.ConeGeometry(1.4,4,18,6,true),new T.MeshBasicMaterial({color:'#e0b060',transparent:true,opacity:0.5,side:T.DoubleSide,depthWrite:false}));TORN.rotation.x=PI;TORN.visible=false;scene.add(TORN);
 const FXMAP={dash:'lunge',tongue:'tongue',burrow:'crack',web:'arc',fire:'arc',pounce:'leap',breath:'breath',drain:'drain',pincer:'claws',lava:'wave',fin:'lunge',puff:'puff',double:'leap',charge:'lunge',laser:'laser',rockets:'missile',acid:'arc',grav:'grav',stampede:'wave',roar:'roar'};
 let grpId=0;
-function tagHaz(b,h0,at){const gid=++grpId;let mw=0;for(let i=h0;i<g.haz.length;i++){const h=g.haz[i];h.src=b;h.grp=gid;h.fx=at?FXMAP[at]:(h.act==='rain'?'poison':h.act==='fan'?'fan':null);mw=Math.max(mw,h.warn)}
+function tagHaz(b,h0,at){const gid=++grpId;let mw=0;for(let i=h0;i<g.haz.length;i++){const h=g.haz[i];h.src=h.src||b;h.grp=gid;h.fx=h.fx||(at?FXMAP[at]:(h.act==='rain'?'poison':h.act==='fan'?'fan':h.act==='col'&&h.col==='#ff2aa0'?'laser':null));mw=Math.max(mw,h.warn)}
   b.wind=mw;b.windC=(g.haz[h0]&&g.haz[h0].col)||'#ff2626'}
 function bossPos(b){const q=b.kind==='queen';return {x:wx(b.x),y:(q?1.8:1.3)+cl((-60-b.y)/500,0,1)*2+1.0,z:wz(b.y)+0.6}}
 const fxDone=new Set();
@@ -1241,6 +1278,7 @@ function fxPre(h){const b=h.src;if(!b||b.dead)return;
   if(h.fx==='leap'||h.fx==='lunge'){if(!b.lg)b.lg={x1:h.x,y1:h.k==='rect'?PY-90:h.y-30,t:0,dur:h.fx==='leap'?lead+0.55:lead+0.6,hit:lead,arc:h.fx==='leap'?3:0.3}}
   if(h.fx==='wave')g.fx.push({k:'wave',x:h.x,w:h.w||20,y0:h.y0,y1:h.y1,t:0,dur:lead+0.25,lead,col:h.col});
   if(h.fx==='tongue')g.fx.push({k:'beam',sub:'tongue',b,to:tgt,t:0,dur:0.55,ext:0.12,w:0.22,col:'#ff5ab0'});
+  if(h.fx==='tornado'&&!h.pre2){h.pre2=1}
   if(h.fx==='crack')g.fx.push({k:'crack',x:h.x,y0:Math.max(h.y0,40),y1:h.y1,t:0,dur:1.1,col:h.col});
 }
 const FXSND={lunge:['whoosh','slam'],tongue:['splat'],drain:['suck'],laser:['laser'],crack:['slam'],claws:['slam'],wave:['whoosh','explode2'],puff:['splash','explode2'],grav:['whoosh'],roar:['trex'],leap:['slam'],breath:['whoosh']};
@@ -1271,7 +1309,7 @@ const slabPool=[0,1,2,3].map(()=>{const m=new T.Mesh(new T.BoxGeometry(1,1,1),ne
 const webTex=canTex(128,128,(x,w,h)=>{x.strokeStyle='rgba(240,250,255,.95)';x.lineWidth=2;for(let k=0;k<8;k++){const a=k/8*PI*2;x.beginPath();x.moveTo(64,64);x.lineTo(64+Math.cos(a)*62,64+Math.sin(a)*62);x.stroke()}for(let r=10;r<62;r+=10){x.beginPath();for(let k=0;k<=8;k++){const a=k/8*PI*2;x.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r)}x.stroke()}},1,1);
 const resPool=[...Array(10)].map(()=>{const m=new T.Mesh(new T.CircleGeometry(1,24),new T.MeshBasicMaterial({transparent:true,depthWrite:false,fog:false}));m.rotation.x=-PI/2;m.visible=false;m.renderOrder=6;scene.add(m);return m});
 const Yv=new T.Vector3(0,1,0),dv=new T.Vector3(),qv=new T.Quaternion(),PCOL={};
-function syncFX(dt){if(!g)return;const pc=c=>PCOL[c]||(PCOL[c]=new T.Color(c));
+function syncFX(dt){if(!g)return;{const th=g.haz.find(h=>h.fx==='tornado');TORN.visible=!!th;if(th){const f=cl(th.t/th.warn,0,1),yy=th.y0+(PY-40-th.y0)*f;TORN.position.set(wx(th.x)+Math.sin(th.t*9)*0.3,2,wz(yy));TORN.rotation.y+=dt*14;TORN.scale.set(1+f*0.4,1,1+f*0.4);if(g.parts.length<MAXP)g.parts.push({x:TORN.position.x+R(-1,1),y:R(0,3),z:TORN.position.z+R(-1,1),vx:R(-3,3),vy:R(0,2),vz:R(-3,3),t:0.4,c:SANDC,s:0.18,add:0})}}const pc=c=>PCOL[c]||(PCOL[c]=new T.Color(c));
   let np=0,ne=0,ns=0,nb=0,nsl=0,nr=0;
   for(let i=g.fx.length-1;i>=0;i--){const f=g.fx[i];f.t+=dt;if(f.t>=f.dur){if(f.k==='proj'&&f.sub==='missile')blastW(f.to);g.fx.splice(i,1)}}
   for(const f of g.fx){const p=Math.min(1,f.t/f.dur);
@@ -1376,7 +1414,8 @@ function doMini(b,at){
 }
 function queenAtk(b){
   buzz(40);
-  const k=g.hard?Math.floor(Math.random()*3):(b.next=(b.next||0)+1)%3;
+  const k=g.hard?Math.floor(Math.random()*4):(b.next=(b.next||0)+1)%4;
+  if(k===3){queenSig(b);g.atkT=(R(3.4,4.6)-Math.min(g.lvl,6)*0.15)*(g.hard?R(0.5,0.75):1);return}
   if(k===1){
     mkSafe(34+tier()[2]*0.6,2.0,cl(g.px,24,336));const pts=[[cl(g.px,24,336),PY-6]];
     for(let i=0;i<3+Math.min(3,g.lvl);i++){const x=freeX(34);if(x!==null)pts.push([x,PY+R(-50,10)])}
@@ -1395,11 +1434,27 @@ function queenAtk(b){
   }
   g.atkT=(R(3.2,4.4)-Math.min(g.lvl,6)*0.15)*(g.hard?R(0.5,0.75):1);
 }
+function queenSig(b){const sig=QDEF[g.lvl-1].sig,R6=tier()[2]*0.6,ax=cl(g.px,24,336);banner(L.sigN[g.lvl-1],1.3);bPlay(bSet(b),'attack',1.1);
+  const circ=(r,n,act,col,fx,warn=1.25,dur=1.55,stag=0)=>{mkSafe(r+R6,Math.max(warn+stag*n+0.6,dur+stag*n+0.1),ax);g.haz.push({k:'circle',x:ax,y:PY-6,r,t:0,warn,dur,act,col,fx});for(let i=0;i<n;i++){const x=freeX(r);if(x!==null)g.haz.push({k:'circle',x,y:PY+R(-50,10),r,t:0,warn:warn+stag*(i+1),dur:dur+stag*(i+1),act,col,fx})}};
+  if(sig==='fan2'){for(const off of[0,0.5]){const n=9+g.lvl,z=mkSafe(8+R6,2.2),dy=PY-b.y;for(let i=0;i<n;i++){const a=-0.95+1.9*(i+off)/(n-1);if(a>0.95)continue;const lx=b.x+Math.tan(a)*dy;if(Math.abs(lx-z.x)<z.half+48)continue;g.haz.push({k:'line',x:b.x,y:b.y,a,t:-off*1.4,warn:0.8,dur:0.8,act:'fan',fx:'fan'})}}}
+  if(sig==='hail')circ(22,7,'hail','#bfe8ff','poison',1.2,1.45,0.08);
+  if(sig==='cloud')circ(46,2,'cloud','#7aff3a',null,1.0,4.5);
+  if(sig==='tornado'){const w=26,x=cl(g.px,14+w,346-w);mkSafe(w+R6,1.9,x);g.haz.push({k:'rect',x,w,y0:b.y+20,y1:PY+40,t:0,warn:1.3,dur:1.6,act:'col',col:'#e0b060',fx:'tornado'})}
+  if(sig==='barrage')circ(34,4,'fire','#ff7a1a','arc',1.0,1.3,0.22);
+  if(sig==='bubble')circ(40,2,'bubble','#9ff0ff','arc',1.2,1.5);
+  if(sig==='slam'){mkSafe(72+R6,2.2,ax);g.haz.push({k:'circle',x:ax,y:PY-6,r:72,t:0,warn:1.3,dur:1.6,act:'blob',col:'#c8ff9a',fx:'leap'})}
+  if(sig==='grid'){doMini(b,'laser');doMini(b,'laser')}
+  if(sig==='meteor')circ(32,6,'fire','#c07aff','poison',1.2,1.5,0.12);
+  if(sig==='guards'){const al=(g.guards||[]).filter(e=>!e.dead);if(!al.length&&(g.gRes||0)<2){g.gRes=(g.gRes||0)+1;spawnGuards(b)}else for(const gd of al){const x=cl(g.px+R(-40,40),30,330);mkSafe(14+R6,1.8,x);g.haz.push({k:'rect',x,y0:gd.y+20,y1:PY+40,t:0,warn:1.1,dur:1.45,act:'dash',src:gd,fx:'lunge'})}}
+}
+function spawnGuards(q){g.guards=[0,1].map(i=>{const e=spawnBee('guard',q.x,q.y);e.r=24;e.hp=e.max=q.max*0.09;e.gi=i;e.coin=15;return e});g.qLock=q.hp;banner(L.guardsUp,1.4);shock(q.x,q.y,140,'#ffd84a',0.6)}
 function updHaz(dt){
   const R0=tier()[2];
   for(let i=g.haz.length-1;i>=0;i--){
     const h=g.haz[i];h.t+=dt;if(h.fx&&!h.fired)fxPre(h);
     if(!h.fired&&h.t>=h.warn){h.fired=true;if(h.fx)fxFire(h);
+      if(h.act==='hail'){burst(h.x,h.y,'#e8f8ff',14,4,0.5,1.2);if(Math.hypot(g.px-h.x,PY-h.y)<h.r+R0*0.6){g.slowT=Math.max(g.slowT||0,1.5);hitSmall(Math.max(1,Math.ceil(g.units*0.06)))}}
+      if(h.act==='bubble'){shock(h.x,h.y,h.r*1.8,'#9ff0ff',0.5);if(Math.hypot(g.px-h.x,PY-h.y)<h.r+R0*0.6){g.slowT=3;addFloat(g.px,PY-80,L.trapped,'#9ff0ff',1);hitSmall(Math.max(1,Math.ceil(g.units*0.1)))}}
       if(h.act==='dash'){for(let yy=Math.max(h.y0,PY-260);yy<h.y1;yy+=24)burst(h.x+R(-10,10),yy,'#ffd84a',2,3,0.6,1.1);if(Math.abs(g.px-h.x)<14+R0*0.6)hitTeam()}
       if(h.act==='rain'){burst(h.x,h.y,'#7cff3a',18,5,0.3);if(Math.hypot(g.px-h.x,PY-h.y)<h.r+R0*0.6)hitTeam()}
       if(h.act==='fan')g.stg.push({x:h.x,y:h.y,vx:Math.sin(h.a)*230,vy:Math.cos(h.a)*230,r:8});
@@ -1419,6 +1474,8 @@ function updHaz(dt){
       if(h.act==='web'){burst(h.x,h.y,'#dff6ff',20,4,0.4);if(Math.hypot(g.px-h.x,PY-h.y)<h.r+R0*0.6){g.slowT=3;addFloat(g.px,PY-60,L.slowed,'#9fe8ff');hitSmall(Math.ceil(g.units*0.15))}}
       if(h.act==='fire'){burst(h.x,h.y,'#ff7a1a',18,5,0.4,1.3);burst(h.x,h.y,'#ffd24a',10,3,0.6);if(Math.hypot(g.px-h.x,PY-h.y)<h.r+R0*0.6)hitTeam()}
     }
+    if(h.act==='cloud'&&h.fired){if(g.parts.length<MAXP&&Math.random()<0.8)g.parts.push({x:wx(h.x+R(-h.r,h.r)*0.8),y:R(0.2,1.2),z:wz(h.y+R(-h.r,h.r)*0.8),vx:R(-.3,.3),vy:R(0.2,0.6),vz:0,t:R(0.6,1),c:CLOUDC,s:R(0.25,0.45),gr:1.2,sm:1,add:0});
+      h.tk=(h.tk||0)-dt;if(h.tk<=0){h.tk=0.5;if(Math.hypot(g.px-h.x,PY-h.y)<h.r+R0*0.6)hitSmall(Math.max(1,Math.ceil(g.units*0.04)))}}
     if(h.t>=h.dur){killHz(h);g.haz.splice(i,1)}
   }
   for(let i=g.stg.length-1;i>=0;i--){
@@ -1458,10 +1515,11 @@ function update(dt){
     if(g.phase==='wave'&&g.waveLeft<=0&&!g.bees.some(e=>!e.dead&&e.r<20)&&!(g.bWarn>0)){g.bWarn=1.8;showWarn();if(g.hard&&g.wave<2)clearBlocks()}
     if(g.bWarn>0&&(g.bWarn-=dt)<=0){g.bWarn=0;
       if(g.wave<2){AU.sfx('sting');setTimeout(()=>{if(g&&g.miniB)bVoice(g.miniB)},400);bossIntro({y:hiveLY()+10});g.phase='mini';g.miniB=spawnBee('mini',180,hiveLY()+10);g.miniB.hp=g.miniB.max=Math.round(Math.max(g.miniB.hp*(1+g.wave*0.6),dpsEst()*(14+g.wave*6)));miniM.visible=true;banner(L.miniIn(L.miniNs[g.lvl-1][g.wave]),2);g.atkT=3;g.hiveP=0.6}
-      else{g.phase='queen';clearBlocks();AU.sfx('sting');AU.play('roar',0.9,0.8);bossIntro({y:hiveLY()+10});g.qT0=g.t;g.boss=spawnBee('queen',180,hiveLY()+10);g.boss.hp=g.boss.max=Math.round(Math.max(g.boss.hp,dpsEst()*45));queenM.visible=true;banner(L.queenIn(L.queenNs[g.lvl-1]),2.4);buzz(150);shake=0.6;g.atkT=3.5;g.hiveP=1}
+      else{g.phase='queen';clearBlocks();AU.sfx('sting');AU.play('roar',0.9,0.8);bossIntro({y:hiveLY()+10});g.qT0=g.t;g.boss=spawnBee('queen',180,hiveLY()+10);g.boss.hp=g.boss.max=Math.round(Math.max(g.boss.hp,dpsEst()*45));if(g.lvl===10){g.gRes=0;setTimeout(()=>{if(g&&g.boss&&!g.boss.dead)spawnGuards(g.boss)},1200)}queenM.visible=true;banner(L.queenIn(L.queenNs[g.lvl-1]),2.4);buzz(150);shake=0.6;g.atkT=3.5;g.hiveP=1}
     }
 
     const b=bossAlive();if(b&&b.y>60&&(g.atkT-=dt)<=0)attack(b);
+    if(g.boss&&!g.boss.dead&&(g.guards||[]).some(e=>!e.dead))g.boss.hp=Math.max(g.boss.hp,g.qLock||g.boss.hp);
   }
   const tr=tier(),ex=tr[1],sf=Math.sqrt((1+g.units)/(1+ex)),ed=st.dmg*(1+(st.bp||0)),dmg=ed*sf;
   if((g.fireT-=dt)<=0){
@@ -1521,6 +1579,7 @@ function update(dt){
   for(const e of g.bees){
     if(e.dead)continue;e.flash=Math.max(0,e.flash-dt);
     if(e.y<-60){e.y+=(e.r>20?220:260+e.sp*2)*dt;if(e.tx!==undefined)e.x+=(e.tx-e.x)*Math.min(1,dt*0.9);continue}
+    if(e.kind==='guard'){const q=g.boss;if(!q||q.dead){e.hp=0;killBee(e);continue}if(e.y<70)e.y+=60*dt;const a=g.t*1.1+e.gi*PI;e.x=q.x+Math.cos(a)*70;e.y=Math.max(e.y,q.y+25+Math.sin(a)*22);continue}
     if(e.kind==='queen'||e.kind==='mini'){
       const q=e.kind==='queen',hy=q?150:115;
       if(e.y<hy)e.y=Math.min(hy,e.y+70*dt);
@@ -1672,6 +1731,7 @@ function mkDrone(){const gr=new T.Group();const body=new T.Mesh(MG([P(Box(0.6,0.
   const lr=new T.Mesh(new T.SphereGeometry(0.05,6,5),new T.MeshBasicMaterial({color:'#ff2020'})),lg=new T.Mesh(new T.SphereGeometry(0.05,6,5),new T.MeshBasicMaterial({color:'#20ff40'}));lr.position.set(-0.32,0,0.3);lg.position.set(0.32,0,0.3);gr.add(lr,lg);gr.lr=lr;gr.lg=lg;gr.px=0;gr.visible=false;scene.add(gr);return gr}
 const drones=[mkDrone(),mkDrone()];const drIM={count:0,instanceMatrix:{}};
 function syncActors(t){
+  guardSets.forEach((gs,i)=>{const e=(g.guards||[])[i];if(!e||e.dead)gs.grp.visible=false});
   {const bs=g.bolts||[];const a=boltGeo.attributes.position.array;let n=0;
     for(let i=bs.length-1;i>=0;i--){bs[i].t-=dtA;if(bs[i].t<=0)bs.splice(i,1)}
     for(const b of bs)for(let j=0;j<b.pts.length-1&&n<590;j++){const [x0,y0]=b.pts[j],[x1,y1]=b.pts[j+1];let px=wx(x0),pz=wz(y0),py=1.2;const seg=5;for(let k=1;k<=seg;k++){const f=k/seg,nx=wx(x0+(x1-x0)*f)+(k<seg?R(-.25,.25):0),nz=wz(y0+(y1-y0)*f)+(k<seg?R(-.25,.25):0),ny=1.2+(k<seg?R(-.2,.2):0);a.set([px,py,pz,nx,ny,nz],n*3);n+=2;px=nx;pz=nz;py=ny}}
@@ -1699,6 +1759,7 @@ function syncActors(t){
   for(const e of g.bees){
     if(e.dead)continue;
     const pop=1+e.flash*3,flap=0.55+Math.abs(Math.sin(t*40+e.ph))*0.55,y=1.0+Math.sin(t*5+e.ph)*0.15+cl((-60-e.y)/500,0,1)*2.2;
+    if(e.kind==='guard'){const gs=guardSets[e.gi];if(gs){gs.grp.visible=true;gs.grp.position.set(wx(e.x),1.8+Math.sin(t*3+e.gi)*0.2,wz(e.y));gs.grp.scale.setScalar(e.r*S*1.5*pop);gs.mixer.update(dtA);if(gs.mats)gs.mats.forEach((mm,ii)=>mm.emissive.copy(gs.baseE[ii]).lerp(WHITE3,e.flash>0?0.7:0))}continue}
     if(e.kind==='bee'||e.kind==='fast'){
       if(n>=MAXB)continue;
       const s=e.r*S*1.9*pop,ry=Math.sin(t*2+e.ph)*0.25;
@@ -1891,6 +1952,22 @@ const BOSSDEF=[
  {mini:[{f:'Bull',clip:'Gallop',mv:'run',ry:0.45,tint:'#fff0a0',glow:'#b07a00',atk:'stampede',len:4.6},{f:'Trex',clip:'Walk',ry:0.35,tint:'#6a8a5a',glow:'#1a3008',atk:'roar',len:4.8}],q:{tint:'#ffd84a',glow:'#6a4000',aura:'#ffd84a',big:1}}];
 const crownGeo=MG([P(Cyl(0.36,0.42,0.22,10),'#ffd84a'),...[0,1,2,3,4].map(i=>{const a=i/5*PI*2;return P(Cone(0.09,0.32,5),'#ffd84a',M4(Math.cos(a)*0.34,0.25,Math.sin(a)*0.34))}),...[0,1,2,3,4].map(i=>{const a=(i+0.5)/5*PI*2;return P(Sph(0.06,6,5),'#ff2a6a',M4(Math.cos(a)*0.4,0.02,Math.sin(a)*0.4))})]);
 const crownMat=new T.MeshStandardMaterial({vertexColors:true,metalness:0.8,roughness:0.25,emissive:'#5a3a00',emissiveIntensity:0.6});
+const QDEF=[{f:'wasp',ry:-PI/2,len:2.6,sig:'fan2'},{f:'bee',ry:0,tint:'#cfe8ff',glow:'#1a4060',len:3.3,sc:[1.25,1.12,1.1],aura:'#9fe8ff',ex:'ice',sig:'hail'},{f:'wasp',ry:-PI/2,tint:'#8cff4a',glow:'#1a3a00',len:2.9,aura:'#7aff3a',ex:'venom',sig:'cloud'},
+ {f:'wasp',ry:-PI/2,tint:'#e8c070',glow:'#3a2a08',len:3.5,sc:[1.05,1,1.2],aura:'#f0c870',ex:'mandible',sig:'tornado'},{f:'bee',ry:0,tint:'#ff5a1a',glow:'#7a1800',len:3.3,sc:[1.25,1.12,1.1],aura:'#ff7a2a',ex:'flame',sig:'barrage'},{f:'bee',ry:0,tint:'#ff8ab0',glow:'#3a1020',len:3.0,aura:'#3ad8ff',ex:'coral',sig:'bubble'},
+ {f:'wasp',ry:-PI/2,tint:'#9a8a6a',glow:'#1a1408',len:4.0,aura:'#c8ff9a',ex:'bone',sig:'slam'},{f:'wasp',ry:-PI/2,tint:'#a0a8b8',glow:'#3a0a5a',len:3.0,aura:'#2af0ff',ex:'cyber',sig:'grid'},{f:'wasp',ry:-PI/2,tint:'#6a5aff',glow:'#3a2aa0',len:3.0,aura:'#c07aff',ex:'star',sig:'meteor'},
+ {f:'bee',ry:0,tint:'#ffd84a',glow:'#6a4000',len:3.7,sc:[1.1,1.1,1.1],aura:'#ffd84a',ex:'empress',sig:'guards'}];
+function qExtras(ex,pv){const add=(geo,mat,x=0,y=0,z=0,s2=1)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.setScalar(s2);m.castShadow=true;pv.add(m);return m};const fx=[];
+  const std=(c,e,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,emissive:new T.Color(e||'#000'),roughness:0.4,metalness:0.2},o)),glw=c=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:0.55,blending:T.AdditiveBlending,depthWrite:false});
+  if(ex==='ice'){for(let i=0;i<7;i++){const a=(i/6-0.5)*2.2;add(new T.ConeGeometry(0.09,0.55,5),std('#d8f4ff','#3a7aa0',{transparent:true,opacity:0.9}),Math.sin(a)*0.55,0.55,Math.cos(a)*0.2-0.3).rotation.set(-0.4,0,-Math.sin(a)*0.6)}}
+  if(ex==='venom'){for(const [x,z] of [[-0.45,-0.5],[0.45,-0.5],[0,-0.95]]){fx.push(add(new T.SphereGeometry(0.2,12,10),std('#7aff3a','#3a9010',{transparent:true,opacity:0.9}),x,-0.05,z))}}
+  if(ex==='mandible'){for(const sx of[-1,1]){const m=add(new T.ConeGeometry(0.08,0.6,6),std('#3a2a18'),sx*0.18,-0.2,1.05);m.rotation.set(PI/2,0,sx*0.6)}}
+  if(ex==='flame'){for(let i=0;i<5;i++){fx.push(add(new T.ConeGeometry(0.16,0.7,7),glw(i%2?'#ffb020':'#ff4a10'),(i-2)*0.2,0.55,-0.2+Math.abs(i-2)*0.1))}}
+  if(ex==='coral'){const cg=DGEO.coral();for(let i=0;i<3;i++)add(cg,vMat,(i-1)*0.35,0.4,-0.3,0.35);const b=add(new T.SphereGeometry(1.25,20,14),new T.MeshBasicMaterial({color:'#9ff0ff',transparent:true,opacity:0.14,blending:T.AdditiveBlending,depthWrite:false}),0,0.1,0);fx.push(b)}
+  if(ex==='bone'){for(let i=0;i<4;i++)add(new T.BoxGeometry(0.75,0.06,0.18),std('#e8e0c8'),0,0.48-i*0.02,0.3-i*0.3).rotation.x=0.15;for(const sx of[-1,1])add(new T.ConeGeometry(0.07,0.5,5),std('#e8e0c8'),sx*0.22,0.45,0.75).rotation.set(0.6,0,sx*0.5)}
+  if(ex==='cyber'){for(let i=0;i<4;i++)fx.push(add(new T.BoxGeometry(0.85,0.04,0.05),new T.MeshBasicMaterial({color:i%2?'#2af0ff':'#ff2aa0'}),0,0.3,0.5-i*0.35));add(new T.CylinderGeometry(0.02,0.02,0.6,5),std('#ccc'),0,0.7,0.6);fx.push(add(new T.SphereGeometry(0.07,8,6),new T.MeshBasicMaterial({color:'#ff2a2a'}),0,1.0,0.6))}
+  if(ex==='star'){const n=60,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=R(0,6.28),r=R(0.6,1.4);pos.set([Math.cos(a)*r,R(-0.5,0.8),Math.sin(a)*r],i*3)}const gg=new T.BufferGeometry();gg.setAttribute('position',new T.BufferAttribute(pos,3));const pts=new T.Points(gg,new T.PointsMaterial({map:dotTex,color:'#e0d0ff',size:0.18,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));pv.add(pts);fx.push(pts)}
+  if(ex==='empress'){for(let i=0;i<3;i++)add(new T.BoxGeometry(0.9-i*0.1,0.06,0.22),std('#ffd040','#5a3a00',{metalness:0.9,roughness:0.2}),0,0.52,0.25-i*0.32).rotation.x=0.12;const sh=add(new T.SphereGeometry(1.35,24,16),new T.MeshBasicMaterial({color:'#ffd84a',transparent:true,opacity:0.0,blending:T.AdditiveBlending,depthWrite:false}),0,0.1,0);pv.userData.shield=sh}
+  pv.userData.qfx=fx;pv.userData.ex=ex}
 const bossSet={minis:[],queens:[]};
 function leechBoss(o){
   const pivot=new T.Group(),inner=new T.Group();pivot.add(inner);
@@ -1931,14 +2008,15 @@ function setupBoss(gltf,o){
   mixer.addEventListener('finished',ev=>{if(set.cur&&ev.action===set.cur&&acts.main){acts.main.reset().fadeIn(0.15).play();ev.action.fadeOut(0.15);set.cur=null}});
   return set;
 }
-let bossLd=null;const bossP={};
+let bossLd=null,guardSets=[];const bossP={};
 function ensureBoss(i){if(bossP[i])return bossP[i];if(!bossLd)return Promise.resolve();const d=BOSSDEF[i];
   const ldM=m=>m.proc?Promise.resolve(null):bossLd('models/'+m.f+'.glb');
-  return bossP[i]=Promise.all([ldM(d.mini[0]),ldM(d.mini[1]),bossLd('models/wasp.glb')]).then(gg=>{
-    const ma=setupBoss(gg[0],d.mini[0]),mb=setupBoss(gg[1],d.mini[1]),qb=setupBoss(gg[2],{clip:'Flying',ry:-PI/2,queen:true,tint:d.q.tint,glow:d.q.glow,aura:d.q.aura,len:d.q.big?3.2:2.6});
+  const QD=QDEF[i];return bossP[i]=Promise.all([ldM(d.mini[0]),ldM(d.mini[1]),bossLd('models/'+QD.f+'.glb'),...(i===9?[bossLd('models/wasp.glb'),bossLd('models/wasp.glb')]:[])]).then(gg=>{
+    const ma=setupBoss(gg[0],d.mini[0]),mb=setupBoss(gg[1],d.mini[1]),qb=setupBoss(gg[2],{clip:'Flying',ry:QD.ry,queen:true,tint:QD.tint||null,glow:QD.glow,aura:QD.aura,len:QD.len});if(QD.sc)qb.inner.scale.set(QD.sc[0],QD.sc[1],QD.sc[2]);if(QD.ex)qExtras(QD.ex,qb.pivot);
+    if(i===9){guardSets=[gg[3],gg[4]].map(gl=>{const st=setupBoss(gl,{clip:'Flying',ry:-PI/2,tint:'#ffd040',glow:'#6a4000',len:2.4});const grp=new T.Group();grp.add(st.pivot);st.pivot.visible=true;grp.visible=false;grp.w=new T.Object3D();scene.add(grp);st.grp=grp;return st})}
     bossSet.minis[i]=[ma,mb];bossSet.queens[i]=qb;miniM.add(ma.pivot,mb.pivot);queenM.add(qb.pivot);if(themeI===i)setBossTheme(i)}).catch(e=>console.warn('boss',i,e))}
 function bPlay(set,k,ts=1){if(!set||!set.acts)return;const a=set.acts[k];if(!a)return;a.reset();a.setLoop(T.LoopOnce,1);a.clampWhenFinished=false;a.timeScale=ts;a.fadeIn(0.08);a.play();if(set.acts.main&&set.cur!==a)set.acts.main.fadeOut(0.08);set.cur=a}
-function bSet(e){const ti=Math.max(0,themeI);return e.kind==='queen'?bossSet.queens[ti]:(bossSet.minis[ti]||[])[g.wave?1:0]}
+function bSet(e){if(e&&e.kind==='guard')return guardSets[e.gi];const ti=Math.max(0,themeI);return e.kind==='queen'?bossSet.queens[ti]:(bossSet.minis[ti]||[])[g.wave?1:0]}
 function bDef(e){return e.kind==='queen'?{}:(BOSSDEF[g.lvl-1].mini[g.wave?1:0]||{})}
 function setBossTheme(i){ensureBoss(i);bossSet.minis.forEach((pr,k)=>pr&&pr.forEach((b,j)=>b.pivot.visible=k===i&&j===((g&&g.wave)?1:0)));bossSet.queens.forEach((b,k)=>b&&(b.pivot.visible=k===i))}
 async function loadModels(){
@@ -2022,6 +2100,7 @@ function syncModels(t,list){
   if(bp)bp.forEach((m,j)=>m.pivot.visible=j===wv);
   if(bm&&bm.proc==='leech'){const N=bm.segs.length,dr=(g&&g.drainT)||0;bm.segs.forEach((sg,i)=>{const ph=t*4-i*0.6;sg.position.set(Math.sin(ph)*0.22*(0.3+i/N),Math.abs(Math.sin(t*3-i*0.5))*0.15+i*0.02,0.9-i*0.3);const ps=1+dr*0.25*Math.sin(t*25-i*0.9);sg.scale.set(ps,0.8*ps,1.15*ps)});bm.mouth.position.set(Math.sin(t*4)*0.07,0.15,1.25);const op=1+0.25*Math.sin(t*6)+dr*0.4;bm.mouth.scale.set(op,op,1)}
   if(bm&&bm.wig){bm.inner.rotation.z=Math.sin(t*3)*0.15;bm.inner.scale.set(1+Math.sin(t*5)*0.08,1-Math.sin(t*5)*0.05,1-Math.sin(t*5)*0.08)}
+  if(bq&&bq.pivot.userData.qfx){const ex=bq.pivot.userData.ex,fx=bq.pivot.userData.qfx;fx.forEach((m,k)=>{if(ex==='flame'){m.scale.set(1,0.8+0.4*Math.abs(Math.sin(t*9+k)),1)}else if(ex==='venom'){m.scale.setScalar(1+0.15*Math.sin(t*5+k))}else if(ex==='coral'){m.material.opacity=0.1+0.05*Math.sin(t*2)}else if(ex==='cyber'){m.visible=Math.sin(t*8+k*1.3)>-0.3}else if(ex==='star'){m.rotation.y=t*0.6}});const sh=bq.pivot.userData.shield;if(sh)sh.material.opacity=g&&(g.guards||[]).some(e=>!e.dead)?0.2+0.08*Math.sin(t*6):0}
   if(bm){bm.mixer.update(1/60);bq.mixer.update(1/60);const au=bq.pivot.userData.aura;if(au){au[0].rotation.z=t*1.5;au[1].rotation.z=-t*2;const ps=1+Math.sin(t*4)*0.06;au[0].scale.set(ps,ps,ps)}}
   return true;
 }
@@ -2059,6 +2138,7 @@ function loop(now){
   else{player.position.set(0,Math.abs(Math.sin(time*3))*0.05,0);allyIM.count=0;rkIM.count=grIM.count=pudIM.count=0;beeIM.count=beeWing.count=0;bulIM.count=0;bulHead.count=0;stgIM.count=0;player.visible=true;crateM.visible=crateM.ring.visible=jetM.visible=heliM.visible=lzM.visible=lzCore.visible=false;shIM.count=0;drones.forEach(d=>d.visible=false);boltGeo.setDrawRange(0,0);projIM.count=emIM.count=spikeIM.count=0;beamPool.forEach(b=>b.gp.visible=false);slabPool.forEach(m=>m.visible=false);resPool.forEach(m=>m.visible=false);turrets.forEach(t=>t.visible=false);syncModels(time,[[0,0,0,0,1,0,Math.sin(time*0.7)>0.6?'wave':'idle',undefined,false,0,1]])}
   {const inGame=g&&state!=='menu'&&!$('menu').classList.contains('on');AU.music(inGame?g.lvl-1:-1,!inGame,inGame&&!!bossAlive());{const pl=inGame&&state==='play';AU.loop('flame',pl&&g.st.flame?0.28:0);AU.loop('heli',pl&&g.heli>0?0.55:0);const bq=pl&&bossAlive();AU.loop('bossbuzz',bq&&(bq.kind==='queen'||bDef(bq).f==='wasp')?0.3:0)}
   AU.hum(inGame&&state==='play'?Math.min(0.16,g.bees.filter(e=>!e.dead&&e.y>-60).length/700):0)}
+  syncWeather(dt,time);syncNight(dt);syncHive(time,dt);
   dtA=g&&g.slow>0?dt*0.3:dt;FLASHL.intensity*=Math.pow(0.0015,dt);PL.forEach((l,k)=>{if(l.userData.base)l.intensity=l.userData.base*(themeI===4?0.8+0.25*Math.sin(time*3+k*2):themeI===7?0.85+0.2*Math.sin(time*5+k):1)});rays.children.forEach((r,k)=>r.material.opacity=0.05+0.03*Math.sin(time*0.8+k));syncRings(dt);syncDying(dt);if(g&&state!=='menu')syncFX(dtA);syncCorps(playing?(g&&g.slow>0?dt*0.3:dt):0);
   syncParts(playing?(g&&g.slow>0?dt*0.3:dt):0);syncAtmos(dt,time);swayU.value=time;
   shake=Math.max(0,shake-dt*2);
