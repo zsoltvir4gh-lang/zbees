@@ -882,7 +882,7 @@ function swarm(dt){
   g.waveT+=dt;
   if((g.swarmT-=dt)>0)return;
   const iv=R(1.4,2.6);g.swarmT=iv;
-  const ramp=Math.min(1,0.45+g.waveT/20*0.55),rate=LV[g.lvl-1].rate*(0.6+0.25*g.wave)*ramp+Math.min(g.waveT*0.1,2.5+g.lvl*0.5);
+  const ramp=Math.min(1,0.45+g.waveT/(g.wave===0?20:5)*0.55),rate=LV[g.lvl-1].rate*(0.6+0.25*g.wave)*ramp+Math.min(g.waveT*0.1,2.5+g.lvl*0.5);
   const n=Math.max(3,Math.round(rate*iv*R(0.8,1.25))),cx=R(150,210),spd=R(1.15,1.55);
   for(let i=0;i<n&&g.waveLeft>0&&g.bees.length<MAXB-30;i++){g.waveLeft--;g.spawned++;const e=spawnBee(pickBee(),R(170,190),hiveLY()+R(0,30)+i*3);e.tx=cl(cx+R(-30,30),132,228);e.sp*=spd;g.hiveP=0.3}
 }
