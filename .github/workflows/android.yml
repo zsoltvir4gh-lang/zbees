@@ -1,0 +1,83 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Web assets
+        run: |
+          mkdir -p app/www
+          cp index.html three.min.js manifest.webmanifest icon-192.png icon-512.png app/www/
+
+      - name: Capacitor Android project
+        working-directory: app
+        run: |
+          npm init -y > /dev/null
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init Zbees com.zeegames.zbees --web-dir www
+          npx cap add android
+          npx cap sync android
+
+      - name: Configure app (portrait, fullscreen, icon, version)
+        working-directory: app/android
+        run: |
+          M=app/src/main/AndroidManifest.xml
+          sed -i '0,/<activity/s//<activity android:screenOrientation="portrait"/' $M
+          perl -0pi -e 's/(<style name="AppTheme\.NoActionBar"[^>]*>)/$1<item name="android:windowFullscreen">true<\/item><item name="android:windowContentOverlay">\@null<\/item>/' app/src/main/res/values/styles.xml
+          rm -rf app/src/main/res/mipmap-anydpi-v26
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            n=${d%%:*}; s=${d##*:}; dir=app/src/main/res/mipmap-$n; mkdir -p $dir
+            convert ../www/icon-512.png -resize ${s}x${s} $dir/ic_launcher.png
+            cp $dir/ic_launcher.png $dir/ic_launcher_round.png
+            cp $dir/ic_launcher.png $dir/ic_launcher_foreground.png
+          done
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"0.6.${{ github.run_number }}\"/" app/build.gradle
+          grep -n "version" app/build.gradle
+
+      - name: Build APK
+        working-directory: app/android
+        run: |
+          mkdir -p ~/.android
+          cp ../../android-keys/debug.keystore ~/.android/debug.keystore
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../zbees.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zbees-apk
+          path: zbees.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: Zbees APK – legújabb béta
+          body: "Automatikus build #${{ github.run_number }} (${{ github.sha }}). Töltsd le a zbees.apk fájlt a telefonodon és telepítsd."
+          files: zbees.apk
+          prerelease: false
+          make_latest: true
