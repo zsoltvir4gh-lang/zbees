@@ -104,8 +104,10 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
     '<div class="zg">'+[...word].map((c,i)=>`<span class="${i>=3?'g':''}" style="animation-delay:${0.55+i*0.08}s">${c}</span>`).join('')+'</div><div class="pr">PRESENTS · ZBEES</div><div class="skip">tap to skip</div>';
   for(let i=0;i<14;i++){const b=document.createElement('div');b.className='bee';const a=Math.random()*PI*2,d=320+Math.random()*120,ea=a+PI*(0.6+Math.random()*0.8),ed=260+Math.random()*120;
     b.style.cssText=`--sx:${Math.cos(a)*d}px;--sy:${Math.sin(a)*d}px;--ex:${Math.cos(ea)*ed}px;--ey:${Math.sin(ea)*ed}px;animation-delay:${Math.random()*0.35}s;transform:translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px)`;el.appendChild(b)}
-  const done=()=>{if(gone||!anim||!mods)return;gone=true;el.classList.add('out');setTimeout(()=>el.remove(),500)};
-  setTimeout(()=>{anim=true;done()},2700);el.addEventListener('pointerdown',()=>{anim=true;done()});
+  let au=null;try{const sv=JSON.parse(localStorage.getItem('zbees_v1')||'{}').set||{};if(sv.music!==0||sv.sfx!==0){au=new Audio('sounds/intro.ogg');au.volume=0.85;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{})}}catch(e){}
+  const fadeAu=()=>{if(!au)return;const a2=au;au=null;let v=a2.volume;const iv=setInterval(()=>{v-=0.08;if(v<=0){a2.pause();clearInterval(iv)}else a2.volume=v},30)};
+  const done=()=>{if(gone||!anim||!mods)return;gone=true;el.classList.add('out');setTimeout(()=>el.remove(),500);if(au&&!au.ended&&au.currentTime<1.4)fadeAu()};
+  setTimeout(()=>{anim=true;done()},2700);el.addEventListener('pointerdown',()=>{anim=true;fadeAu();done()});
   window.ZINTRO={ready(){mods=true;done()}};setTimeout(()=>{mods=anim=true;done()},14000);
 })();</script>
 <canvas id="c"></canvas>
