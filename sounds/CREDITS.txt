@@ -1,0 +1,4 @@
+Zbees sound effects
+- explode, explode2, bigboom, slam, impact, hit2, whoosh, swish, poof, coin, win, lose, sting, splash, fireworks, burst, click:
+  from "sfx-brain-kit" (npm), released under CC0 1.0 Universal.
+- All other sounds (weapons, swarm, creatures, helicopter, laser, warning etc.) were synthesized specifically for Zbees.
