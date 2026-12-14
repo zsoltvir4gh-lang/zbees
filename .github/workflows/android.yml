@@ -52,6 +52,10 @@ jobs:
           perl -0pi -e 's/(<style name="AppTheme\.NoActionBar"[^>]*>)/$1<item name="android:windowFullscreen">true<\/item><item name="android:windowContentOverlay">\@null<\/item>/' app/src/main/res/values/styles.xml
           rm -rf app/src/main/res/mipmap-anydpi-v26
           cp -r ../../android-res/* app/src/main/res/
+          cp ../../android-src/UpdaterPlugin.java ../../android-src/MainActivity.java app/src/main/java/com/zeegames/zbees/
+          mkdir -p app/src/main/res/xml && cp ../../android-src/file_paths.xml app/src/main/res/xml/file_paths.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application#' $M
+          grep -n "REQUEST_INSTALL\|fileprovider\|screenOrientation" $M
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/" app/build.gradle
           sed -i "s/versionName \"1.0\"/versionName \"0.6.${{ github.run_number }}\"/" app/build.gradle
           grep -n "version" app/build.gradle

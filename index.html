@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Zbees</title>
-<meta name="description" content="Zbees – roguelike zombiméh-lövöldözős játék a ZeeGames-től.">
+<meta name="description" content="Zbees: roguelike zombie bee shooter by ZeeGames.">
 <meta name="theme-color" content="#1b1408">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -44,6 +44,7 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
 .it button{font:900 14px Nunito;border:0;border-radius:10px;padding:9px 12px;min-width:88px;background:var(--honey);color:var(--ink)}
 .it button.eq{background:#5a4a2c;color:#cdbb95}
 .it button.no{background:#3a2f1e;color:#7d6c50}
+#langs{display:flex;gap:8px}#langs button{font:900 14px Nunito;border:0;border-radius:10px;width:52px;height:40px;background:#3b2a10;color:#e8d8b4}#langs button.on{background:var(--honey);color:var(--ink)}
 .stats{font-size:15px;color:#e8d8b4;text-align:center;line-height:1.6}
 #hud{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 8px) 10px 0;display:none;z-index:3;pointer-events:none}
 #hud.on{display:block}
@@ -95,28 +96,29 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
   <button class="btn sec" id="bApk" style="display:none">Android app letöltése</button>
   <button class="btn sec" id="bShop">Bolt</button>
   <button class="btn sec" id="bHelp">Hogyan játssz?</button>
+  <div id="langs"><button data-lang="hu">HU</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
   <div class="ver" id="ver"></div>
 </div>
 
 <div id="levels" class="scr bg">
-  <h2>Válassz pályát</h2>
+  <h2 id="hLv">Válassz pályát</h2>
   <div class="grid" id="lvGrid"></div>
   <button class="btn sec" data-back>Vissza</button>
 </div>
 
 <div id="shop" class="scr bg">
-  <h2>Bolt</h2>
+  <h2 id="hShop">Bolt</h2>
   <div class="coins" id="sCoins"></div>
   <div class="shop" id="shopList"></div>
   <button class="btn sec" data-back>Vissza</button>
 </div>
 
 <div id="help" class="scr bg">
-  <h2>Hogyan játssz?</h2>
-  <p class="t">Húzd az ujjad balra-jobbra, a méhész magától lő.</p>
-  <p class="t"><b style="color:#7fe3ff">Jobb oldal:</b> mézblokkok segítő méhészekkel. Lődd szét őket, és megkapod az egységeket.</p>
-  <p class="t"><b style="color:#d6a8ff">Bal oldal:</b> mézblokkok fegyverekkel. Szétlőve azonnal a tiéd a fejlesztés.</p>
-  <p class="t"><b style="color:#9be04a">Közép:</b> a kasból három hullámban jönnek a zombiméhek, közöttük a Zombidarázs, a végén a Darázskirálynő. Ha egy méh áttör vagy hozzád ér, elveszítesz egy életet.</p>
+  <h2 id="hHelp">Hogyan játssz?</h2>
+  <p class="t" id="help1"></p>
+  <p class="t" id="help2"></p>
+  <p class="t" id="help3"></p>
+  <p class="t" id="help4"></p>
   <button class="btn sec" data-back>Vissza</button>
 </div>
 
@@ -151,6 +153,89 @@ let save={coins:0,unlocked:1,owned:['white','honey'],skin:'white',trail:'honey',
 try{const s=JSON.parse(localStorage.getItem('zbees_v1'));if(s)Object.assign(save,s)}catch(e){}
 function persist(){try{localStorage.setItem('zbees_v1',JSON.stringify(save))}catch(e){}}
 const skinCol=()=>(SKINS.find(s=>s.id===save.skin)||SKINS[0]).c;
+/* ================= languages ================= */
+const I18N={
+hu:{play:'Játék',apk:'Android app letöltése',shop:'Bolt',help:'Hogyan játssz?',pickLvl:'Válassz pályát',back:'Vissza',
+ help1:'Húzd az ujjad balra-jobbra, a méhész magától lő.',
+ help2:'<b style="color:#7fe3ff">Jobb oldal:</b> mézblokkok segítő méhészekkel. Lődd szét őket, és megkapod az egységeket.',
+ help3:'<b style="color:#d6a8ff">Bal oldal:</b> mézblokkok fegyverekkel. Szétlőve azonnal a tiéd a fejlesztés.',
+ help4:'<b style="color:#9be04a">Közép:</b> a kasból három hullámban jönnek a zombiméhek, közöttük a Zombidarázs, a végén a Darázskirálynő. Ha egy méh áttör vagy hozzád ér, elveszítesz egy életet.',
+ coins:'méz-érme',locked:'zárva',equipped:'Felvéve',equip:'Felvesz',suits:'MÉHÉSZRUHA',bullets:'LÖVEDÉK',
+ skins:['Klasszikus fehér','Arany méhész','Rózsaszín','Éjfekete','Neonzöld'],trails:['Méz lövedék','Jég lövedék','Láva lövedék','Szivárvány'],
+ themes:['Erdő','Hegyek','Mocsár','Sivatag','Vulkán'],
+ weapons:{rate:'Gépfegyver',dmg:'Lőszeres láda',multi:'Sörétes',pierce:'Mesterlövész',turret:'Mézágyú'},
+ lvl:n=>`${n}. pálya`,units:n=>`+${n} egység`,teamFull:'Csapat tele!',waveN:n=>`${n}/3. hullám`,
+ miniDown:n=>`Kisboss legyőzve! ${n}. hullám`,miniIn:'Kisboss: Zombidarázs!',queenIn:'A DARÁZSKIRÁLYNŐ!',queenDown:'A kas elpusztult!',
+ rain:'Méreg-eső!',fan:'Fullánk-legyező!',summon:'Raj-hívás!',
+ hitBoss:'Eltalált a boss!',caught:'Egy méh elkapott!',breach:'Áttörtek a méhek!',
+ livesLeft:'Megmaradt életek',collected:'Gyűjtött érme',restartInfo:'A pálya újraindul, nulláról.',retry:'Újra',menu:'Menü',
+ gameOver:'Vége a játéknak',noLives:'Elfogyott mindhárom élet.',restart:'Újrakezdés',
+ kills:'Ölések',lvlBonus:'Pályabónusz',total:'Összesen',lvlDone:'Pálya teljesítve!',next:'Következő pálya',saved:'Megmentetted a kaptárt!',allDone:'Mind az 5 pályát teljesítetted.',
+ hive:'Kas',bees:'méh',power:'Erő',queenN:'DARÁZSKIRÁLYNŐ',miniN:'ZOMBIDARÁZS',
+ team:'Csapat',dmg:'Sebzés',shots:'Lövés',pierce:'Átütés',cannon:'Ágyú',
+ pause:'Szünet',resume:'Folytatás',quit:'Kilépés a menübe',
+ testMode:'TESZT MÓD (béta)',newVer:'Új verzió érhető el',yourVer:'A te verziód',updInfo:'A letöltés az értesítési sávban látszik, a végén magától feljön a telepítés. A mentésed megmarad.',update:'Frissítés',later:'Később',latest:'ez a legfrissebb',checkFail:'Nem sikerült ellenőrizni (nincs net?)',
+ permT:'Engedély kell',permS:'A frissítéshez engedélyezd a beállításokban, hogy a Zbees alkalmazást telepíthessen, aztán gyere vissza.',permOpen:'Beállítások megnyitása',dl:'Letöltés…',dlFail:'A letöltés nem sikerült, próbáld újra később.',beta:'béta'},
+en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLvl:'Choose a level',back:'Back',
+ help1:'Swipe left and right, the beekeeper shoots on his own.',
+ help2:'<b style="color:#7fe3ff">Right:</b> honey blocks with helper beekeepers. Shoot them apart to get the units.',
+ help3:'<b style="color:#d6a8ff">Left:</b> honey blocks with weapons. Break one and the upgrade is yours right away.',
+ help4:'<b style="color:#9be04a">Middle:</b> zombie bees pour out of the hive in three waves, with the Zombie Wasp in between and the Wasp Queen at the end. If a bee breaks through or reaches you, you lose a life.',
+ coins:'honey coins',locked:'locked',equipped:'Equipped',equip:'Equip',suits:'BEEKEEPER SUIT',bullets:'BULLETS',
+ skins:['Classic white','Golden beekeeper','Pink','Midnight black','Neon green'],trails:['Honey shot','Ice shot','Lava shot','Rainbow'],
+ themes:['Forest','Mountains','Swamp','Desert','Volcano'],
+ weapons:{rate:'Machine gun',dmg:'Ammo crate',multi:'Shotgun',pierce:'Sniper rifle',turret:'Honey cannon'},
+ lvl:n=>`Level ${n}`,units:n=>`+${n} units`,teamFull:'Team full!',waveN:n=>`Wave ${n}/3`,
+ miniDown:n=>`Miniboss down! Wave ${n}`,miniIn:'Miniboss: Zombie Wasp!',queenIn:'THE WASP QUEEN!',queenDown:'The hive is destroyed!',
+ rain:'Poison rain!',fan:'Stinger fan!',summon:'Swarm call!',
+ hitBoss:'Hit by the boss!',caught:'A bee got you!',breach:'The bees broke through!',
+ livesLeft:'Lives left',collected:'Coins collected',restartInfo:'The level restarts from zero.',retry:'Retry',menu:'Menu',
+ gameOver:'Game over',noLives:'All three lives are gone.',restart:'Start again',
+ kills:'Kills',lvlBonus:'Level bonus',total:'Total',lvlDone:'Level complete!',next:'Next level',saved:'You saved the apiary!',allDone:'You completed all 5 levels.',
+ hive:'Hive',bees:'bees',power:'Power',queenN:'WASP QUEEN',miniN:'ZOMBIE WASP',
+ team:'Team',dmg:'Damage',shots:'Shots',pierce:'Pierce',cannon:'Cannon',
+ pause:'Paused',resume:'Resume',quit:'Quit to menu',
+ testMode:'TEST MODE (beta)',newVer:'New version available',yourVer:'Your version',updInfo:'The download shows in the notification bar, then the installer opens by itself. Your progress is kept.',update:'Update',later:'Later',latest:'up to date',checkFail:"Couldn't check (no internet?)",
+ permT:'Permission needed',permS:'To update, allow Zbees to install apps in the settings, then come back.',permOpen:'Open settings',dl:'Downloading…',dlFail:'Download failed, try again later.',beta:'beta'},
+de:{play:'Spielen',apk:'Android-App herunterladen',shop:'Shop',help:'Spielanleitung',pickLvl:'Level wählen',back:'Zurück',
+ help1:'Wische nach links und rechts, der Imker schießt von selbst.',
+ help2:'<b style="color:#7fe3ff">Rechts:</b> Honigblöcke mit Helfer-Imkern. Zerschieß sie und du bekommst die Einheiten.',
+ help3:'<b style="color:#d6a8ff">Links:</b> Honigblöcke mit Waffen. Zerschossen gehört das Upgrade sofort dir.',
+ help4:'<b style="color:#9be04a">Mitte:</b> Zombiebienen strömen in drei Wellen aus dem Bienenstock, dazwischen die Zombiewespe und am Ende die Wespenkönigin. Bricht eine Biene durch oder erwischt dich, verlierst du ein Leben.',
+ coins:'Honigmünzen',locked:'gesperrt',equipped:'Ausgerüstet',equip:'Ausrüsten',suits:'IMKERANZUG',bullets:'GESCHOSSE',
+ skins:['Klassisch weiß','Gold-Imker','Rosa','Nachtschwarz','Neongrün'],trails:['Honig-Geschoss','Eis-Geschoss','Lava-Geschoss','Regenbogen'],
+ themes:['Wald','Berge','Sumpf','Wüste','Vulkan'],
+ weapons:{rate:'Maschinengewehr',dmg:'Munitionskiste',multi:'Schrotflinte',pierce:'Scharfschützengewehr',turret:'Honigkanone'},
+ lvl:n=>`Level ${n}`,units:n=>`+${n} Einheiten`,teamFull:'Team voll!',waveN:n=>`Welle ${n}/3`,
+ miniDown:n=>`Miniboss besiegt! Welle ${n}`,miniIn:'Miniboss: Zombiewespe!',queenIn:'DIE WESPENKÖNIGIN!',queenDown:'Der Bienenstock ist zerstört!',
+ rain:'Giftregen!',fan:'Stachelfächer!',summon:'Schwarmruf!',
+ hitBoss:'Vom Boss getroffen!',caught:'Eine Biene hat dich erwischt!',breach:'Die Bienen sind durchgebrochen!',
+ livesLeft:'Verbleibende Leben',collected:'Gesammelte Münzen',restartInfo:'Das Level startet neu, von null.',retry:'Nochmal',menu:'Menü',
+ gameOver:'Spiel vorbei',noLives:'Alle drei Leben sind weg.',restart:'Neu starten',
+ kills:'Abschüsse',lvlBonus:'Levelbonus',total:'Gesamt',lvlDone:'Level geschafft!',next:'Nächstes Level',saved:'Du hast die Imkerei gerettet!',allDone:'Du hast alle 5 Level geschafft.',
+ hive:'Stock',bees:'Bienen',power:'Stärke',queenN:'WESPENKÖNIGIN',miniN:'ZOMBIEWESPE',
+ team:'Team',dmg:'Schaden',shots:'Schüsse',pierce:'Durchschlag',cannon:'Kanone',
+ pause:'Pause',resume:'Weiter',quit:'Zum Menü',
+ testMode:'TESTMODUS (Beta)',newVer:'Neue Version verfügbar',yourVer:'Deine Version',updInfo:'Der Download erscheint in der Benachrichtigungsleiste, danach startet die Installation von selbst. Dein Spielstand bleibt erhalten.',update:'Aktualisieren',later:'Später',latest:'aktuell',checkFail:'Prüfung fehlgeschlagen (kein Internet?)',
+ permT:'Berechtigung nötig',permS:'Erlaube Zbees in den Einstellungen, Apps zu installieren, und komm dann zurück.',permOpen:'Einstellungen öffnen',dl:'Wird heruntergeladen…',dlFail:'Download fehlgeschlagen, versuch es später erneut.',beta:'Beta'}};
+let LANGBIND;
+const navL=((navigator.language||'en').slice(0,2)).toLowerCase();
+let L=I18N[save.lang]||I18N[navL]||I18N.en;
+function applyLang(){
+  document.documentElement.lang=save.lang||(I18N[navL]?navL:'en');
+  $('bPlay').textContent=L.play;$('bApk').textContent=L.apk;$('bShop').textContent=L.shop;$('bHelp').textContent=L.help;
+  $('hLv').textContent=L.pickLvl;$('hHelp').textContent=L.help;$('hShop').textContent=L.shop;
+  document.querySelectorAll('[data-back]').forEach(b=>b.textContent=L.back);
+  ['help1','help2','help3','help4'].forEach(k=>$(k).innerHTML=L[k]);
+  const cur=Object.keys(I18N).find(k=>I18N[k]===L);
+  document.querySelectorAll('#langs button').forEach(b=>b.classList.toggle('on',b.dataset.lang===cur));
+  if(typeof refreshMenu==='function')refreshMenu();
+  if(typeof verText==='function')verText();
+  if(g&&g.cols)[...g.cols.L,...g.cols.R].forEach(drawBlock);
+}
+LANGBIND=()=>document.querySelectorAll('#langs button').forEach(b=>b.onclick=()=>{save.lang=b.dataset.lang;L=I18N[save.lang];persist();applyLang()});
+
+
 
 /* ================= three setup ================= */
 const LH=700,PY=620,S=1/30;
@@ -418,7 +503,7 @@ const slotY=i=>PY-125-i*62;
 function labelTex(){const c=document.createElement('canvas');c.width=384;c.height=150;const tex=new T.CanvasTexture(c);tex.anisotropy=4;return [c.getContext('2d'),tex]}
 function drawBlock(bk){
   const x=bk.cx,w=384,h=150;x.clearRect(0,0,w,h);x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
-  const small=bk.side==='R'?`+${bk.v} egység`:bk.type.n;
+  const small=bk.side==='R'?L.units(bk.v):L.weapons[bk.type.k];
   x.strokeStyle='#4a2600';x.fillStyle=bk.side==='R'?'#bff4ff':'#ecd2ff';
   x.font="46px 'Lilita One','Arial Black',sans-serif";x.lineWidth=10;x.strokeText(small,w/2,38);x.fillText(small,w/2,38);
   x.fillStyle='#fff';x.font="78px 'Lilita One','Arial Black',sans-serif";x.lineWidth=13;
@@ -480,22 +565,22 @@ function show(id){
   if(!play){$('banner').style.opacity=0;$('cnt').style.display='none';floatEls.forEach(f=>f.style.display='none')}
 }
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{refreshMenu();show('menu')});
-function refreshMenu(){$('mCoins').textContent='◉ '+save.coins+' méz-érme'}
+function refreshMenu(){$('mCoins').textContent='◉ '+save.coins+' '+L.coins}
 $('bPlay').onclick=()=>{buildLevels();show('levels')};
 $('bShop').onclick=()=>{buildShop();show('shop')};
 $('bHelp').onclick=()=>show('help');
 function buildLevels(){
-  $('lvGrid').innerHTML=[1,2,3,4,5].map(l=>`<button class="lv" data-l="${l}" ${l>save.unlocked?'disabled':''}>${l}<small>${l>save.unlocked?'zárva':THEMES[l-1].n+(save.stars[l]?' ✓':'')}</small></button>`).join('');
+  $('lvGrid').innerHTML=[1,2,3,4,5].map(l=>`<button class="lv" data-l="${l}" ${l>save.unlocked?'disabled':''}>${l}<small>${l>save.unlocked?L.locked:L.themes[l-1]+(save.stars[l]?' ✓':'')}</small></button>`).join('');
   $('lvGrid').querySelectorAll('.lv').forEach(b=>b.onclick=()=>startRun(+b.dataset.l));
 }
 function buildShop(){
   $('sCoins').textContent='◉ '+save.coins;
   const row=(it,kind)=>{
     const own=save.owned.includes(it.id),eq=save[kind]===it.id;
-    const lab=eq?'Felvéve':own?'Felvesz':'◉ '+it.p;
+    const lab=eq?L.equipped:own?L.equip:'◉ '+it.p;
     const cls=eq?'eq':(!own&&save.coins<it.p)?'no':'';
-    return `<div class="it"><div class="sw" style="background:${it.c}"></div><span>${it.n}</span><button class="${cls}" data-k="${kind}" data-id="${it.id}">${lab}</button></div>`};
-  $('shopList').innerHTML='<h3>MÉHÉSZRUHA</h3>'+SKINS.map(s=>row(s,'skin')).join('')+'<h3>LÖVEDÉK</h3>'+TRAILS.map(s=>row(s,'trail')).join('');
+    return `<div class="it"><div class="sw" style="background:${it.c}"></div><span>${(kind==='skin'?L.skins[SKINS.indexOf(it)]:L.trails[TRAILS.indexOf(it)])||it.n}</span><button class="${cls}" data-k="${kind}" data-id="${it.id}">${lab}</button></div>`};
+  $('shopList').innerHTML=`<h3>${L.suits}</h3>`+SKINS.map(s=>row(s,'skin')).join('')+`<h3>${L.bullets}</h3>`+TRAILS.map(s=>row(s,'trail')).join('');
   $('shopList').querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const kind=b.dataset.k,list=kind==='skin'?SKINS:TRAILS,it=list.find(x=>x.id===b.dataset.id);
     if(save.owned.includes(it.id))save[kind]=it.id;
@@ -534,7 +619,7 @@ function startLevel(){
     boss:null,miniB:null,won:0,coins:0,kills:0,atkT:3,inv:0,cols:{L:[],R:[]},blkN:{L:0,R:0}});
   for(const sd of['L','R'])for(let i=0;i<8;i++)g.cols[sd].push(newBlock(sd,i,slotY(i)));
   hive3.visible=true;
-  banner(`${l}. pálya – ${TH.n}`,2.2);
+  banner(`${L.lvl(l)} · ${L.themes[l-1]}`,2.2);
   state='play';show(null);
 }
 function spawnBee(kind,x,y){
@@ -598,28 +683,28 @@ function killBee(b){
   if(big)burst(b.x,b.y,'#ff8a2a',40,7);
   else{burst(b.x,b.y,'#9be04a',3,3.5);burst(b.x,b.y,b.kind==='fast'?'#a9b83a':'#c9d64a',2,4.5,1.0,1.5);burst(b.x,b.y,'#2b2a14',2,4,1.0,1.4);burst(b.x,b.y,'#eaf6ff',1,3,1.2,1.6)}
   if(big){burst(b.x,b.y,'#ffd84a',25,6);shake=Math.max(shake,0.5);addFloat(b.x,b.y,'+'+c+' ◉','#ffd35c')}
-  if(b.kind==='mini'){miniM.visible=false;g.miniB=null;clearHaz();g.wave++;g.phase='wave';g.waveLeft=g.W;g.waveT=0;g.swarmT=1.5;banner(`Kisboss legyőzve! ${g.wave+1}. hullám`,2)}
-  if(b.kind==='queen'){g.won=2;g.phase='done';banner('A kas elpusztult!',2.2);queenM.visible=false;clearHaz();hive3.visible=false;
+  if(b.kind==='mini'){miniM.visible=false;g.miniB=null;clearHaz();g.wave++;g.phase='wave';g.waveLeft=g.W;g.waveT=0;g.swarmT=1.5;banner(L.miniDown(g.wave+1),2)}
+  if(b.kind==='queen'){g.won=2;g.phase='done';banner(L.queenDown,2.2);queenM.visible=false;clearHaz();hive3.visible=false;
     for(let k=0;k<4;k++){burst(180+R(-40,40),HIVE_Y+R(-10,10),k%2?'#ffb020':'#c98a18',40,9,2.5,1.8)}
     g.bees.forEach(o=>{if(!o.dead){o.dead=true;g.coins++;if(Math.random()<.3)burst(o.x,o.y,'#9be04a',4,4)}});buzz(80);shake=1}
 }
 function applyReward(gt){
   const st=g.st;
-  if(gt.side==='R'){const a=Math.min(300,g.units+gt.v)-g.units;g.units+=a;addFloat(g.px,PY-40,a>0?`+${a} egység`:'Csapat tele!','#7fe3ff');return}
+  if(gt.side==='R'){const a=Math.min(300,g.units+gt.v)-g.units;g.units+=a;addFloat(g.px,PY-40,a>0?L.units(a):L.teamFull,'#7fe3ff');return}
   const k=gt.type.k;if(k!=='dmg')g.style=k;
   if(k==='rate'){if(st.rate<3)st.rate=Math.min(3,st.rate*1.12);else st.dmg+=0.4}
   if(k==='dmg')st.dmg+=0.6;
   if(k==='multi'){if(st.multi<5)st.multi++;else st.dmg+=0.4}
   if(k==='pierce'){if(st.pierce<4)st.pierce++;else st.dmg+=0.4}
   if(k==='turret'){if(st.turrets<2)st.turrets++;else st.dmg+=0.8}
-  addFloat(g.px,PY-40,gt.type.n+'!','#e2c4ff');
+  addFloat(g.px,PY-40,L.weapons[gt.type.k]+'!','#e2c4ff');
 }
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 function hitTeam(){
   if(g.inv>0||state!=='play')return;
   g.inv=0.6;shake=Math.max(shake,0.7);buzz(90);
   if(g.units>0){const lost=Math.max(1,Math.ceil(g.units/3));g.units-=lost;addFloat(g.px,PY-40,'-'+lost,'#ff6a6a');burst(g.px,PY,'#ff4a4a',20,5)}
-  else{burst(g.px,PY,'#ff4a4a',30,6);lose('Eltalált a boss!')}
+  else{burst(g.px,PY,'#ff4a4a',30,6);lose(L.hitBoss)}
 }
 function bossAlive(){return g.boss&&!g.boss.dead?g.boss:g.miniB&&!g.miniB.dead?g.miniB:null}
 function attack(b){
@@ -632,15 +717,15 @@ function attack(b){
     const pts=[[cl(g.px,24,336),PY-6]];
     for(let i=0;i<3+Math.min(3,g.lvl);i++)pts.push([R(24,336),PY+R(-50,10)]);
     pts.forEach(p=>g.haz.push({k:'circle',x:p[0],y:p[1],r:34,t:0,warn:1.3,dur:1.6,act:'rain'}));
-    banner('Méreg-eső!',1);
+    banner(L.rain,1);
   }else if(k===2){
     const n=9+g.lvl,gap=Math.floor(R(1,n-2));
     for(let i=0;i<n;i++){if(i===gap||i===gap+1)continue;
       g.haz.push({k:'line',x:b.x,y:b.y,a:-0.95+1.9*i/(n-1),t:0,warn:0.8,dur:0.8,act:'fan'})}
-    banner('Fullánk-legyező!',1);
+    banner(L.fan,1);
   }else{
     for(let i=0;i<18+g.lvl*4;i++)spawnBee(Math.random()<.3?'fast':'bee',cl(b.x+R(-50,50),130,230),b.y+R(10,60));
-    banner('Raj-hívás!',1);
+    banner(L.summon,1);
   }
   g.atkT=R(3.2,4.4)-g.lvl*0.15;
 }
@@ -667,25 +752,25 @@ function lose(msg){
   save.coins+=g.coins;persist();
   g.lives--;
   setTimeout(()=>{
-    if(g.lives>0)modal(msg||'Elkaptak!',`Megmaradt életek: ${'♥'.repeat(g.lives)}<br>Gyűjtött érme: ◉ ${g.coins}<br>A pálya újraindul, nulláról.`,'Újra',startLevel,'Menü',toMenu);
-    else modal('Vége a játéknak',`${msg||''}<br>Elfogyott mindhárom élet.<br>Gyűjtött érme: ◉ ${g.coins}`,'Újrakezdés',()=>startRun(g.lvl),'Menü',toMenu);
+    if(g.lives>0)modal(msg||L.caught,`${L.livesLeft}: ${'♥'.repeat(g.lives)}<br>${L.collected}: ◉ ${g.coins}<br>${L.restartInfo}`,L.retry,startLevel,L.menu,toMenu);
+    else modal(L.gameOver,`${msg||''}<br>${L.noLives}<br>${L.collected}: ◉ ${g.coins}`,L.restart,()=>startRun(g.lvl),L.menu,toMenu);
   },700);
 }
 function win(){
   state='won';const bonus=25*g.lvl;g.coins+=bonus;
   save.coins+=g.coins;save.stars[g.lvl]=1;
   if(g.lvl<5)save.unlocked=Math.max(save.unlocked,g.lvl+1);persist();
-  const s=`Ölések: ${g.kills}<br>Pályabónusz: ◉ ${bonus}<br>Összesen: ◉ ${g.coins}`;
-  if(g.lvl<5)modal('Pálya teljesítve!',s,'Következő pálya',()=>startRun(g.lvl+1),'Menü',toMenu);
-  else modal('Megmentetted a kaptárt!',s+'<br><br>Mind az 5 pályát teljesítetted.','Menü',toMenu);
+  const s=`${L.kills}: ${g.kills}<br>${L.lvlBonus}: ◉ ${bonus}<br>${L.total}: ◉ ${g.coins}`;
+  if(g.lvl<5)modal(L.lvlDone,s,L.next,()=>startRun(g.lvl+1),L.menu,toMenu);
+  else modal(L.saved,s+'<br><br>'+L.allDone,L.menu,toMenu);
 }
 function update(dt){
   g.t+=dt;g.inv=Math.max(0,g.inv-dt);const st=g.st;
   if(!g.won){
     swarm(dt);
     if(g.phase==='wave'&&g.waveLeft<=0&&!g.bees.some(e=>!e.dead&&e.r<20)){
-      if(g.wave<2){g.phase='mini';g.miniB=spawnBee('mini',180,hiveLY()+10);g.miniB.hp=g.miniB.max=g.miniB.hp*(1+g.wave*0.6);miniM.visible=true;banner('Kisboss: Zombidarázs!',2);g.atkT=3;g.hiveP=0.6}
-      else{g.phase='queen';g.boss=spawnBee('queen',180,hiveLY()+10);queenM.visible=true;banner('A DARÁZSKIRÁLYNŐ!',2.4);buzz(150);shake=0.6;g.atkT=3.5;g.hiveP=1}
+      if(g.wave<2){g.phase='mini';g.miniB=spawnBee('mini',180,hiveLY()+10);g.miniB.hp=g.miniB.max=g.miniB.hp*(1+g.wave*0.6);miniM.visible=true;banner(L.miniIn,2);g.atkT=3;g.hiveP=0.6}
+      else{g.phase='queen';g.boss=spawnBee('queen',180,hiveLY()+10);queenM.visible=true;banner(L.queenIn,2.4);buzz(150);shake=0.6;g.atkT=3.5;g.hiveP=1}
     }
     const b=bossAlive();if(b&&b.y>60&&(g.atkT-=dt)<=0)attack(b);
   }
@@ -745,8 +830,8 @@ function update(dt){
     const dx=e.x-g.px,dy=e.y-PY;
     if(dx*dx+dy*dy<(R0+e.r*0.6)**2){
       e.dead=true;burst(e.x,e.y,'#9be04a',5,3);
-      if(g.units>0){g.units--;burst(e.x,e.y,'#ffffff',4,2)}else{lose('Egy méh elkapott!');return}
-    }else if(e.y>PY+28){lose('Áttörtek a méhek!');return}
+      if(g.units>0){g.units--;burst(e.x,e.y,'#ffffff',4,2)}else{lose(L.caught);return}
+    }else if(e.y>PY+28){lose(L.breach);return}
   }
   updHaz(dt);
   g.bees=g.bees.filter(e=>!e.dead);
@@ -760,16 +845,16 @@ let banT=0;function banner(tx,t){$('banner').textContent=tx;$('banner').style.op
 const pv=new T.Vector3();
 const scr=(x,y,z)=>{pv.set(x,y,z).project(cam);return [(pv.x+1)/2*innerWidth,(1-pv.y)/2*innerHeight]};
 function hud(dt){
-  $('hL').textContent=g.lvl+'. pálya';
+  $('hL').textContent=L.lvl(g.lvl);
   $('hH').textContent='♥'.repeat(Math.max(0,g.lives))+'♡'.repeat(Math.max(0,3-g.lives));
   $('hC').textContent='◉ '+g.coins;
   const b=bossAlive();
   $('boss').style.display=b?'block':'none';$('prog').style.display=$('progT').style.display=b?'none':'block';
-  $('progT').textContent=`${TH.n} · Kas: ${Math.max(0,Math.round(g.total-g.spawned))} méh · ${Math.min(3,g.wave+1)}/3. hullám · Erő ×${LV[g.lvl-1].hp}`;
-  if(b){$('bossName').textContent=b.kind==='queen'?'DARÁZSKIRÁLYNŐ':'ZOMBIDARÁZS';$('bossN').textContent=Math.ceil(b.hp);$('boss').querySelector('i').style.width=cl(b.hp/b.max*100,0,100)+'%'}
+  $('progT').textContent=`${L.themes[themeI]} · ${L.hive}: ${Math.max(0,Math.round(g.total-g.spawned))} ${L.bees} · ${L.waveN(Math.min(3,g.wave+1))} · ${L.power} ×${LV[g.lvl-1].hp}`;
+  if(b){$('bossName').textContent=b.kind==='queen'?L.queenN:L.miniN;$('bossN').textContent=Math.ceil(b.hp);$('boss').querySelector('i').style.width=cl(b.hp/b.max*100,0,100)+'%'}
   $('prog').firstChild.style.width=cl((g.total-g.spawned)/g.total*100,0,100)+'%';
   const st=g.st;
-  $('stats').textContent=`Csapat ${1+g.units} · Sebzés ${st.dmg.toFixed(1)} · Lövés ×${st.multi} · Átütés ${st.pierce}`+(st.turrets?` · Ágyú ${st.turrets}`:'');
+  $('stats').textContent=`${L.team} ${1+g.units} · ${L.dmg} ${st.dmg.toFixed(1)} · ${L.shots} ×${st.multi} · ${L.pierce} ${st.pierce}`+(st.turrets?` · ${L.cannon} ${st.turrets}`:'');
   const c=$('cnt');
   if(g.units>0){const p=scr(wx(g.px),2.7,wz(PY-tier()[2]*0.7));c.style.display='block';c.textContent=1+g.units;c.style.transform=`translate(${p[0]}px,${p[1]}px) translate(-50%,-100%)`}
   else c.style.display='none';
@@ -870,7 +955,7 @@ cv.addEventListener('pointerdown',e=>{drag=e.clientX;cv.setPointerCapture&&cv.se
 cv.addEventListener('pointermove',e=>{if(drag===null||!g||state!=='play')return;const d=(e.clientX-drag)*360/innerWidth*1.25;g.px=cl(g.px+d,14,346);g.vx=d*60;drag=e.clientX});
 const up=()=>drag=null;cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 const keys={};addEventListener('keydown',e=>keys[e.key]=1);addEventListener('keyup',e=>keys[e.key]=0);
-function pause(){if(state!=='play')return;state='pause';modal('Szünet','','Folytatás',()=>{state='play';show(null)},'Kilépés a menübe',()=>{save.coins+=g.coins;persist();toMenu()})}
+function pause(){if(state!=='play')return;state='pause';modal(L.pause,'',L.resume,()=>{state='play';show(null)},L.quit,()=>{save.coins+=g.coins;persist();toMenu()})}
 $('pauseB').onclick=pause;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
@@ -899,15 +984,25 @@ applyTheme(0);refreshMenu();
 const BUILD=parseInt('__BUILD__')||0,REPO='zsoltvir4gh-lang/zbees';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const APK=tag=>`https://github.com/${REPO}/releases/download/${tag}/zbees.apk`;
-function verText(){$('ver').textContent=NATIVE?`v0.6.${BUILD}`+(save.beta?' · TESZT MÓD (béta)':''):'v0.6 · web'}
+function verText(){$('ver').textContent=NATIVE?`v0.6.${BUILD}`+(save.beta?' · '+L.testMode:''):'v0.6 · web'}
 verText();
 if(!NATIVE){$('bApk').style.display='';$('bApk').onclick=()=>{location.href=APK('apk-latest')}}
 let pendingUpd=null;
 function showUpd(){
   if(!pendingUpd||state!=='menu'||!$('menu').classList.contains('on'))return;
   const u=pendingUpd;pendingUpd=null;
-  modal('Új verzió érhető el',`v0.6.${u.b}${save.beta?' (béta)':''}<br>A te verziód: v0.6.${BUILD}<br><br>A letöltés után koppints a fájlra a telepítéshez. A mentésed megmarad.`,
-    'Frissítés',()=>{location.href=u.url;show('menu')},'Később',()=>show('menu'));
+  modal(L.newVer,`v0.6.${u.b}${save.beta?' ('+L.beta+')':''}<br>${L.yourVer}: v0.6.${BUILD}<br><br>${L.updInfo}`,
+    L.update,()=>{show('menu');doUpdate(u)},L.later,()=>show('menu'));
+}
+async function doUpdate(u){
+  const U=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Updater;
+  if(!U){location.href=u.url;return}
+  try{
+    const c=await U.canInstall();
+    if(!c.ok){pendingUpd=u;modal(L.permT,L.permS,L.permOpen,async()=>{show('menu');await U.openInstallSettings()},L.later,()=>{pendingUpd=null;show('menu')});return}
+    $('ver').textContent=L.dl;
+    await U.download({url:u.url,title:'Zbees v0.6.'+u.b});
+  }catch(e){location.href=u.url}
 }
 async function checkUpdate(manual){
   if(!NATIVE)return;
@@ -917,8 +1012,8 @@ async function checkUpdate(manual){
     const d=await r.json(),m=/build=(\d+)/.exec(d.body||''),nb=m?+m[1]:0;
     const a=(d.assets||[]).find(x=>x.name==='zbees.apk');
     if(nb>BUILD){pendingUpd={b:nb,url:a?a.browser_download_url:APK(tag)};showUpd()}
-    else if(manual){$('ver').textContent=`v0.6.${BUILD} · ez a legfrissebb`;setTimeout(verText,2500)}
-  }catch(e){if(manual){$('ver').textContent='Nem sikerült ellenőrizni (nincs net?)';setTimeout(verText,2500)}}
+    else if(manual){$('ver').textContent=`v0.6.${BUILD} · ${L.latest}`;setTimeout(verText,2500)}
+  }catch(e){if(manual){$('ver').textContent=L.checkFail;setTimeout(verText,2500)}}
 }
 let verTaps=[];
 $('ver').onclick=()=>{
@@ -927,6 +1022,9 @@ $('ver').onclick=()=>{
   if(verTaps.length>=5){verTaps=[];save.beta=!save.beta;persist();verText();checkUpdate(true)}
 };
 setTimeout(()=>checkUpdate(false),1500);
+try{const U=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Updater;if(U)U.addListener('done',ev=>{if(!ev.ok){$('ver').textContent=L.dlFail;setTimeout(verText,4000)}else verText()})}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NATIVE&&state==='menu'){if(pendingUpd)setTimeout(showUpd,400);else setTimeout(()=>checkUpdate(false),600)}});
+LANGBIND();applyLang();
 const _rm=refreshMenu;refreshMenu=function(){_rm();setTimeout(showUpd,300)};
 $('load').remove();
 requestAnimationFrame(loop);
