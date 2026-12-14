@@ -1,0 +1,36 @@
+name: Promote beta to live
+
+on:
+  push:
+    branches: [main]
+    paths: [LIVE_BUILD]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch beta build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          WANT=$(tr -d ' \n' < LIVE_BUILD)
+          gh release view apk-beta -R ${{ github.repository }} --json body -q .body > body.txt
+          HAVE=$(grep -o 'build=[0-9]*' body.txt | cut -d= -f2)
+          echo "beta=$HAVE live-request=$WANT"
+          test "$HAVE" = "$WANT"
+          gh release download apk-beta -R ${{ github.repository }} -p zbees.apk
+          { echo "build=$HAVE"; echo "Zbees v0.6.$HAVE – stabil verzió. Töltsd le a zbees.apk fájlt a telefonodon és telepítsd."; } > live.txt
+      - name: Publish live release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: Zbees APK – legújabb verzió
+          body_path: live.txt
+          files: zbees.apk
+          prerelease: false
+          make_latest: true

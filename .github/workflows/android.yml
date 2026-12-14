@@ -3,6 +3,7 @@ name: Android APK
 on:
   push:
     branches: [main]
+    paths-ignore: [LIVE_BUILD]
   workflow_dispatch:
 
 permissions:
@@ -31,6 +32,8 @@ jobs:
         run: |
           mkdir -p app/www
           cp index.html three.min.js manifest.webmanifest icon-192.png icon-512.png app/www/
+          sed -i "s/__BUILD__/${{ github.run_number }}/" app/www/index.html
+          grep -c "parseInt('${{ github.run_number }}')" app/www/index.html
 
       - name: Capacitor Android project
         working-directory: app
@@ -67,12 +70,14 @@ jobs:
           name: zbees-apk
           path: zbees.apk
 
-      - name: Publish release
+      - name: Publish beta release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: apk-latest
-          name: Zbees APK – legújabb béta
-          body: "Automatikus build #${{ github.run_number }} (${{ github.sha }}). Töltsd le a zbees.apk fájlt a telefonodon és telepítsd."
+          tag_name: apk-beta
+          name: Zbees APK – béta (teszt)
+          body: |
+            build=${{ github.run_number }}
+            Béta build v0.6.${{ github.run_number }} (${{ github.sha }}). Tesztelésre.
           files: zbees.apk
-          prerelease: false
-          make_latest: true
+          prerelease: true
+          make_latest: false

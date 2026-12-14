@@ -26,7 +26,7 @@ h1{font-family:var(--lil);font-weight:400;font-size:88px;line-height:1;color:var
 h1 b{color:var(--goo);font-weight:400}
 h2{font-family:var(--lil);font-weight:400;font-size:40px;line-height:1.05;color:var(--honey);text-align:center;text-shadow:0 3px 0 #7a4300}
 .pub{font-weight:900;font-size:14px;letter-spacing:3px;color:#f2deb0;margin-top:-6px}
-.ver{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));font-size:12px;color:#d9c39a}
+.ver{position:absolute;bottom:max(12px,env(safe-area-inset-bottom));font-size:13px;color:#d9c39a;padding:10px 16px;cursor:pointer}
 p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
 .btn{font:900 20px Nunito,sans-serif;color:var(--ink);background:linear-gradient(#ffd35c,var(--honey2));border:0;border-radius:16px;padding:14px 26px;min-width:220px;box-shadow:0 5px 0 #8a4f00;cursor:pointer}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8a4f00}
@@ -92,9 +92,10 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
   <div class="pub">ZEEGAMES</div>
   <div class="coins" id="mCoins"></div>
   <button class="btn" id="bPlay">Játék</button>
+  <button class="btn sec" id="bApk" style="display:none">Android app letöltése</button>
   <button class="btn sec" id="bShop">Bolt</button>
   <button class="btn sec" id="bHelp">Hogyan játssz?</button>
-  <div class="ver">v0.5 béta</div>
+  <div class="ver" id="ver"></div>
 </div>
 
 <div id="levels" class="scr bg">
@@ -894,6 +895,39 @@ function loop(now){
   requestAnimationFrame(loop);
 }
 applyTheme(0);refreshMenu();
+/* ---------- app version, download, updates ---------- */
+const BUILD=parseInt('__BUILD__')||0,REPO='zsoltvir4gh-lang/zbees';
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const APK=tag=>`https://github.com/${REPO}/releases/download/${tag}/zbees.apk`;
+function verText(){$('ver').textContent=NATIVE?`v0.6.${BUILD}`+(save.beta?' · TESZT MÓD (béta)':''):'v0.6 · web'}
+verText();
+if(!NATIVE){$('bApk').style.display='';$('bApk').onclick=()=>{location.href=APK('apk-latest')}}
+let pendingUpd=null;
+function showUpd(){
+  if(!pendingUpd||state!=='menu'||!$('menu').classList.contains('on'))return;
+  const u=pendingUpd;pendingUpd=null;
+  modal('Új verzió érhető el',`v0.6.${u.b}${save.beta?' (béta)':''}<br>A te verziód: v0.6.${BUILD}<br><br>A letöltés után koppints a fájlra a telepítéshez. A mentésed megmarad.`,
+    'Frissítés',()=>{location.href=u.url;show('menu')},'Később',()=>show('menu'));
+}
+async function checkUpdate(manual){
+  if(!NATIVE)return;
+  const tag=save.beta?'apk-beta':'apk-latest';
+  try{
+    const r=await fetch(`https://api.github.com/repos/${REPO}/releases/tags/${tag}`,{cache:'no-store'});
+    const d=await r.json(),m=/build=(\d+)/.exec(d.body||''),nb=m?+m[1]:0;
+    const a=(d.assets||[]).find(x=>x.name==='zbees.apk');
+    if(nb>BUILD){pendingUpd={b:nb,url:a?a.browser_download_url:APK(tag)};showUpd()}
+    else if(manual){$('ver').textContent=`v0.6.${BUILD} · ez a legfrissebb`;setTimeout(verText,2500)}
+  }catch(e){if(manual){$('ver').textContent='Nem sikerült ellenőrizni (nincs net?)';setTimeout(verText,2500)}}
+}
+let verTaps=[];
+$('ver').onclick=()=>{
+  if(!NATIVE)return;
+  const now=Date.now();verTaps=verTaps.filter(t=>now-t<3000);verTaps.push(now);
+  if(verTaps.length>=5){verTaps=[];save.beta=!save.beta;persist();verText();checkUpdate(true)}
+};
+setTimeout(()=>checkUpdate(false),1500);
+const _rm=refreshMenu;refreshMenu=function(){_rm();setTimeout(showUpd,300)};
 $('load').remove();
 requestAnimationFrame(loop);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(g&&g.cols)[...g.cols.L,...g.cols.R].forEach(drawBlock)});
