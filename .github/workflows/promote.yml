@@ -24,7 +24,7 @@ jobs:
           echo "beta=$HAVE live-request=$WANT"
           test "$HAVE" = "$WANT"
           gh release download apk-beta -R ${{ github.repository }} -p zbees.apk
-          { echo "build=$HAVE"; echo "Zbees v0.6.$HAVE – stabil verzió. Töltsd le a zbees.apk fájlt a telefonodon és telepítsd."; } > live.txt
+          { echo "build=$HAVE"; echo "Zbees v0.7.$HAVE – stabil verzió. Töltsd le a zbees.apk fájlt a telefonodon és telepítsd."; } > live.txt
       - name: Publish live release
         uses: softprops/action-gh-release@v2
         with:
