@@ -716,13 +716,19 @@ for(const [x,c] of [[-5.82,'#b47cff'],[-2.18,'#b47cff'],[2.18,'#45d4ff'],[5.82,'
 const TXL=new T.TextureLoader(),TXC={};
 function ldTex(n,rx,ry){const k=n+'|'+rx+'|'+ry;if(TXC[k])return Promise.resolve(TXC[k]);return new Promise(res=>TXL.load('textures/'+n+'.jpg',t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=ren.capabilities.getMaxAnisotropy();TXC[k]=t;res(t)},undefined,()=>res(null)))}
 const CANV={},TXB=[0.78,0.72,0.9,0.78,1,0.8,0.82,1,0.78,0.68];let hiTok=0;
+const ACGT=[['WoodFloor041','Moss001','Grass001',[1,0.72,0.85]],['PavingStones152','Ice001','Snow009A',[0.9,0.95,0.9]],['WoodFloor041','Ground068','Ground040',[0.7,0.7,0.8]],['PavingStones152','Ground080','Ground080',[0.85,0.8,0.82]],['Rock030','Lava005','Rock030',[1,1,0.8]],['Ground080','Gravel023','Ground080',[0.85,0.85,0.9]],['WoodFloor041','Moss001','Ground040',[0.8,0.65,0.85]],['Road012C','DiamondPlate001','Road012C',[1,0.6,1]],['DiamondPlate001','Gravel033','Gravel033',[0.7,0.85,0.85]],null];
 function hiTex(i){const tok=++hiTok,th=THEMES[i],[L0,M0,R0]=laneTops,gm=ground.material;
-  const reset=()=>{L0.map=texL;M0.map=texM;R0.map=texR;gm.map=texG;[L0,M0,R0,gm].forEach(m=>{m.normalMap=null;m.needsUpdate=true});L0.color.set('#fff');R0.color.set('#fff');gm.color.set('#fff')};
+  const reset=()=>{L0.map=texL;M0.map=texM;R0.map=texR;gm.map=texG;[L0,M0,R0,gm].forEach(m=>{m.normalMap=null;m.roughnessMap=null;m.needsUpdate=true});L0.color.set('#fff');R0.color.set('#fff');gm.color.set('#fff')};
   if(SET().gfx==='lo'){reset();return}
+  const A=ACGT[i];
+  if(A){const ld3=(n,rx,ry)=>Promise.all([ldTex('acg/'+n+'_c',rx,ry),ldTex('acg/'+n+'_n',rx,ry),ldTex('acg/'+n+'_r',rx,ry)]);
+    Promise.all([ld3(A[0],1,20),ld3(A[1],1,20),ld3(A[2],40,40)]).then(([r,sd,gr])=>{if(tok!==hiTok)return;if(!r[0]||!sd[0]||!gr[0]){reset();return}
+      const set=(m,t,k,ns)=>{m.map=t[0];m.normalMap=t[1];m.roughnessMap=t[2];m.roughness=1;m.normalScale.set(ns,ns);m.color.setScalar(k);m.needsUpdate=true};
+      set(M0,r,A[3][0]*(MIDL[i]||1),1.2);set(L0,sd,A[3][1],1.1);set(R0,sd,A[3][1],1.1);L0.color.multiply(new T.Color('#efe6ff'));R0.color.multiply(new T.Color('#e6f6ff'));set(gm,gr,A[3][2],1)});return}
   Promise.all([ldTex('road_'+th.bridge,1,9),ldTex('road_'+th.bridge+'_n',1,9),ldTex('side_'+th.bridge,1,12),ldTex('side_'+th.bridge+'_n',1,12),ldTex('gr_'+i,30,30),ldTex('gr_'+i+'_n',30,30)]).then(([rm,rn,sm,sn,gm2,gn])=>{
     if(tok!==hiTok)return;if(!rm||!sm||!gm2){reset();return}
-    M0.map=rm;M0.normalMap=rn;M0.normalScale.set(1,1);M0.roughness=th.bridge==='gold'||th.bridge==='neon'?0.45:0.82;
-    L0.map=R0.map=sm;L0.normalMap=R0.normalMap=sn;const tb=TXB[i];M0.color.setScalar(tb*(MIDL[i]||1));L0.color.set('#e2d4ff').multiplyScalar(tb);R0.color.set('#d4f0ff').multiplyScalar(tb);gm.color.setScalar(tb);
+    M0.map=rm;M0.normalMap=rn;M0.roughnessMap=null;M0.normalScale.set(1,1);M0.roughness=th.bridge==='gold'||th.bridge==='neon'?0.45:0.82;
+    L0.map=R0.map=sm;L0.normalMap=R0.normalMap=sn;L0.roughnessMap=R0.roughnessMap=gm.roughnessMap=null;const tb=TXB[i];M0.color.setScalar(tb*(MIDL[i]||1));L0.color.set('#e2d4ff').multiplyScalar(tb);R0.color.set('#d4f0ff').multiplyScalar(tb);gm.color.setScalar(tb);
     gm.map=gm2;gm.normalMap=gn;gm.normalScale.set(1.2,1.2);[L0,M0,R0,gm].forEach(m=>m.needsUpdate=true)})}
 const ground=new T.Mesh(new T.PlaneGeometry(220,220),new T.MeshStandardMaterial({map:texG,roughness:1}));
 ground.rotation.x=-PI/2;ground.position.set(0,-2.2,-30);ground.receiveShadow=true;world.add(ground);
