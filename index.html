@@ -2331,7 +2331,7 @@ async function loadModels(){
     const [hz,bee,sol]=await Promise.all([ld('models/hazmat.glb'),ld('models/bee.glb'),ld('models/soldier.glb').catch(()=>null)]);
     hzGltf=hz;solGltf=sol;
     try{ROB=await ld('models/robot_George.glb');let tex=null;ROB.scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.map)tex=o.material.map});if(tex)rMat=mkRMat(tex);else ROB=null}catch(e){ROB=null;logErr('robot: '+e.message,1)}
-    try{ROB2=await ld('models/robot_Mike.glb');let tex=null;ROB2.scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.map)tex=o.material.map});if(tex)rMat2=mkRMat(tex);else ROB2=null}catch(e){ROB2=null}
+    if(0)try{ROB2=await ld('models/robot_Mike.glb');let tex=null;ROB2.scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.map)tex=o.material.map});if(tex)rMat2=mkRMat(tex);else ROB2=null}catch(e){ROB2=null}
     buildKeeperFrames();
     const bcol={Main:'#c9d64a',Main_2:'#2b2a14',Eyes:'#ff2a2a',Wings:'#e6f6ff',Tongue:'#6aa52e',Teeth:'#e8e0c8'};
     const bf=bakeAnim(bee,'Flying',BF,()=>true,m=>new T.Color(bcol[m&&m.name]||'#c9d64a'));
@@ -2482,7 +2482,7 @@ function loopBody(now){
   cam.position.set(CAM0.x,CAM0.y*camZ,CAM0.z*camZ+(camZ-1)*4);cam.position.x+=(g?wx(g.px)*0.12+cl(g.vx*0.0016,-0.5,0.5):0)+R(-1,1)*shake*0.3;cam.position.y+=R(-1,1)*shake*0.3;
   let lk=LOOK;if(g&&g.camF){const f=g.camF;f.t+=dt;const k=Math.sin(Math.min(1,f.t/f.d)*PI)*f.z;if(f.t>=f.d)g.camF=null;else{camT.set(wx(f.x),1.5,wz(f.y));cam.position.lerp(camT,k*0.55);lk=lookT.copy(LOOK).lerp(camT,k)}}
   cam.lookAt(lk);if(g){camRoll+=(cl(-g.vx*0.00012,-0.035,0.035)-camRoll)*Math.min(1,dt*6);cam.rotateZ(camRoll)}
-  if(state==='menu'||!g)menuCam(time);else if(podium.visible){podium.visible=false;menuBees.count=0}
+  if(state==='menu'||!g)menuCam(time);else if(menuBees.count){podium.visible=false;menuBees.count=0}
 }
 applyTheme(0);refreshMenu();
 /* ---------- app version, download, updates ---------- */
