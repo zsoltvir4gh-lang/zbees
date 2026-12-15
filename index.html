@@ -2327,7 +2327,7 @@ function loopBody(now){
   cam.position.set(CAM0.x,CAM0.y*camZ,CAM0.z*camZ+(camZ-1)*4);cam.position.x+=(g?wx(g.px)*0.12+cl(g.vx*0.0016,-0.5,0.5):0)+R(-1,1)*shake*0.3;cam.position.y+=R(-1,1)*shake*0.3;
   let lk=LOOK;if(g&&g.camF){const f=g.camF;f.t+=dt;const k=Math.sin(Math.min(1,f.t/f.d)*PI)*f.z;if(f.t>=f.d)g.camF=null;else{camT.set(wx(f.x),1.5,wz(f.y));cam.position.lerp(camT,k*0.55);lk=lookT.copy(LOOK).lerp(camT,k)}}
   cam.lookAt(lk);if(g){camRoll+=(cl(-g.vx*0.00012,-0.035,0.035)-camRoll)*Math.min(1,dt*6);cam.rotateZ(camRoll)}
-  if(state==='menu'||!g)menuCam(time);
+  if(state==='menu'||!g)menuCam(time);else if(podium.visible){podium.visible=false;menuBees.count=0}
 }
 applyTheme(0);refreshMenu();
 /* ---------- app version, download, updates ---------- */
