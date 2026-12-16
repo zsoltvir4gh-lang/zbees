@@ -76,6 +76,7 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
 @keyframes cdPop{0%{opacity:0;transform:scale(2.4)}15%{opacity:1;transform:scale(1)}70%{opacity:1;transform:scale(.95)}100%{opacity:0;transform:scale(.7)}}
 .flyIco{position:fixed;width:56px;height:56px;z-index:3;pointer-events:none;transform:translate(-50%,-50%) scale(1.3);transition:left .5s cubic-bezier(.5,0,.8,.6),top .5s cubic-bezier(.5,-0.6,.8,.6),transform .5s,opacity .5s;filter:drop-shadow(0 0 8px #ffd860)}
 #fade{position:fixed;inset:0;background:#1b1408;opacity:0;pointer-events:none;z-index:7}
+#acct .acin{font:800 16px Nunito,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid #6a4a18;background:#fff8e8;width:min(300px,80vw);margin:4px 0;box-sizing:border-box}#acOut,#acIn{display:flex;flex-direction:column;align-items:center;gap:8px}#acMsg{color:#ffd35c}
 #dayInfo{font:800 13px Nunito,system-ui,sans-serif;color:#e8d8b4;text-align:center;max-width:300px;margin:-4px 0 4px;line-height:1.35}#dayInfo b{color:#ffd35c}
 #toast{position:fixed;left:50%;top:-120px;transform:translateX(-50%);z-index:9;display:flex;gap:10px;align-items:center;background:linear-gradient(#5b4420,#2b1e08);border:2px solid #ffd35c;border-radius:16px;padding:10px 16px;color:#fff;font:900 14px Nunito,system-ui,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.5);transition:top .45s cubic-bezier(.2,1.4,.4,1);max-width:86vw}
 #toast.on{top:max(14px,env(safe-area-inset-top))}#toast i{font-style:normal;font-size:26px}#toast small{display:block;color:#ffd35c;font:800 12px Nunito,system-ui,sans-serif}
@@ -220,8 +221,26 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
   <div class="srow"><span id="sVib"></span><div class="tabs" data-k="vib"><button data-v="1"></button><button data-v="0"></button></div></div>
   <div class="srow"><span id="sGfx"></span><div class="tabs" data-k="gm"><button data-v="auto"></button><button data-v="hi"></button><button data-v="lo"></button></div></div>
   <p class="t" id="sInfo" style="font-size:13px"></p>
+  <button class="btn sec" id="bAcct"></button>
   <button class="btn sec" id="bDiag"></button>
   <button class="btn sec" data-back>Vissza</button>
+</div>
+<div id="acct" class="scr bg">
+  <h2 id="hAcct"></h2>
+  <div id="acOut">
+    <input id="acMail" type="email" autocomplete="email" class="acin">
+    <input id="acPw" type="password" autocomplete="current-password" class="acin">
+    <button class="btn" id="acLogin"></button>
+    <button class="btn sec" id="acReg"></button>
+    <button class="btn sec" id="acForgot" style="font-size:14px;padding:8px 14px"></button>
+  </div>
+  <div id="acIn">
+    <p class="t" id="acWho"></p>
+    <button class="btn" id="acSync"></button>
+    <button class="btn sec" id="acOutB"></button>
+  </div>
+  <p class="t" id="acMsg" style="font-size:14px;min-height:20px"></p>
+  <button class="btn sec" id="acBack"></button>
 </div>
 
 <div id="hs" class="scr bg">
@@ -303,7 +322,8 @@ let save={coins:0,unlocked:1,owned:['white','honey','h_none','k_none','f_none'],
 try{const s=JSON.parse(localStorage.getItem('zbees_v1'));if(s)Object.assign(save,s)}catch(e){}
 ['h_none','k_none','f_none','hazmat'].forEach(i=>{if(!save.owned.includes(i))save.owned.push(i)});save.hat=save.hat||'h_none';save.sh=save.sh||'sh_none';if(!save.owned.includes('sh_none'))save.owned.push('sh_none');save.kfx=save.kfx||'k_none';save.flag=save.flag||'f_none';
 function SET(){if(!save.set)save.set={sfx:1,music:1,vib:1,gfx:'hi'};return save.set}
-function persist(){try{localStorage.setItem('zbees_v1',JSON.stringify(save))}catch(e){}}
+function persistRaw(){try{localStorage.setItem('zbees_v1',JSON.stringify(save))}catch(e){}}
+function persist(){save.dirty=1;persistRaw();try{if(save.acct)CL.soon()}catch(e){}}
 const skinCol=()=>(SKINS.find(s=>s.id===save.skin)||SKINS[0]).c;
 /* ================= languages ================= */
 const I18N={
@@ -1058,7 +1078,7 @@ function hzMesh(kind){
 function killHz(h){if(h.m){scene.remove(h.m);h.m.mats.forEach(m=>m.dispose());if(h.m.exc){scene.remove(h.m.exc);h.m.exc.material.dispose()}h.m=null}}
 
 /* ================= screens ================= */
-const screens=['menu','levels','shop','help','modal','hs','set','modes','tro'];
+const screens=['menu','levels','shop','help','modal','hs','set','modes','tro','acct'];
 function show(id){
   {const f=$('fade');if(f){f.style.transition='none';f.style.opacity=1;requestAnimationFrame(()=>{f.style.transition='opacity .3s';f.style.opacity=0})}}
   if(id!=='shop'&&$('shop').classList.contains('on'))shopRevert();
@@ -1092,7 +1112,63 @@ function perfStep(){if(SET().gm==='hi')return;save.perf=Math.min(3,(save.perf||0
 function applyGfx(){const lo=SET().gfx==='lo',pp=save.perf||0;if(themeI>=0)applyLights(themeI);ren.setPixelRatio(pp>=3?0.6:pp>=2?0.75:lo?1:Math.min(window.devicePixelRatio||1,2));sun.castShadow=!lo;sun.shadow.mapSize.set(lo?1024:2048,lo?1024:2048);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}resize()}
 setTimeout(()=>{applyPerf();applyGfx();muteIcon()},0);
 function muteIcon(){$('bMute').textContent=(SET().sfx||SET().music)?'🔊':'🔇'}
-function buildSet(){$('hSet').textContent=L.settings;$('bDiag').textContent=L.diag;$('sSfx').textContent=L.sfxL;$('sMus').textContent=L.musL;$('sVib').textContent=L.vibL;$('sGfx').textContent=L.gfxL;$('sInfo').textContent=L.gfxInfo;
+/* ---------- account + cloud save (Firebase REST, no SDK) ---------- */
+const FB={key:'AIzaSyCol6xkDN6rj1zjJjBlFainsKegu03wA1o',pid:'zbees-af60d'};
+const ACL={hu:{acct:'Fiók és felhőmentés',login:'Bejelentkezés',reg:'Új fiók',forgot:'Elfelejtett jelszó',mail:'E-mail cím',pw:'Jelszó (min. 6 karakter)',who:e=>`Bejelentkezve: ${e}`,last:t=>`Utolsó felhőmentés: ${t}`,never:'Még nincs felhőmentés',sync:'Mentés most',out:'Kijelentkezés',back:'Vissza',busy:'Kapcsolódás…',ok:'Kész!',saved:'Elmentve a felhőbe',sent:'Elküldtük a jelszó-visszaállító e-mailt',noCfg:'A felhőmentés még nincs beállítva',net:'Nincs kapcsolat – később újrapróbálom',
+  E:{EMAIL_EXISTS:'Ezzel az e-maillel már van fiók – jelentkezz be',INVALID_LOGIN_CREDENTIALS:'Hibás e-mail vagy jelszó',INVALID_PASSWORD:'Hibás jelszó',EMAIL_NOT_FOUND:'Nincs ilyen fiók',INVALID_EMAIL:'Érvénytelen e-mail cím',WEAK_PASSWORD:'Túl rövid jelszó (min. 6 karakter)',MISSING_PASSWORD:'Add meg a jelszót',TOO_MANY_ATTEMPTS_TRY_LATER:'Túl sok próbálkozás, próbáld később',USER_DISABLED:'A fiók le van tiltva'},
+  cfT:'Melyik haladás maradjon?',cfS:'A felhőben és ezen a telefonon is van mentés.',cloud:'Felhő',phone:'Ez a telefon',sum:d=>`◉ ${d.coins||0} · ${d.unlocked||1}. pálya · 🏆 ${Object.keys(d.tro||{}).length}`,acctB:'Fiók / felhőmentés'},
+ en:{acct:'Account & cloud save',login:'Log in',reg:'Create account',forgot:'Forgot password',mail:'E-mail',pw:'Password (min. 6 characters)',who:e=>`Logged in: ${e}`,last:t=>`Last cloud save: ${t}`,never:'No cloud save yet',sync:'Save now',out:'Log out',back:'Back',busy:'Connecting…',ok:'Done!',saved:'Saved to the cloud',sent:'Password reset e-mail sent',noCfg:'Cloud save is not set up yet',net:'No connection – will retry later',
+  E:{EMAIL_EXISTS:'An account with this e-mail exists – log in',INVALID_LOGIN_CREDENTIALS:'Wrong e-mail or password',INVALID_PASSWORD:'Wrong password',EMAIL_NOT_FOUND:'No such account',INVALID_EMAIL:'Invalid e-mail',WEAK_PASSWORD:'Password too short (min. 6)',MISSING_PASSWORD:'Enter a password',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many attempts, try later',USER_DISABLED:'Account disabled'},
+  cfT:'Which progress should stay?',cfS:'There is a save in the cloud and on this phone.',cloud:'Cloud',phone:'This phone',sum:d=>`◉ ${d.coins||0} · level ${d.unlocked||1} · 🏆 ${Object.keys(d.tro||{}).length}`,acctB:'Account / cloud save'},
+ de:{acct:'Konto & Cloud-Speicher',login:'Anmelden',reg:'Konto erstellen',forgot:'Passwort vergessen',mail:'E-Mail',pw:'Passwort (min. 6 Zeichen)',who:e=>`Angemeldet: ${e}`,last:t=>`Letzte Cloud-Speicherung: ${t}`,never:'Noch keine Cloud-Speicherung',sync:'Jetzt speichern',out:'Abmelden',back:'Zurück',busy:'Verbinde…',ok:'Fertig!',saved:'In der Cloud gespeichert',sent:'E-Mail zum Zurücksetzen gesendet',noCfg:'Cloud-Speicher ist noch nicht eingerichtet',net:'Keine Verbindung – später neuer Versuch',
+  E:{EMAIL_EXISTS:'Konto existiert bereits – bitte anmelden',INVALID_LOGIN_CREDENTIALS:'Falsche E-Mail oder Passwort',INVALID_PASSWORD:'Falsches Passwort',EMAIL_NOT_FOUND:'Kein solches Konto',INVALID_EMAIL:'Ungültige E-Mail',WEAK_PASSWORD:'Passwort zu kurz (min. 6)',MISSING_PASSWORD:'Passwort eingeben',TOO_MANY_ATTEMPTS_TRY_LATER:'Zu viele Versuche, später erneut',USER_DISABLED:'Konto gesperrt'},
+  cfT:'Welcher Fortschritt soll bleiben?',cfS:'Es gibt einen Spielstand in der Cloud und auf diesem Handy.',cloud:'Cloud',phone:'Dieses Handy',sum:d=>`◉ ${d.coins||0} · Level ${d.unlocked||1} · 🏆 ${Object.keys(d.tro||{}).length}`,acctB:'Konto / Cloud-Speicher'}};
+const AL=()=>ACL[save.lang]||ACL.en;
+const CL=(()=>{let idT=null,idExp=0,tm=null,busy=false;
+  const base=()=>{let o=null;try{o=JSON.parse(localStorage.getItem('zb_fbbase')||'null')}catch(e){}return o||{auth:'https://identitytoolkit.googleapis.com/v1/',tok:'https://securetoken.googleapis.com/v1/',fs:'https://firestore.googleapis.com/v1/'}};
+  const cfg=()=>{let c=FB;try{const o=JSON.parse(localStorage.getItem('zb_fbcfg')||'null');if(o)c=o}catch(e){}return c};
+  const ready=()=>!!(cfg().key&&cfg().pid);
+  const err=async r=>{let m='NET';try{const j=await r.json();m=(j.error&&j.error.message)||String(r.status)}catch(e){}return m.split(' ')[0].split(':')[0]};
+  async function auth(ep,body){const r=await fetch(base().auth+'accounts:'+ep+'?key='+cfg().key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await err(r));return r.json()}
+  async function token(){if(idT&&Date.now()<idExp)return idT;const a=save.acct;if(!a||!a.rt)throw new Error('NOAUTH');
+    const r=await fetch(base().tok+'token?key='+cfg().key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});if(!r.ok){const m=await err(r);if(/TOKEN_EXPIRED|INVALID_REFRESH_TOKEN|USER_NOT_FOUND|USER_DISABLED/.test(m)){save.acct=null;persistRaw()}throw new Error(m)}
+    const j=await r.json();idT=j.id_token;idExp=Date.now()+(+j.expires_in-120)*1000;if(j.refresh_token&&j.refresh_token!==a.rt){a.rt=j.refresh_token;persistRaw()}return idT}
+  const docURL=()=>base().fs+`projects/${cfg().pid}/databases/(default)/documents/saves/${save.acct.uid}`;
+  async function get(){const t=await token();const r=await fetch(docURL(),{headers:{Authorization:'Bearer '+t}});if(r.status===404)return null;if(!r.ok)throw new Error(await err(r));const j=await r.json();const f=j.fields||{};return {ts:+((f.ts||{}).integerValue||0),data:JSON.parse((f.data||{}).stringValue||'{}')}}
+  function pack(){const c=JSON.parse(JSON.stringify(save));for(const k of ['perf','beta','acct','dirty','syncTs','dealSeen'])delete c[k];if(c.set){delete c.set.gfx;delete c.set.gm}return c}
+  function apply(d,ts){const keep={perf:save.perf,beta:save.beta,acct:save.acct,set:save.set};for(const k of Object.keys(save))if(!(k in keep))delete save[k];Object.assign(save,d);save.perf=keep.perf;save.beta=keep.beta;save.acct=keep.acct;save.set=Object.assign({},d.set||{},{gfx:keep.set&&keep.set.gfx,gm:keep.set&&keep.set.gm});
+    save.syncTs=ts;save.dirty=0;persistRaw();try{if(save.lang&&I18N[save.lang])applyLang&&applyLang(save.lang)}catch(e){}try{applyLook()}catch(e){}refreshMenu()}
+  async function put(){const t=await token(),ts=Date.now();const body={fields:{data:{stringValue:JSON.stringify(pack())},ts:{integerValue:String(ts)},email:{stringValue:save.acct.email||''}}};
+    const r=await fetch(docURL(),{method:'PATCH',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await err(r));save.syncTs=ts;save.dirty=0;save.acct.last=ts;persistRaw();return ts}
+  const empty=()=>(save.unlocked||1)<=1&&(save.coins||0)<300&&!Object.keys(save.tro||{}).length&&!Object.keys(save.up||{}).length;
+  function ask(c){return new Promise(res=>{const A=AL(),prev=screens.find(id=>$(id).classList.contains('on'))||'menu',back=()=>show(prev==='modal'?'menu':prev);modal(A.cfT,`${A.cfS}<br><br><b>☁️ ${A.cloud}</b><br>${A.sum(c.data)}<br><br><b>📱 ${A.phone}</b><br>${A.sum(save)}`,'☁️ '+A.cloud,()=>{back();res('cloud')},'📱 '+A.phone,()=>{back();res('phone')})})}
+  async function sync(first){if(!ready()||!save.acct||busy)return;busy=true;try{const c=await get();
+      if(!c){await put();return}
+      if(first){if(empty()){apply(c.data,c.ts);return}const w=await ask(c);if(w==='cloud')apply(c.data,c.ts);else await put();return}
+      if(c.ts===save.syncTs){if(save.dirty)await put();return}
+      if(!save.dirty){apply(c.data,c.ts);return}
+      if(['play','pause','dead','won'].includes(state))return;const w=await ask(c);if(w==='cloud')apply(c.data,c.ts);else await put()}
+    finally{busy=false;try{if($('acct').classList.contains('on'))buildAcct()}catch(e){}}}
+  function soon(){if(!ready())return;clearTimeout(tm);tm=setTimeout(()=>{if(typeof state!=='undefined'&&state==='play'){soon();return}sync(false).catch(e=>logErr('cloud: '+e.message,1))},5000)}
+  async function enter(ep,email,pw){const j=await auth(ep,{email,password:pw,returnSecureToken:true});save.acct={uid:j.localId,email:j.email||email,rt:j.refreshToken};idT=j.idToken;idExp=Date.now()+(+j.expiresIn-120)*1000;save.syncTs=0;persistRaw();await sync(true)}
+  return {ready,enter,sync,soon,reset:email=>auth('sendOobCode',{requestType:'PASSWORD_RESET',email}),out:()=>{save.acct=null;idT=null;save.syncTs=0;persistRaw()},put:async()=>{busy=true;try{return await put()}finally{busy=false}}}})();
+function acMsg(t){$('acMsg').textContent=t||''}
+function acErr(e){const A=AL(),m=e&&e.message;acMsg(A.E[m]||(m==='NET'||/fetch|network/i.test(m)?A.net:(m||'?')))}
+function buildAcct(){const A=AL();$('hAcct').textContent=A.acct;$('acBack').textContent=A.back;$('acMail').placeholder=A.mail;$('acPw').placeholder=A.pw;$('acLogin').textContent=A.login;$('acReg').textContent=A.reg;$('acForgot').textContent=A.forgot;$('acSync').textContent=A.sync;$('acOutB').textContent=A.out;
+  const inn=!!save.acct;$('acOut').style.display=inn?'none':'flex';$('acIn').style.display=inn?'flex':'none';
+  if(inn)$('acWho').innerHTML=A.who(save.acct.email)+'<br><small>'+(save.acct.last?A.last(new Date(save.acct.last).toLocaleString(save.lang==='hu'?'hu-HU':save.lang==='de'?'de-DE':'en-GB')):A.never)+'</small>';
+  if(!CL.ready())acMsg(A.noCfg)}
+async function acDo(fn,okMsg){const A=AL();if(!CL.ready()){acMsg(A.noCfg);return}acMsg(A.busy);document.querySelectorAll('#acct button').forEach(b=>b.disabled=true);try{await fn();acMsg(okMsg||A.ok);buildAcct()}catch(e){acErr(e)}finally{document.querySelectorAll('#acct button').forEach(b=>b.disabled=false)}}
+$('acLogin').onclick=()=>acDo(()=>CL.enter('signInWithPassword',$('acMail').value.trim(),$('acPw').value));
+$('acReg').onclick=()=>acDo(()=>CL.enter('signUp',$('acMail').value.trim(),$('acPw').value));
+$('acForgot').onclick=()=>acDo(()=>CL.reset($('acMail').value.trim()),AL().sent);
+$('acSync').onclick=()=>acDo(async()=>{await CL.sync(false);if(save.dirty||!save.acct.last)await CL.put()},AL().saved);
+$('acOutB').onclick=()=>{CL.out();acMsg('');buildAcct()};
+$('acBack').onclick=()=>{buildSet();show('set')};
+$('bAcct').onclick=()=>{acMsg('');buildAcct();show('acct')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&save.acct&&save.dirty)CL.sync(false).catch(()=>{})});
+setTimeout(()=>{if(save.acct)CL.sync(false).catch(e=>logErr('cloud: '+e.message,1))},2500);
+function buildSet(){$('bAcct').textContent='☁️ '+AL().acctB+(save.acct?' ✓':'');$('hSet').textContent=L.settings;$('bDiag').textContent=L.diag;$('sSfx').textContent=L.sfxL;$('sMus').textContent=L.musL;$('sVib').textContent=L.vibL;$('sGfx').textContent=L.gfxL;$('sInfo').textContent=L.gfxInfo;
   document.querySelectorAll('#set .tabs').forEach(t=>{const k=t.dataset.k;t.querySelectorAll('button').forEach(b=>{const v=b.dataset.v;b.textContent=k==='gm'?(v==='hi'?L.gHi:v==='lo'?L.gLo:L.gAuto):(v==='1'?L.on:L.off);b.classList.toggle('on',String(SET()[k])===v);
     b.onclick=()=>{if(k==='gm'){SET().gm=v;resolveGfx(true);persist();location.reload();return}SET()[k]=+v;persist();AU.apply();applyGfx();muteIcon();buildSet()}})})}
 $('bHs').onclick=()=>{hsV.diff=save.diff||'n';buildHs();show('hs')};
@@ -2762,7 +2838,7 @@ const _rm=refreshMenu;refreshMenu=function(){_rm();setTimeout(showUpd,300)};
 loadModels().then(()=>window.ZINTRO&&ZINTRO.ready());
 requestAnimationFrame(loop);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(g&&g.cols)[...g.cols.L,...g.cols.R].forEach(drawBlock)});
-window.__zb={setSh:v=>{save.sh=v},ith:()=>({ITH,ITHDOG,WGEO,KB,KMV}),fx:()=>({composer,bloom,grade,ren,scene}),get g(){return g},startRun,get state(){return state},step:n=>{for(let i=0;i<n&&state==='play';i++)update(1/30)},atk:()=>{const b=bossAlive();if(b)attack(b);return g.haz.length},attack,tier,setState:v=>{state=v},spawn:(k,x,y)=>spawnBee(k,x,y),dbg:{beeOut:()=>beeOut,beeMat:()=>beeMat,bees:()=>beeIMs},skin:id=>{save.skin=id;buildKeepers();buildKeeperFrames()},cam:(z,y)=>{CAM0.set(0,y,z);LOOK.set(0,0,z-8)},camL:(a,b,c,d,e,f)=>{CAM0.set(a,b,c);LOOK.set(d,e,f)}};
+window.__zb={get save(){return save},CL:()=>CL,setSh:v=>{save.sh=v},ith:()=>({ITH,ITHDOG,WGEO,KB,KMV}),fx:()=>({composer,bloom,grade,ren,scene}),get g(){return g},startRun,get state(){return state},step:n=>{for(let i=0;i<n&&state==='play';i++)update(1/30)},atk:()=>{const b=bossAlive();if(b)attack(b);return g.haz.length},attack,tier,setState:v=>{state=v},spawn:(k,x,y)=>spawnBee(k,x,y),dbg:{beeOut:()=>beeOut,beeMat:()=>beeMat,bees:()=>beeIMs},skin:id=>{save.skin=id;buildKeepers();buildKeeperFrames()},cam:(z,y)=>{CAM0.set(0,y,z);LOOK.set(0,0,z-8)},camL:(a,b,c,d,e,f)=>{CAM0.set(a,b,c);LOOK.set(d,e,f)}};
 }
 </script>
 </body>
