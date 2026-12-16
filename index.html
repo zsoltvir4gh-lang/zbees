@@ -307,7 +307,7 @@ function persist(){try{localStorage.setItem('zbees_v1',JSON.stringify(save))}cat
 const skinCol=()=>(SKINS.find(s=>s.id===save.skin)||SKINS[0]).c;
 /* ================= languages ================= */
 const I18N={
-hu:{play:'Játék',apk:'Android app letöltése',shop:'Bolt',help:'Hogyan játssz?',pickLvl:'Válassz pályát',diag:"Diagnosztika",copy:"Másolás",copied:"Kimásolva!",perfLo:"Gyenge eszköz – egyszerűsített grafika bekapcsolva",errT:"Hiba történt",close:"Bezár",noErr:"Nincs rögzített hiba.",sigN:["Kettős fullánk-legyező!", "Jégeső!", "Méregfelhő!", "Homokörvény!", "Tűzgolyó-zápor!", "Buborékcsapda!", "Földrengető zuhanás!", "Lézerháló!", "Meteorzápor!", "Palotaőrök!","Gépágyú-sorozat!","Földrengető zuhanás!","Buborékcsapda!","Meteorzápor!","Lézerháló!","Levélvihar!","Gépágyú-sorozat!","Lézerháló!","Halálfelhő!","Pokoli őrök!"],trapped:"Csapdába estél!",guardsUp:"Az őrök védik!",guardsDown:"Pajzs leomlott!",cdGo:"HARC!",bon:{"bDmg": "Sebzés +10%", "bRate": "Tűzgyorsaság +8%", "bPierce": "Átütés +1", "bCrit": "Kritikus +5%", "bHeal": "Erősítés"},spU:{"shield": "Pajzsos katona", "drone": "Drónpilóta", "dog": "K9 kutya"},shieldUp:"Pajzs!",blocked:"Hárítva!",warnT:"FIGYELEM!",warnS:"Boss közeledik",swarmIn:"A raj érkezik:",hats:"Sisakok",kfx:"Ölési effektek",flags:"Zászlók",none:"Nincs",enraged:'Feldühödött!',settings:"Beállítások",sfxL:"Hangeffektek",musL:"Zene",vibL:"Rezgés",gfxL:"Grafika",on:"Be",off:"Ki",gHi:"Magas",gLo:"Alacsony",gAuto:"Auto",gfxInfo:"Alacsony grafika: nincs ragyogás és árnyék – gyengébb telefonokra.",hsBtn:"Ranglista",tabLv:"Pályák",tabCamp:"Kampány",tabTot:"Összes pont",mine:"Saját",world:"Világ",soon:"Hamarosan! A felhős ranglista később érkezik.",nickT:"Add meg a beceneved",nickOk:"Mentés",pts:"Pont",bLives:"Életbónusz",bTeam:"Csapatbónusz",bClean:"Érintetlen bónusz",bTime:"Időbónusz",lvlScore:"Pálya pontszám",runScore:"Kampány összesen",newBest:"Új rekord!",noScores:"Még nincs eredmény.",reached:"Elért pálya",totalPts:"Összes szerzett pont",diffN:'Normál',diffH:'Nehéz',hardTag:'Nehéz',airN:'Légicsapás',mgN:'Harci helikopter',spReady:'Új fegyver: ',airGo:'Légicsapás!',mgGo:'Helikopter érkezik!',back:'Vissza',
+hu:{play:'Játék',apk:'Android app letöltése',shop:'Bolt',help:'Hogyan játssz?',pickLvl:'Válassz pályát',diag:"Diagnosztika",copy:"Másolás",copied:"Kimásolva!",perfLo:"Gyenge eszköz – egyszerűsített grafika bekapcsolva",errT:"Hiba történt",close:"Bezár",noErr:"Nincs rögzített hiba.",sigN:["Kettős fullánk-legyező!", "Jégeső!", "Méregfelhő!", "Homokörvény!", "Tűzgolyó-zápor!", "Buborékcsapda!", "Földrengető zuhanás!", "Lézerháló!", "Meteorzápor!", "Palotaőrök!","Gépágyú-sorozat!","Földrengető zuhanás!","Buborékcsapda!","Meteorzápor!","Lézerháló!","Levélvihar!","Gépágyú-sorozat!","Lézerháló!","Halálfelhő!","Pokoli őrök!"],trapped:"Csapdába estél!",guardsUp:"Az őrök védik!",guardsDown:"Pajzs leomlott!",cdGo:"HARC!",bon:{"bDmg": "Sebzés +10%", "bRate": "Tűzgyorsaság +8%", "bPierce": "Átütés +1", "bCrit": "Kritikus +5%", "bHeal": "Erősítés"},spU:{"shield": "Pajzsos katona", "drone": "Drónpilóta", "dog": "K9 kutya"},shieldUp:"Pajzs!",blocked:"Hárítva!",warnT:"FIGYELEM!",warnS:"Boss közeledik",swarmIn:"A raj érkezik:",hats:"Sisakok",kfx:"Ölési effektek",flags:"Zászlók",none:"Nincs",enraged:'Feldühödött!',settings:"Beállítások",sfxL:"Hangeffektek",musL:"Zene",vibL:"Rezgés",gfxL:"Grafika",on:"Be",off:"Ki",gHi:"Magas",gLo:"Alacsony",gAuto:"Auto",gfxInfo:"Alacsony grafika: nincs ragyogás és árnyék – gyengébb telefonokra.",hsBtn:"Ranglista",tabLv:"Pályák",tabCamp:"Kampány",tabTot:"Összes pont",mine:"Saját",world:"Világ",soon:"Hamarosan! A felhős ranglista később érkezik.",nickT:"Add meg a beceneved",nickOk:"Mentés",pts:"Pont",bLives:"Életbónusz",bTeam:"Csapatbónusz",bClean:"Érintetlen bónusz",bTime:"Időbónusz",lvlScore:"Pálya pontszám",runScore:"Kampány összesen",newBest:"Új rekord!",noScores:"Még nincs eredmény.",reached:"Elért pálya",totalPts:"Összes szerzett pont",diffN:'Normál',diffH:'Nehéz',hardTag:'Nehéz',honeyN:'Mézbomba',slowN:'Időlassítás',skT:'Képességek',ph2:'II. fázis!',ph3:'Végső fázis!',stolen:'Elrabolva!',rescued:'+1 kiszabadítva',honeyGo:'Mézbomba!',slowGo:'Időlassítás!',airN:'Légicsapás',mgN:'Harci helikopter',spReady:'Új fegyver: ',airGo:'Légicsapás!',mgGo:'Helikopter érkezik!',back:'Vissza',
  help1:'Húzd az ujjad balra-jobbra, a méhész magától lő.',
  help2:'<b style="color:#7fe3ff">Jobb oldal:</b> mézblokkok segítő méhészekkel. Lődd szét őket, és megkapod az egységeket.',
  help3:'<b style="color:#d6a8ff">Bal oldal:</b> mézblokkok fegyverekkel. Szétlőve azonnal a tiéd a fejlesztés.',
@@ -328,7 +328,7 @@ hu:{play:'Játék',apk:'Android app letöltése',shop:'Bolt',help:'Hogyan játss
  pause:'Szünet',resume:'Folytatás',quit:'Kilépés a menübe',
  testMode:'ADMIN · béta',adCode:'Admin kód',adOff:'Kilépsz az admin módból?',adWrong:'Hibás kód',adOn:'Admin mód bekapcsolva',adLeave:'Kilépés',newVer:'Új verzió érhető el',yourVer:'A te verziód',updInfo:'A letöltés az értesítési sávban látszik, a végén magától feljön a telepítés. A mentésed megmarad.',update:'Frissítés',later:'Később',latest:'ez a legfrissebb',checkFail:'Nem sikerült ellenőrizni (nincs net?)',
  permT:'Engedély kell',permS:'A frissítéshez engedélyezd a beállításokban, hogy a Zbees alkalmazást telepíthessen, aztán gyere vissza.',permOpen:'Beállítások megnyitása',dl:'Letöltés…',dlFail:'A letöltés nem sikerült, próbáld újra később.',beta:'béta'},
-en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLvl:'Choose a level',diag:"Diagnostics",copy:"Copy",copied:"Copied!",perfLo:"Slow device – simplified graphics enabled",errT:"An error occurred",close:"Close",noErr:"No errors recorded.",sigN:["Double stinger fan!", "Hailstorm!", "Poison cloud!", "Sand tornado!", "Fireball barrage!", "Bubble trap!", "Earthquake slam!", "Laser grid!", "Meteor shower!", "Palace guards!","Cannon barrage!","Earthquake slam!","Bubble trap!","Meteor shower!","Laser grid!","Leaf storm!","Cannon barrage!","Laser grid!","Death cloud!","Infernal guards!"],trapped:"Trapped!",guardsUp:"Guards protect her!",guardsDown:"Shield down!",cdGo:"FIGHT!",bon:{"bDmg": "Damage +10%", "bRate": "Fire rate +8%", "bPierce": "Pierce +1", "bCrit": "Critical +5%", "bHeal": "Reinforcements"},spU:{"shield": "Shield trooper", "drone": "Drone pilot", "dog": "K9 dog"},shieldUp:"Shield!",blocked:"Blocked!",warnT:"WARNING!",warnS:"Boss approaching",swarmIn:"Swarm incoming:",hats:"Helmets",kfx:"Kill effects",flags:"Flags",none:"None",enraged:'Enraged!',settings:"Settings",sfxL:"Sound effects",musL:"Music",vibL:"Vibration",gfxL:"Graphics",on:"On",off:"Off",gHi:"High",gLo:"Low",gAuto:"Auto",gfxInfo:"Low graphics: no glow or shadows – for weaker phones.",hsBtn:"Leaderboard",tabLv:"Levels",tabCamp:"Campaign",tabTot:"Total points",mine:"Mine",world:"World",soon:"Coming soon! The online leaderboard will arrive later.",nickT:"Enter your nickname",nickOk:"Save",pts:"Points",bLives:"Lives bonus",bTeam:"Team bonus",bClean:"Flawless bonus",bTime:"Time bonus",lvlScore:"Level score",runScore:"Campaign total",newBest:"New record!",noScores:"No scores yet.",reached:"Level reached",totalPts:"Total points earned",diffN:'Normal',diffH:'Hard',hardTag:'Hard',airN:'Airstrike',mgN:'Gunship',spReady:'New weapon: ',airGo:'Airstrike!',mgGo:'Gunship inbound!',back:'Back',
+en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLvl:'Choose a level',diag:"Diagnostics",copy:"Copy",copied:"Copied!",perfLo:"Slow device – simplified graphics enabled",errT:"An error occurred",close:"Close",noErr:"No errors recorded.",sigN:["Double stinger fan!", "Hailstorm!", "Poison cloud!", "Sand tornado!", "Fireball barrage!", "Bubble trap!", "Earthquake slam!", "Laser grid!", "Meteor shower!", "Palace guards!","Cannon barrage!","Earthquake slam!","Bubble trap!","Meteor shower!","Laser grid!","Leaf storm!","Cannon barrage!","Laser grid!","Death cloud!","Infernal guards!"],trapped:"Trapped!",guardsUp:"Guards protect her!",guardsDown:"Shield down!",cdGo:"FIGHT!",bon:{"bDmg": "Damage +10%", "bRate": "Fire rate +8%", "bPierce": "Pierce +1", "bCrit": "Critical +5%", "bHeal": "Reinforcements"},spU:{"shield": "Shield trooper", "drone": "Drone pilot", "dog": "K9 dog"},shieldUp:"Shield!",blocked:"Blocked!",warnT:"WARNING!",warnS:"Boss approaching",swarmIn:"Swarm incoming:",hats:"Helmets",kfx:"Kill effects",flags:"Flags",none:"None",enraged:'Enraged!',settings:"Settings",sfxL:"Sound effects",musL:"Music",vibL:"Vibration",gfxL:"Graphics",on:"On",off:"Off",gHi:"High",gLo:"Low",gAuto:"Auto",gfxInfo:"Low graphics: no glow or shadows – for weaker phones.",hsBtn:"Leaderboard",tabLv:"Levels",tabCamp:"Campaign",tabTot:"Total points",mine:"Mine",world:"World",soon:"Coming soon! The online leaderboard will arrive later.",nickT:"Enter your nickname",nickOk:"Save",pts:"Points",bLives:"Lives bonus",bTeam:"Team bonus",bClean:"Flawless bonus",bTime:"Time bonus",lvlScore:"Level score",runScore:"Campaign total",newBest:"New record!",noScores:"No scores yet.",reached:"Level reached",totalPts:"Total points earned",diffN:'Normal',diffH:'Hard',hardTag:'Hard',honeyN:'Honey bomb',slowN:'Slow time',skT:'Skills',ph2:'Phase II!',ph3:'Final phase!',stolen:'Stolen!',rescued:'+1 rescued',honeyGo:'Honey bomb!',slowGo:'Slow time!',airN:'Airstrike',mgN:'Gunship',spReady:'New weapon: ',airGo:'Airstrike!',mgGo:'Gunship inbound!',back:'Back',
  help1:'Swipe left and right, the beekeeper shoots on his own.',
  help2:'<b style="color:#7fe3ff">Right:</b> honey blocks with helper beekeepers. Shoot them apart to get the units.',
  help3:'<b style="color:#d6a8ff">Left:</b> honey blocks with weapons. Break one and the upgrade is yours right away.',
@@ -349,7 +349,7 @@ en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLv
  pause:'Paused',resume:'Resume',quit:'Quit to menu',
  testMode:'ADMIN · beta',adCode:'Admin code',adOff:'Leave admin mode?',adWrong:'Wrong code',adOn:'Admin mode on',adLeave:'Leave',newVer:'New version available',yourVer:'Your version',updInfo:'The download shows in the notification bar, then the installer opens by itself. Your progress is kept.',update:'Update',later:'Later',latest:'up to date',checkFail:"Couldn't check (no internet?)",
  permT:'Permission needed',permS:'To update, allow Zbees to install apps in the settings, then come back.',permOpen:'Open settings',dl:'Downloading…',dlFail:'Download failed, try again later.',beta:'beta'},
-de:{play:'Spielen',apk:'Android-App herunterladen',shop:'Shop',help:'Spielanleitung',pickLvl:'Level wählen',diag:"Diagnose",copy:"Kopieren",copied:"Kopiert!",perfLo:"Langsames Gerät – vereinfachte Grafik aktiviert",errT:"Ein Fehler ist aufgetreten",close:"Schließen",noErr:"Keine Fehler aufgezeichnet.",sigN:["Doppelter Stachelfächer!", "Hagelsturm!", "Giftwolke!", "Sandtornado!", "Feuerballhagel!", "Blasenfalle!", "Erdbebensturz!", "Lasergitter!", "Meteoritenschauer!", "Palastwachen!","Kanonenhagel!","Erdbebensturz!","Blasenfalle!","Meteoritenschauer!","Lasergitter!","Laubsturm!","Kanonenhagel!","Lasergitter!","Todeswolke!","Höllenwachen!"],trapped:"Gefangen!",guardsUp:"Die Wachen schützen sie!",guardsDown:"Schild gefallen!",cdGo:"KAMPF!",bon:{"bDmg": "Schaden +10%", "bRate": "Feuerrate +8%", "bPierce": "Durchschlag +1", "bCrit": "Kritisch +5%", "bHeal": "Verstärkung"},spU:{"shield": "Schildsoldat", "drone": "Drohnenpilot", "dog": "K9-Hund"},shieldUp:"Schild!",blocked:"Abgewehrt!",warnT:"WARNUNG!",warnS:"Boss nähert sich",swarmIn:"Schwarm kommt:",hats:"Helme",kfx:"Kill-Effekte",flags:"Flaggen",none:"Keine",enraged:'Wütend!',settings:"Einstellungen",sfxL:"Soundeffekte",musL:"Musik",vibL:"Vibration",gfxL:"Grafik",on:"An",off:"Aus",gHi:"Hoch",gLo:"Niedrig",gAuto:"Auto",gfxInfo:"Niedrige Grafik: kein Leuchten, keine Schatten – für schwächere Handys.",hsBtn:"Bestenliste",tabLv:"Level",tabCamp:"Kampagne",tabTot:"Gesamtpunkte",mine:"Eigene",world:"Welt",soon:"Demnächst! Die Online-Bestenliste kommt später.",nickT:"Gib deinen Spitznamen ein",nickOk:"Speichern",pts:"Punkte",bLives:"Lebensbonus",bTeam:"Teambonus",bClean:"Makellos-Bonus",bTime:"Zeitbonus",lvlScore:"Levelpunkte",runScore:"Kampagne gesamt",newBest:"Neuer Rekord!",noScores:"Noch keine Ergebnisse.",reached:"Erreichtes Level",totalPts:"Insgesamt erzielte Punkte",diffN:'Normal',diffH:'Schwer',hardTag:'Schwer',airN:'Luftschlag',mgN:'Kampfhubschrauber',spReady:'Neue Waffe: ',airGo:'Luftschlag!',mgGo:'Hubschrauber im Anflug!',back:'Zurück',
+de:{play:'Spielen',apk:'Android-App herunterladen',shop:'Shop',help:'Spielanleitung',pickLvl:'Level wählen',diag:"Diagnose",copy:"Kopieren",copied:"Kopiert!",perfLo:"Langsames Gerät – vereinfachte Grafik aktiviert",errT:"Ein Fehler ist aufgetreten",close:"Schließen",noErr:"Keine Fehler aufgezeichnet.",sigN:["Doppelter Stachelfächer!", "Hagelsturm!", "Giftwolke!", "Sandtornado!", "Feuerballhagel!", "Blasenfalle!", "Erdbebensturz!", "Lasergitter!", "Meteoritenschauer!", "Palastwachen!","Kanonenhagel!","Erdbebensturz!","Blasenfalle!","Meteoritenschauer!","Lasergitter!","Laubsturm!","Kanonenhagel!","Lasergitter!","Todeswolke!","Höllenwachen!"],trapped:"Gefangen!",guardsUp:"Die Wachen schützen sie!",guardsDown:"Schild gefallen!",cdGo:"KAMPF!",bon:{"bDmg": "Schaden +10%", "bRate": "Feuerrate +8%", "bPierce": "Durchschlag +1", "bCrit": "Kritisch +5%", "bHeal": "Verstärkung"},spU:{"shield": "Schildsoldat", "drone": "Drohnenpilot", "dog": "K9-Hund"},shieldUp:"Schild!",blocked:"Abgewehrt!",warnT:"WARNUNG!",warnS:"Boss nähert sich",swarmIn:"Schwarm kommt:",hats:"Helme",kfx:"Kill-Effekte",flags:"Flaggen",none:"Keine",enraged:'Wütend!',settings:"Einstellungen",sfxL:"Soundeffekte",musL:"Musik",vibL:"Vibration",gfxL:"Grafik",on:"An",off:"Aus",gHi:"Hoch",gLo:"Niedrig",gAuto:"Auto",gfxInfo:"Niedrige Grafik: kein Leuchten, keine Schatten – für schwächere Handys.",hsBtn:"Bestenliste",tabLv:"Level",tabCamp:"Kampagne",tabTot:"Gesamtpunkte",mine:"Eigene",world:"Welt",soon:"Demnächst! Die Online-Bestenliste kommt später.",nickT:"Gib deinen Spitznamen ein",nickOk:"Speichern",pts:"Punkte",bLives:"Lebensbonus",bTeam:"Teambonus",bClean:"Makellos-Bonus",bTime:"Zeitbonus",lvlScore:"Levelpunkte",runScore:"Kampagne gesamt",newBest:"Neuer Rekord!",noScores:"Noch keine Ergebnisse.",reached:"Erreichtes Level",totalPts:"Insgesamt erzielte Punkte",diffN:'Normal',diffH:'Schwer',hardTag:'Schwer',honeyN:'Honigbombe',slowN:'Zeitlupe',skT:'Fähigkeiten',ph2:'Phase II!',ph3:'Letzte Phase!',stolen:'Entführt!',rescued:'+1 befreit',honeyGo:'Honigbombe!',slowGo:'Zeitlupe!',airN:'Luftschlag',mgN:'Kampfhubschrauber',spReady:'Neue Waffe: ',airGo:'Luftschlag!',mgGo:'Hubschrauber im Anflug!',back:'Zurück',
  help1:'Wische nach links und rechts, der Imker schießt von selbst.',
  help2:'<b style="color:#7fe3ff">Rechts:</b> Honigblöcke mit Helfer-Imkern. Zerschieß sie und du bekommst die Einheiten.',
  help3:'<b style="color:#d6a8ff">Links:</b> Honigblöcke mit Waffen. Zerschossen gehört das Upgrade sofort dir.',
@@ -1166,11 +1166,16 @@ const SHOPCAT=[['sh',()=>SHOULD,'sh'],['skin',()=>SKINS,'suits'],['trail',()=>TR
 function itName(kind,it){if(it.nm)return it.nm[save.lang]||it.nm.en;if(kind==='skin'){const si={white:0,gold:1,pink:2,black:3,neon:4}[it.id];return (si!==undefined&&L.skins[si])||it.n}if(kind==='trail')return L.trails[TRAILS.indexOf(it)]||it.n;return it.id}
 const ROBOTS=[{id:'r_george',p:0,f:'George',nm:{hu:'George – puskás',en:'George – rifleman',de:'George – Schütze'}},{id:'r_mike',p:1500,f:'Mike',nm:{hu:'Mike – nehézfegyveres',en:'Mike – heavy gunner',de:'Mike – schwerer Schütze'}},{id:'r_leela',p:1200,f:'Leela',nm:{hu:'Leela – felderítő',en:'Leela – scout',de:'Leela – Späherin'}},{id:'r_stan',p:2000,f:'Stan',nm:{hu:'Stan – parancsnok',en:'Stan – commander',de:'Stan – Kommandant'}}];
 const WSKINS=[{id:'w_def',p:0,c:'#ffffff',nm:{hu:'Gyári',en:'Factory',de:'Werkslack'}},{id:'w_camo',p:600,c:'#8a9a62',nm:{hu:'Terepmintás',en:'Camo',de:'Tarnmuster'}},{id:'w_gold',p:900,c:'#ffd040',m:0.9,r:0.25,nm:{hu:'Arany',en:'Gold',de:'Gold'}},{id:'w_neon',p:1100,c:'#7affd8',e:'#1a9a78',nm:{hu:'Neon',en:'Neon',de:'Neon'}},{id:'w_ice',p:900,c:'#bfe8ff',e:'#204a70',nm:{hu:'Jég',en:'Ice',de:'Eis'}}];
+const SKILLS=[{id:'s_air',k:'air',max:2,cost:[1000,2500],ic:'✈️',col:'#e8380f',cd:30,nm:{hu:'Légicsapás (szint +1)',en:'Airstrike (level +1)',de:'Luftschlag (Stufe +1)'},ds:{hu:'Alapból megvan · gyorsabb töltés, hosszabb zápor',en:'Owned by default · faster charge, longer barrage',de:'Standard · schnellere Ladung, längeres Feuer'}},
+ {id:'s_honey',k:'honey',max:3,cost:[1200,1500,2500],ic:'🍯',col:'#e89a10',cd:20,nm:{hu:'Mézbomba',en:'Honey bomb',de:'Honigbombe'},ds:{hu:'Mézfolt: 4 mp-re lassítja és sebzi a méheket',en:'Honey pool slows and hurts bees for 4 s',de:'Honigpfütze bremst und schädigt Bienen 4 s'}},
+ {id:'s_slow',k:'slow',max:3,cost:[1800,2000,3000],ic:'⏳',col:'#3a8ad8',cd:40,nm:{hu:'Időlassítás',en:'Slow time',de:'Zeitlupe'},ds:{hu:'3 mp-ig minden lassú, csak ti lőtök teljes sebességgel',en:'Everything slows for 3 s except your fire rate',de:'3 s lang ist alles langsam außer eurem Feuer'}}];
+function skL(k){const s2=SKILLS.find(x=>x.k===k);if(!s2)return 0;return (k==='air'?1:0)+upL(s2.id)}
+function skCd(k){const s2=SKILLS.find(x=>x.k===k);return s2.cd*(1-0.12*Math.max(0,skL(k)-1))}
 const UPG=[{id:'u_units',max:5,cost:[500,1000,2000,3500,5000],ic:'units',nm:{hu:'+1 kezdő egység',en:'+1 starting unit',de:'+1 Starteinheit'}},{id:'u_wlvl',max:2,cost:[1500,4000],ic:'rate',nm:{hu:'Kezdő fegyverszint',en:'Starting weapon level',de:'Start-Waffenstufe'}},{id:'u_coin',max:5,cost:[800,1500,2500,4000,6000],ic:'coin',nm:{hu:'+10% mézérme',en:'+10% honey coins',de:'+10% Honigmünzen'}},{id:'u_life',max:1,cost:[8000],ic:'bHeal',nm:{hu:'+1 élet (4 szív)',en:'+1 life (4 hearts)',de:'+1 Leben (4 Herzen)'}},{id:'u_start',max:3,cost:[300,600,900],ic:'bRate',nm:{hu:'Gyorsabb kezdés',en:'Faster start',de:'Schnellerer Start'}}];
 const upL=id=>(save.up&&save.up[id])||0;
-const SHOPL={hu:{t:['Robotok','Festés','Kiegészítők','Fegyver','Effektek','Fejlesztések'],team:'Csapatban',buy:'Megvesz',lvl:'Szint',max:'MAX',tracers:'Lövedékszín',wsk:'Fegyverfestés',kfx:'Ölési effekt',flags:'Zászló',try:'Próba – vedd meg, hogy megmaradjon',hats:'Fejfedő',sh:'Vállra',nw:'ÚJ',deal:'Napi ajánlat – 30% kedvezmény'},
- en:{t:['Robots','Paint','Gear','Weapon','Effects','Upgrades'],team:'In squad',buy:'Buy',lvl:'Level',max:'MAX',tracers:'Tracer colour',wsk:'Weapon paint',kfx:'Kill effect',flags:'Flag',try:'Preview – buy it to keep it',hats:'Headgear',sh:'Shoulder',nw:'NEW',deal:'Daily deal – 30% off'},
- de:{t:['Roboter','Lack','Ausrüstung','Waffe','Effekte','Upgrades'],team:'Im Trupp',buy:'Kaufen',lvl:'Stufe',max:'MAX',tracers:'Leuchtspur',wsk:'Waffenlack',kfx:'Kill-Effekt',flags:'Flagge',try:'Vorschau – kaufen zum Behalten',hats:'Kopfbedeckung',sh:'Schulter',nw:'NEU',deal:'Tagesangebot – 30% Rabatt'}};
+const SHOPL={hu:{t:['Robotok','Festés','Kiegészítők','Fegyver','Effektek','Fejlesztések','Képességek'],team:'Csapatban',buy:'Megvesz',lvl:'Szint',max:'MAX',tracers:'Lövedékszín',wsk:'Fegyverfestés',kfx:'Ölési effekt',flags:'Zászló',try:'Próba – vedd meg, hogy megmaradjon',hats:'Fejfedő',sh:'Vállra',nw:'ÚJ',deal:'Napi ajánlat – 30% kedvezmény'},
+ en:{t:['Robots','Paint','Gear','Weapon','Effects','Upgrades','Skills'],team:'In squad',buy:'Buy',lvl:'Level',max:'MAX',tracers:'Tracer colour',wsk:'Weapon paint',kfx:'Kill effect',flags:'Flag',try:'Preview – buy it to keep it',hats:'Headgear',sh:'Shoulder',nw:'NEW',deal:'Daily deal – 30% off'},
+ de:{t:['Roboter','Lack','Ausrüstung','Waffe','Effekte','Upgrades','Fähigkeiten'],team:'Im Trupp',buy:'Kaufen',lvl:'Stufe',max:'MAX',tracers:'Leuchtspur',wsk:'Waffenlack',kfx:'Kill-Effekt',flags:'Flagge',try:'Vorschau – kaufen zum Behalten',hats:'Kopfbedeckung',sh:'Schulter',nw:'NEU',deal:'Tagesangebot – 30% Rabatt'}};
 let shopTab=0,shopPrev=null;
 const MODL={hu:{modes:'Játékmódok',camp:'Kampány',end:'Végtelen mód',endLock:'Végtelen mód – a 10. pálya után',day:'Napi kihívás',tro:'Trófeák',stage:n=>`${n}. szakasz`,dayDone:'Mai pontozott próba kész – gyakorolhatsz',dayRew:'Teljesítésért: ◉ 500',reached:'Elért szakasz',tot:'Összpontszám',tabEnd:'Végtelen',tabDay:'Napi',trophy:'Trófea!',
   rules:{shotgun:['Csak sörétes','Csak sörétes fegyver jár'],double:['Dupla méh','Kétszer annyi méh jön'],one:['Egy szív','Csak egy életed van'],fast:['Gyors méhek','A méhek 35%-kal gyorsabbak'],big:['Óriás bossok','A bossoknak dupla élete van']}},
@@ -1192,8 +1197,9 @@ const TROS=[['k100','🐝',100,s=>s.kills,{hu:['Első vér','100 méh'],en:['Fir
  ['u100','👥',500,s=>s.maxU,{hu:['Hadsereg','100 egység egyszerre'],en:['Army','100 units at once'],de:['Armee','100 Einheiten gleichzeitig']}],['u250','🪖',1500,s=>s.maxU/2.5,{hu:['Légió','250 egység egyszerre'],en:['Legion','250 units at once'],de:['Legion','250 Einheiten gleichzeitig']}],
  ['e5','♾️',600,s=>s.endS*20,{hu:['Kitartó','Érd el az 5. szakaszt Végtelen módban'],en:['Enduring','Reach stage 5 in Endless'],de:['Ausdauernd','Erreiche Abschnitt 5 im Endlosmodus']}],['e15','🏔️',2000,s=>s.endS*100/15,{hu:['Végtelen','Érd el a 15. szakaszt'],en:['Infinite','Reach stage 15'],de:['Unendlich','Erreiche Abschnitt 15']}],
  ['d1','📅',300,s=>s.dayN*100,{hu:['Napi rutin','Teljesíts egy napi kihívást'],en:['Daily routine','Complete a daily challenge'],de:['Tagesroutine','Schaffe eine Tagesaufgabe']}],['d7','🗓️',1500,s=>s.dayN*100/7,{hu:['Egy hét','7 napi kihívás'],en:['One week','7 daily challenges'],de:['Eine Woche','7 Tagesaufgaben']}],
+ ['th100','🦹',800,s=>s.thief,{hu:['Tolvajvadász','Ölj meg 100 rabló méhet'],en:['Thief hunter','Kill 100 thief bees'],de:['Diebesjäger','Töte 100 Diebesbienen']}],['nosk','🎯',900,s=>s.noSk*100,{hu:['Puszta erő','Győzz le egy királynőt képesség nélkül'],en:['Raw power','Beat a queen without skills'],de:['Rohe Kraft','Besiege eine Königin ohne Fähigkeiten']}],
  ['c10k','🍯',800,s=>s.earned/100,{hu:['Mézes bödön','Gyűjts 10 000 érmét'],en:['Honey pot','Earn 10,000 coins'],de:['Honigtopf','Verdiene 10.000 Münzen']}],['rb','🤖',800,s=>['r_mike','r_leela','r_stan'].filter(x=>save.owned.includes(x)).length*100/3,{hu:['Teljes osztag','Szerezd meg mind a 4 robotot'],en:['Full squad','Own all 4 robots'],de:['Voller Trupp','Besitze alle 4 Roboter']}]];
-function ST(){save.stats=save.stats||{};const s2=save.stats;for(const k of ['kills','wins','hard','noHit','maxU','endS','dayN','earned','camp20'])s2[k]=s2[k]||0;return s2}
+function ST(){save.stats=save.stats||{};const s2=save.stats;for(const k of ['kills','wins','hard','noHit','maxU','endS','dayN','earned','camp20','thief','noSk'])s2[k]=s2[k]||0;return s2}
 let toastQ=[],toastOn=false;
 function toast(ic,t,sub){toastQ.push([ic,t,sub]);if(!toastOn)nextToast()}
 function nextToast(){const q=toastQ.shift();if(!q){toastOn=false;return}toastOn=true;const el=$('toast');el.innerHTML=`<i>${q[0]}</i><div>${q[1]}<small>${q[2]}</small></div>`;el.classList.add('on');AU.sfx('win');setTimeout(()=>{el.classList.remove('on');setTimeout(nextToast,500)},2600)}
@@ -1208,6 +1214,7 @@ function shopRevert(){if(shopPrev){save[shopPrev.k]=shopPrev.v;shopPrev=null;app
 function applyLook(){kModelUsed=null;buildKeepers();buildKeeperFrames();applyGun()}
 const gunMat=new T.MeshStandardMaterial({vertexColors:true,roughness:0.32,metalness:0.65});
 function applyGun(){const w=WSKINS.find(x=>x.id===(save.wskin||'w_def'))||WSKINS[0];gunMat.color.set(w.c);gunMat.metalness=w.m!==undefined?w.m:0.65;gunMat.roughness=w.r!==undefined?w.r:0.32;gunMat.emissive.set(w.e||'#000')}
+function skIcon(u){const key='sk'+u.id;if(ICON[key])return ICON[key];const cv=document.createElement('canvas');cv.width=cv.height=96;const x=cv.getContext('2d');x.beginPath();x.arc(48,48,42,0,7);x.fillStyle=u.col;x.fill();x.lineWidth=5;x.strokeStyle='#1b1408';x.stroke();x.font='46px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(u.ic,48,52);return ICON[key]=cv.toDataURL()}
 function upIcon(u){const key='up'+u.id;if(ICON[key])return ICON[key];const cv=document.createElement('canvas');cv.width=cv.height=96;const x=cv.getContext('2d');
   if(u.ic==='coin'){x.beginPath();x.arc(48,48,40,0,7);x.fillStyle='rgba(40,20,0,.55)';x.fill();x.beginPath();x.arc(48,48,26,0,7);x.fillStyle='#ffc81e';x.fill();x.lineWidth=5;x.strokeStyle='#8a4f00';x.stroke();x.fillStyle='#8a4f00';x.font='bold 30px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('%',48,50)}
   else wIcon(x,u.ic,48,48,92);return ICON[key]=cv.toDataURL()}
@@ -1230,12 +1237,14 @@ function buildShop(){
     if(!own&&NEWIDS.includes(it.id)&&!(save.seen||[]).includes(it.id))extra=(extra||'')+`<em class="badge">${SL.nw}</em>`;
     if(!own&&pr<it.p)extra=(extra||'')+`<em class="badge off">-30%</em>`;
     return `<div class="it${pv?' pv':''}" data-k="${kind}" data-id="${it.id}"><img class="ic${kind==='robot'?' rb':''}" src="${ic}"><span>${itName(kind,it)}${extra&&extra.includes('badge')?extra.match(/<em class="badge[^]*$/)[0]:''}${pv?'<small>'+SL.try+'</small>':''}${(extra||'').replace(/<em class="badge[^]*$/,'')}</span><button class="${cls}" data-k="${kind}" data-id="${it.id}">${lab}</button></div>`};
-  let h='';const dd=dailyDeal();if(dd&&shopTab!==5)h+=`<h3>⏰ ${SL.deal}</h3>`+row(dd[1],dd[0],itIcon(dd[0],dd[1]));
+  let h='';const dd=dailyDeal();if(dd&&shopTab<5)h+=`<h3>⏰ ${SL.deal}</h3>`+row(dd[1],dd[0],itIcon(dd[0],dd[1]));
   if(shopTab===0)h+=ROBOTS.map(r=>row(r,'robot','icons/rb_'+r.f+'.png')).join('');
   if(shopTab===1)h+=SKINS.map(it=>row(it,'skin',shopIcon('skin',it))).join('');
   if(shopTab===2)h+=`<h3>${SL.hats}</h3>`+HATS.map(it=>row(it,'hat',shopIcon('hat',it))).join('')+`<h3>${SL.sh}</h3>`+SHOULD.map(it=>row(it,'sh',shopIcon('sh',it))).join('');
   if(shopTab===3)h+=`<h3>${SL.wsk}</h3>`+WSKINS.map(w=>row(w,'wskin',wskIcon(w))).join('')+`<h3>${SL.tracers}</h3>`+TRAILS.map(it=>row(it,'trail',shopIcon('trail',it))).join('');
   if(shopTab===4)h+=`<h3>${SL.kfx}</h3>`+KFX.map(it=>row(it,'kfx',shopIcon('kfx',it))).join('')+`<h3>${SL.flags}</h3>`+FLAGS.map(it=>row(it,'flag',shopIcon('flag',it))).join('');
+  if(shopTab===6)h=SKILLS.map(u=>{const lv=upL(u.id),mx=lv>=u.max,c=mx?0:u.cost[lv];const pips=[...Array(u.max)].map((_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('');
+    return `<div class="it"><img class="ic" src="${skIcon(u)}"><span>${u.nm[save.lang]||u.nm.en}<small>${u.ds[save.lang]||u.ds.en}</small><em class="pips">${pips}</em></span><button class="${mx?'eq':save.coins<c?'no':''}" data-u="${u.id}">${mx?SL.max:'◉ '+c}</button></div>`}).join('');
   if(shopTab===5)h=UPG.map(u=>{const lv=upL(u.id),mx=lv>=u.max,c=mx?0:u.cost[lv];const pips=[...Array(u.max)].map((_,i)=>`<i class="${i<lv?'on':''}"></i>`).join('');
     return `<div class="it"><img class="ic" src="${upIcon(u)}"><span>${u.nm[save.lang]||u.nm.en}<em class="pips">${pips}</em></span><button class="${mx?'eq':save.coins<c?'no':''}" data-u="${u.id}">${mx?SL.max:'◉ '+c}</button></div>`}).join('');
   $('shopList').innerHTML=h;
@@ -1248,7 +1257,7 @@ function buildShop(){
     else if(save.coins>=priceOf(id,it.p)){save.coins-=priceOf(id,it.p);save.owned.push(id);if(kind!=='robot')save[kind]=id;if(shopPrev&&shopPrev.k===kind)shopPrev=null;AU.sfx('pick')}
     else if(kind!=='robot'){if(!shopPrev)shopPrev={k:kind,v:save[kind]};save[kind]=id}
     persist();applyLook();buildShop()});
-  $('shopList').querySelectorAll('button[data-u]').forEach(b=>b.onclick=()=>{const u=UPG.find(x=>x.id===b.dataset.u),lv=upL(u.id);if(lv>=u.max)return;const c=u.cost[lv];if(save.coins<c)return;save.coins-=c;save.up=save.up||{};save.up[u.id]=lv+1;AU.sfx('pick');persist();buildShop()});
+  $('shopList').querySelectorAll('button[data-u]').forEach(b=>b.onclick=()=>{const u=UPG.concat(SKILLS).find(x=>x.id===b.dataset.u),lv=upL(u.id);if(lv>=u.max)return;const c=u.cost[lv];if(save.coins<c)return;save.coins-=c;save.up=save.up||{};save.up[u.id]=lv+1;AU.sfx('pick');persist();buildShop()});
 }
 function modal(t,s,a,fa,b,fb){
   $('mT').textContent=t;$('mS').innerHTML=s;
@@ -1282,7 +1291,8 @@ function startLevel(){
     st:{rate:1,dmg:2.5,multi:1,pierce:0,turrets:0},fireT:0.3,turT:1,swarmT:1.2,
     W,total:W*3,spawned:0,style:'base',wave:0,waveLeft:W,waveT:0,phase:'wave',hiveP:0,
     boss:null,miniB:null,won:0,coins:0,kills:0,atkT:3,inv:0,cols:{L:[],R:[]},blkN:{L:0,R:0},noBlocks:false,pud:[],corps:[],fx:[],shotQ:[],rc:[],hitM:[],fallen:[],heli:0,slow:0,delayT:3.4,delayN:0,bWarn:0,shields:0,drones:0,tsT:0,lzT:0,lz:0,camF:null,dying:null,safe:null,score:0,cmb:0,bossHit:false,qT0:0,drop:null,sps:[],air:0,airT:0,mg:0,rk:[],gr:[],wl:{rate:0,dmg:0,multi:0,pierce:0,turret:0,rocket:0,grenade:0,flame:0,tesla:0,laser:0}});
-  g.units+=upL('u_units');if(upL('u_wlvl')){g.wl.rate=upL('u_wlvl');g.style='rate'}if(g.rule==='shotgun'){g.style='multi';g.st.multi=2;g.wl.multi=1}if(g.endKeep){Object.assign(g,g.endKeep);g.endKeep=null}g.delayT=Math.max(1.2,3.4-upL('u_start')*0.7);
+  g.units+=upL('u_units');if(upL('u_wlvl')){g.wl.rate=upL('u_wlvl');g.style='rate'}if(g.rule==='shotgun'){g.style='multi';g.st.multi=2;g.wl.multi=1}if(g.endKeep){Object.assign(g,g.endKeep);g.endKeep=null}g.delayT=Math.max(1.2,3.4-upL('u_start')*0.7);g.skUsed=0;g.tsl=0;g.hb=null;
+  if(l>=2||g.mode)for(const sk of SKILLS)if(skL(sk.k)>0)g.sps.push({k:sk.k,cd:sk.k==='air'?6:4,m:skCd(sk.k),sk:1});
   for(const sd of['L','R'])for(let i=0;i<8;i++)g.cols[sd].push(newBlock(sd,i,slotY(i)));
   hive3.visible=true;
   banner(g.mode==='end'?`♾️ ${ML().stage(g.stage)} · ${L.themes[l-1]}`:g.mode==='day'?`📅 ${ML().rules[g.rule][0]} · ${L.themes[l-1]}`:`${L.lvl(l)} · ${L.themes[l-1]}`,1.6);
@@ -1299,12 +1309,18 @@ function spawnBee0(kind,x,y){
   else if(kind==='boom'){b.r=11;b.hp=2*grow;b.sp=R(40,48)*L.sp;b.coin=2}
   else if(kind==='split'){b.r=12;b.hp=3*grow;b.sp=R(26,32)*L.sp;b.coin=2}
   else if(kind==='tiny'){b.r=6;b.hp=0.7*grow;b.sp=R(58,70)*L.sp}
+  else if(kind==='shld'){b.r=11;b.hp=4*grow;b.sp=R(24,30)*L.sp;b.coin=2}
+  else if(kind==='heal'){b.r=10;b.hp=3*grow;b.sp=R(24,29)*L.sp;b.coin=3;b.healT=1}
+  else if(kind==='thief'){b.r=10;b.hp=2.6*grow;b.sp=R(40,47)*L.sp;b.coin=3}
+  else if(kind==='dig'){b.r=10;b.hp=2.2*grow;b.sp=R(46,54)*L.sp;b.coin=2;b.hid=1;b.popY=R(PY-310,PY-210)}
   else if(kind==='mini'){b.r=24;b.hp=60+l*60;b.sp=40;b.coin=20}
   else{b.r=40;b.hp=250+l*300;b.sp=30;b.coin=60}
   b.max=b.hp;g.bees.push(b);return b;
 }
 const BEEMIX=[[['fast',.15],['armor',.05],['boom',.04]],[['fast',.15],['armor',.07],['boom',.05],['spit',.06]],[['fast',.15],['armor',.08],['boom',.06],['spit',.07],['split',.06]],[['fast',.18],['armor',.1],['boom',.07],['spit',.08],['split',.08]],[['fast',.18],['armor',.12],['boom',.08],['spit',.1],['split',.1]],[['fast',.2],['armor',.12],['boom',.08],['spit',.1],['split',.1]],[['fast',.2],['armor',.13],['boom',.09],['spit',.1],['split',.11]],[['fast',.2],['armor',.14],['boom',.09],['spit',.11],['split',.11]],[['fast',.21],['armor',.15],['boom',.1],['spit',.11],['split',.12]],[['fast',.22],['armor',.16],['boom',.1],['spit',.12],['split',.12]],[['fast',0.22],['armor',0.17],['boom',.11],['spit',.12],['split',.13]],[['fast',0.23],['armor',0.18],['boom',.11],['spit',.12],['split',.13]],[['fast',0.23],['armor',0.18],['boom',.11],['spit',.12],['split',.13]],[['fast',0.23],['armor',0.19],['boom',.11],['spit',.12],['split',.13]],[['fast',0.24],['armor',0.19],['boom',.11],['spit',.12],['split',.13]],[['fast',0.24],['armor',0.20],['boom',.11],['spit',.12],['split',.13]],[['fast',0.25],['armor',0.21],['boom',.11],['spit',.12],['split',.13]],[['fast',0.26],['armor',0.21],['boom',.11],['spit',.12],['split',.13]],[['fast',0.26],['armor',0.22],['boom',.11],['spit',.12],['split',.13]],[['fast',0.27],['armor',0.22],['boom',.11],['spit',.12],['split',.13]]];
 function emulFix(b){if(!b||b.emf)return b;b.emf=1;const m=g.emul||1;if(m!==1&&b.hp){b.hp*=m;b.max=b.hp}if(g.rule==='fast'&&b.sp)b.sp*=1.35;if(g.rule==='big'&&(b.kind==='queen'||b.kind==='mini')&&b.hp){b.hp*=2;b.max=b.hp}return b}
+BEEMIX.forEach((m,i)=>{const l=i+1;if(l>=3)m.push(['shld',.04+l*.002]);if(l>=4)m.push(['thief',.025+l*.001]);if(l>=5)m.push(['heal',.025]);if(l>=6)m.push(['dig',.03+l*.001])});
+const DIRTC=new T.Color('#8a6a40');
 function pickBee(){let r=Math.random();for(const [k,w] of BEEMIX[g.lvl-1]){if((r-=w)<0)return k}return 'bee'}
 function swarm(dt){
   if(g.delayT>0){g.delayT-=dt;const n=g.delayT>0.4?Math.ceil(g.delayT-0.4):0;if(n!==g.delayN){g.delayN=n;cdShow(n?String(n):L.cdGo,!n)}return}
@@ -1376,7 +1392,7 @@ function blast(x,y,r){if(!g)return;addScorch(x,y,r);const lo=SET().gfx==='lo';
   shock(x,y,r*1.3,'#ffcf70')}
 function aoe(x,y,dmg,rad=36,c1='#ffb81c'){AU.sfx('boom');blast(x,y,rad);flashAt(x,y,rad/40);
   burst(x,y,c1,22,6,1.0,1.4);burst(x,y,'#fff3c0',8,4,1.2);shake=Math.max(shake,0.15);
-  for(const e of g.bees){if(e.dead||(e.r>20&&e.y<70))continue;const dx=e.x-x,dy=e.y-y;if(dx*dx+dy*dy<(rad+e.r)**2){e.hp-=dmg;e.flash=0.1;if(e.hp<=0)killBee(e)}}
+  for(const e of g.bees){if(e.dead||e.hid||(e.r>20&&e.y<70))continue;const dx=e.x-x,dy=e.y-y;if(dx*dx+dy*dy<(rad+e.r)**2){e.hp-=dmg;e.flash=0.1;if(e.hp<=0)killBee(e)}}
 }
 function clearHaz(){g.haz.forEach(killHz);g.haz=[];g.stg=[]}
 const WINGC=new T.Color('#dff0ff'),BODYC=new T.Color('#2a1d0c'),STRIPEC=new T.Color('#e8b020');
@@ -1384,6 +1400,7 @@ function shatter(b){const x0=wx(b.x),z0=wz(b.y),y0=1.0;for(let i=0;i<5&&g.parts.
 function killBee(b){
   if(b.dead)return;b.dead=true;g.kills++;if(save.stats)save.stats.kills++;else ST().kills++;if(b.kind==='armor'||b.kind==='boom')g.hitStop=Math.max(g.hitStop||0,0.035);if(b.r<=20&&save.kfx!=='k_none'&&b.y>-40&&Math.random()<0.6)killFx(b);if(b.r<=20&&b.y>-60&&g.corps&&g.corps.length<140)g.corps.push({x:wx(b.x),y:1.0+Math.sin(g.t*5+b.ph)*0.15,z:wz(b.y),vx:R(-1.5,1.5),vy:R(1,3),vz:R(-1,0.5),rx:R(0,6),ry:R(0,6),sx:R(-9,9),sz:R(-9,9),s:b.r*S*1.9,t:0,land:0});AU.sfx(b.r>20?'big':'pop');{const v=addPts(b.kind);if(b.r>20)addFloat(b.x,b.y-30,'+'+fmtN(v),'#ffffff')}
   if(b.r<=20&&b.y>-40&&(save.perf||0)<2)shatter(b);
+  if(b.grab){g.units++;addFloat(b.x,b.y-20,L.rescued,'#7aff7a',1);burst(b.x,b.y,'#7aff7a',12,4)}if(b.kind==='thief')ST().thief++;
   const c=b.coin||1;g.coins+=c;
   const big=b.kind==='queen'||b.kind==='mini';
   if(b.y>-40)addDecal(b.x,b.y,big);
@@ -1424,17 +1441,19 @@ function applyReward(gt){
 }
 function refreshL(){const col=g.cols.L;for(const bk of col){if(!bk.type)continue;const k=bk.type.k,dup=col.some(o=>o!==bk&&o.type&&o.type.k===k&&col.indexOf(o)<col.indexOf(bk));if((!isBon(k)&&maxed(k))||dup){const nt=pickType(bk);bk.type=nt;if(bk.wp){bk.cont.remove(bk.wp);const wp=new T.Mesh(WGEO[nt.k]||WGEO.dmg,metalMat);bk.cont.add(wp);bk.wp=wp}}}}
 function buzz(ms){if(!SET().vib)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
-const SPCD=20;
+const SPCD=20;const SPI={air:['✈','#e8380f'],mg:['🚁','#4e7a2c'],honey:['🍯','#d88a10'],slow:['⏳','#3a8ad8']};const spName=k=>k==='air'?L.airN:k==='mg'?L.mgN:k==='honey'?L.honeyN:L.slowN;
 function drawSp(){
   const bar=$('spBar');if(!g||!g.sps||!g.sps.length||state!=='play'){bar.style.display='none';return}
   bar.style.display='flex';
-  if(bar.childElementCount!==g.sps.length){bar.innerHTML=g.sps.map((q,i)=>`<button data-i="${i}"><b>${q.k==='air'?'✈':'🚁'}</b>${q.k==='air'?L.airN:L.mgN}</button>`).join('');
+  if(bar.childElementCount!==g.sps.length){bar.innerHTML=g.sps.map((q,i)=>`<button data-i="${i}"><b>${SPI[q.k][0]}</b>${spName(q.k)}</button>`).join('');
     bar.querySelectorAll('button').forEach(b=>b.onpointerdown=e=>{e.stopPropagation();useSp(+b.dataset.i)})}
-  bar.querySelectorAll('button').forEach((b,i)=>{const q=g.sps[i],f=1-q.cd/SPCD,col=q.k==='air'?'#e8380f':'#4e7a2c';
+  bar.querySelectorAll('button').forEach((b,i)=>{const q=g.sps[i],f=1-q.cd/(q.m||SPCD),col=SPI[q.k][1];
     b.style.background=`conic-gradient(${col} ${f*360}deg, #2a2216 ${f*360}deg)`;b.style.opacity=q.cd>0?0.75:1;b.style.boxShadow=q.cd>0?'none':'0 0 16px #ffd35c'})
 }
-function useSp(i){const q=g.sps[i];if(!q||q.cd>0||state!=='play')return;q.cd=SPCD;buzz(80);
-  AU.sfx('jet');if(q.k==='air'){g.air=3;g.airT=0;banner(L.airGo,1.4);shake=0.4;g.jet=0}else{g.heli=6;g.heliX=g.px;g.heliIn=0;banner(L.mgGo,1.4)}}
+function useSp(i){const q=g.sps[i];if(!q||q.cd>0||state!=='play')return;q.cd=q.m||SPCD;buzz(80);g.skUsed=1;
+  if(q.k==='honey'){const lv=skL('honey');g.hb={x:180,y:PY-200,r:56+lv*6,t:3.5+lv*0.5,T:3.5+lv*0.5,p:0.28+lv*0.08};AU.sfx('grenade');AU.play('splat',0.6,0.8);banner(L.honeyGo,1.2);blast(180,PY-200,40);for(let k=0;k<30&&g.parts.length<PCAP;k++){const a=R(0,6.28),v=R(2,6);g.parts.push({x:wx(180),y:0.6,z:wz(PY-200),vx:Math.cos(a)*v,vy:R(2,5),vz:Math.sin(a)*v,t:R(0.5,0.9),c:HONEYC,s:R(0.1,0.18),add:0})}return}
+  if(q.k==='slow'){g.tsl=3+0.75*(skL('slow')-1);AU.play('whoosh',0.8,0.6);banner(L.slowGo,1.2);shock(g.px,PY-120,220,'#9fd8ff',0.8);return}
+  AU.sfx('jet');if(q.k==='air'){g.air=3*(1+0.25*(skL('air')-1));g.airT=0;banner(L.airGo,1.4);shake=0.4;g.jet=0}else{g.heli=6;g.heliX=g.px;g.heliIn=0;banner(L.mgGo,1.4)}}
 /* ---------- audio (procedural WebAudio) ---------- */
 const AU=(()=>{let ac=null,mst,sfxG,musG,hum=null,humG,noiseB,mus={on:false,step:0,next:0,theme:-1,boss:false},last={};
   const init=()=>{if(ac)return;try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
@@ -1706,12 +1725,17 @@ function mkSafe(clr,dur,ax){
 function okX(x,r){const z=safeAct();if(!z)return true;return Math.abs(x-z.x)>=r+tier()[2]*0.6+z.half+4}
 function fixHaz(from){const z=safeAct();if(!z)return;for(let i=from;i<g.haz.length;i++){const h=g.haz[i];if(h.act==='band'||h.act==='pincer'||h.act==='lava'||h.k==='line')continue;const r=h.k==='circle'?h.r:(h.w||14);if(!okX(h.x,r)){const d=r+tier()[2]*0.6+z.half+5;h.x=z.x+(h.x<z.x?-d:d)}}}
 function freeX(r,tries){for(let i=0;i<(tries||20);i++){const x=R(24,336);if(okX(x,r))return x}return null}
+function phaseUp(e,ph,q){bVoice(e,1);AU.sfx('roar');shake=Math.max(shake,0.7);hitFlash(0.25);flashAt(e.x,e.y,2.5);shock(e.x,e.y,160,ph>=3?'#ff3a2a':'#ffd84a',0.8);burst(e.x,e.y,ph>=3?'#ff4a2a':'#ffd84a',40,8,1.4,1.5);
+  banner(q?(ph>=3?L.ph3:L.ph2):L.enraged,1.4);g.camF={x:e.x,y:e.y,t:0,d:1.0,z:0.18};e.wind=0.6;
+  if(q&&ph>=3){for(let i=0;i<12+g.lvl*2;i++)spawnBee(Math.random()<.35?'fast':'bee',cl(e.x+R(-60,60),130,230),e.y+R(10,60))}
+  g.atkT=Math.max(g.atkT,1.4)}
 function attack(b){
   if(b.kind==='mini'){
     buzz(40);const at=g.hard?BOSSDEF[g.lvl-1].mini[Math.random()<0.5?0:1].atk:BOSSDEF[g.lvl-1].mini[g.wave?1:0].atk;
     const h0=g.haz.length;doMini(b,at);fixHaz(h0);AU.sfx('warn');tagHaz(b,h0,at);g.atkT=(b.rage?0.72:1)*(R(3.6,4.8)-Math.min(g.lvl,6)*0.15)*(g.hard?R(0.5,0.75):1);return;
   }
   if((g.lvl===10||g.lvl===NLV)&&Math.random()<0.4){buzz(40);const all=BOSSDEF.flatMap(d=>d.mini.map(m=>m.atk));const h0=g.haz.length,at2=all[(Math.random()*all.length)|0];doMini(b,at2);fixHaz(h0);tagHaz(b,h0,at2);g.atkT=(R(3.2,4.4)-Math.min(g.lvl,6)*0.15)*(g.hard?R(0.5,0.75):1);return}
+  {const ph=b.phs||1;if(ph>=2&&Math.random()<(ph>=3?0.45:0.3)){buzz(40);const at=ph>=3?BOSSDEF[g.lvl-1].mini[(Math.random()*2)|0].atk:'stampede';const h1=g.haz.length;doMini(b,at);fixHaz(h1);AU.sfx('warn');tagHaz(b,h1,at);g.atkT=(R(3.0,4.0)-Math.min(g.lvl,6)*0.15)*(g.hard?R(0.5,0.75):1)*(ph>=3?0.8:1);return}}
   const h0=g.haz.length;queenAtk(b);fixHaz(h0);if(g.haz.length>h0)AU.sfx('warn');tagHaz(b,h0,null);if(b.rage)g.atkT*=0.72;
 }
 function doMini(b,at){
@@ -1828,7 +1852,7 @@ function lose(msg){
   },700);
 }
 function win(){
-  {const s2=ST();s2.wins++;if(g.hard)s2.hard++;if(!g.bossHit)s2.noHit++;if(g.lvl===NLV&&!g.mode)s2.camp20=1;s2.earned+=g.coins}
+  {const s2=ST();s2.wins++;if(!g.skUsed&&g.lvl>=2)s2.noSk++;if(g.hard)s2.hard++;if(!g.bossHit)s2.noHit++;if(g.lvl===NLV&&!g.mode)s2.camp20=1;s2.earned+=g.coins}
   if(g.mode==='end'){state='won';AU.sfx('win');const m=lvMul(),sc=g.score+Math.round(g.units*20*m)+(g.bossHit?0:Math.round(2000*m));g.run=(g.run||0)+sc;save.coins+=Math.round((g.coins+25*g.stage)*(1+0.1*upL('u_coin')));const s2=ST();s2.endS=Math.max(s2.endS,g.stage+1);persist();checkTro();
     const keep={units:Math.max(g.units,5),st:g.st,wl:g.wl,style:g.style,shields:g.shields,drones:g.drones,dogs:g.dogs,dogA:g.dogA};
     banner(`♾️ ${ML().stage(g.stage+1)} · +${fmtS(sc)}`,2.2);setTimeout(()=>{if(!g||g.mode!=='end')return;const st=g.stage+1;g.stage=st;g.lvl=((st-1)%NLV)+1;g.emul=1+0.3*Math.floor((st-1)/NLV);g.endKeep=keep;startLevel()},2600);return}
@@ -1849,6 +1873,9 @@ function win(){
 }
 function update(dt){
   g.t+=dt;g.inv=Math.max(0,g.inv-dt);g.slowT=Math.max(0,(g.slowT||0)-dt);const st=g.st;
+  if(g.tsl>0){g.tsl-=dt;if(grade)grade.uniforms.sat.value=0.55}else if(grade&&grade.uniforms.sat.value!==1.02)grade.uniforms.sat.value=1.02;
+  if(g.hb){const h=g.hb;h.t-=dt;if(h.t<=0)g.hb=null;else{for(const e of g.bees){if(e.dead||e.r>20||e.hid)continue;if(Math.abs(e.x-h.x)<h.r&&Math.abs(e.y-h.y)<h.r*0.9){e.hb=0.15;e.hp-=e.max*h.p*dt;if(e.hp<=0)killBee(e)}}
+    if(g.parts.length<PCAP&&Math.random()<0.6)g.parts.push({x:wx(h.x+R(-h.r,h.r)*0.8),y:0.15,z:wz(h.y+R(-h.r,h.r)*0.7),vx:0,vy:R(0.4,1),vz:0,t:R(.3,.6),c:HONEYC,s:R(.06,.12),add:0})}}
   if(!g.won){
     swarm(dt);
     if(g.phase==='wave'&&g.waveLeft<=0&&!g.bees.some(e=>!e.dead&&e.r<20)&&!(g.bWarn>0)){g.slow=Math.max(g.slow,0.5);waveFlash();g.bWarn=1.8;showWarn();if(g.hard&&g.wave<2)clearBlocks()}
@@ -1857,7 +1884,7 @@ function update(dt){
       else{g.phase='queen';clearBlocks();AU.sfx('sting');AU.play('roar',0.9,0.8);bossIntro({y:hiveLY()+10});g.qT0=g.t;g.boss=spawnBee('queen',180,hiveLY()+10);g.boss.hp=g.boss.max=Math.round(Math.max(g.boss.hp,dpsEst()*45));if(g.lvl===10||g.lvl===NLV){g.gRes=0;setTimeout(()=>{if(g&&g.boss&&!g.boss.dead)spawnGuards(g.boss)},1200)}queenM.visible=true;banner(L.queenIn(L.queenNs[g.lvl-1]),2.4);buzz(150);shake=0.6;g.atkT=3.5;g.hiveP=1}
     }
 
-    const b=bossAlive();if(b&&b.y>60&&(g.atkT-=dt)<=0)attack(b);
+    const b=bossAlive();if(b&&b.y>60&&(g.atkT-=dt*(g.tsl>0?0.5:1))<=0)attack(b);
     if(g.boss&&!g.boss.dead&&(g.guards||[]).some(e=>!e.dead))g.boss.hp=Math.max(g.boss.hp,g.qLock||g.boss.hp);
   }
   const tr=tier(),ex=tr[1],sf=Math.sqrt((1+g.units)/(1+ex)),ed=st.dmg*(1+(st.bp||0)),dmg=ed*sf;
@@ -1868,9 +1895,9 @@ function update(dt){
   }
   if(Math.abs(g.vx)>60&&g.parts.length<PCAP-4&&Math.random()<0.7){const R0=tier()[2];for(let k=0;k<2;k++)g.parts.push({x:wx(g.px+R(-R0,R0)),y:0.15,z:wz(PY+R0*0.6+R(0,10)),vx:-Math.sign(g.vx)*R(0.5,1.5),vy:R(0.4,1.2),vz:R(0.5,1.5),t:R(0.4,0.7),c:DUSTC[Math.max(0,themeI)],s:R(0.12,0.22),gr:1.6,sm:1,add:0})}
   if(g.drop){const d=g.drop;d.t+=dt;if(d.y<PY-40)d.y=Math.min(PY-40,d.y+150*dt);
-    if(Math.abs(g.px-d.x)<26+tr[2]*0.6&&Math.abs(PY-d.y)<70){if(!g.sps.some(q=>q.k===d.k))g.sps.push({k:d.k,cd:0});addFloat(g.px,PY-60,L.spReady+(d.k==='air'?L.airN:L.mgN),'#ffd35c');AU.sfx('pick');burst(d.x,d.y,'#ffd35c',20,5,1.0,1.2);g.drop=null;buzz(60);drawSp()}}
+    if(Math.abs(g.px-d.x)<26+tr[2]*0.6&&Math.abs(PY-d.y)<70){{const q0=g.sps.find(q=>q.k===d.k);if(q0)q0.cd=0;else g.sps.push({k:d.k,cd:0})}addFloat(g.px,PY-60,L.spReady+(d.k==='air'?L.airN:L.mgN),'#ffd35c');AU.sfx('pick');burst(d.x,d.y,'#ffd35c',20,5,1.0,1.2);g.drop=null;buzz(60);drawSp()}}
   for(const q of g.sps)q.cd=Math.max(0,q.cd-dt);
-  if(g.air>0){g.air-=dt;if((g.airT-=dt)<=0){g.airT=0.14;const x=R(130,230),y=R(-30,PY-90);aoe(x,y,(35+ed*18)*sf,48,'#ff7a2a');burst(x,y,'#3a3430',8,4,0.6,1.8)}}
+  if(g.air>0){g.air-=dt;if((g.airT-=dt)<=0){g.airT=0.14;const bb=bossAlive();const tb=bb&&bb.y>=70&&Math.random()<0.35;const x=tb?bb.x+R(-15,15):R(130,230),y=tb?bb.y+R(-10,10):R(-30,PY-90);if(tb){bb.hp-=bb.max*0.012;bb.flash=0.1;if(bb.hp<=0)killBee(bb)}aoe(x,y,(35+ed*18)*sf,48,'#ff7a2a');burst(x,y,'#3a3430',8,4,0.6,1.8)}}
   if(g.heli>0){g.heli-=dt;g.heliIn=Math.min(1,(g.heliIn||0)+dt*1.5);let tx=180,bd=1e9;for(const e of g.bees){if(e.dead||e.y<-40||e.y>PY-150)continue;const d=PY-e.y;if(d<bd){bd=d;tx=e.x}}
     g.heliX+=(cl(tx,135,225)-g.heliX)*Math.min(1,dt*2.5);const hy=PY-210;
     if(g.heliIn>0.6&&(g.mgT=(g.mgT||0)-dt)<=0){g.mgT=0.04;for(const sx of[-9,9])if(g.bul.length<MAXBUL-2)g.bul.push({x:g.heliX+sx,y:hy,vx:R(-20,20),dmg:dmg*4.5,pr:3,hits:[],r:5,sty:'turret',ln:'M'});AU.sfx('mg');
@@ -1927,7 +1954,7 @@ function update(dt){
     if(e.kind==='queen'||e.kind==='mini'){
       const q=e.kind==='queen',hy=q?150:115;
       if(e.y<hy)e.y=Math.min(hy,e.y+70*dt);
-      const mv=q?'hover':(bDef(e).mv||'hover'),rg=e.hp<e.max*0.3;if(rg&&!e.rage){e.rage=1;banner(L.enraged,1.2);bVoice(e,1)}
+      const mv=q?'hover':(bDef(e).mv||'hover');{const f=e.hp/e.max,ph=q?(f<0.33?3:f<0.66?2:1):(f<0.5?2:1);if(ph>(e.phs||1)){e.phs=ph;phaseUp(e,ph,q)}}const rg=q?(e.phs||1)>=3:(e.phs||1)>=2;if(rg&&!e.rage)e.rage=1;
       const spd=rg?1.45:1;e.vh=0;
       if(e.lg){}else if(mv==='hop'){e.hopT=(e.hopT===undefined?1.5:e.hopT)-dt*spd;if(e.hopT<=0&&!(e.wind>0)){e.hx0=e.x;e.hx1=R(135,225);e.hf=0;e.hopT=R(1.7,2.6);bPlay(bSet(e),'jump',1.2)}
         if(e.hf!==undefined&&e.hf<1){e.hf=Math.min(1,e.hf+dt*spd/0.6);const f=e.hf;e.x=e.hx0+(e.hx1-e.hx0)*(f*f*(3-2*f));e.vh=Math.sin(PI*f)*1.8;if(e.hf>=1){shock(e.x,e.y,50,'#c8ffa0',0.35);shake=Math.max(shake,0.15)}}}
@@ -1938,14 +1965,19 @@ function update(dt){
     else{
       if(e.kind==='spit'&&!e.spat&&e.y>=e.spitY){e.spat=1;e.pause=1.2;g.haz.push({k:'circle',x:okX(g.px,28)?g.px:(()=>{const z=safeAct();return cl(z.x+(g.px<z.x?-1:1)*(28+tier()[2]*0.6+z.half+6),14,346)})(),y:PY-4,r:28,t:0,warn:1.0,dur:1.25,act:'spit',col:'#c070ff',sx:e.x,sy:e.y,fx:'arc',src:e})}
       if(e.pause>0){e.pause-=dt;continue}
-      let sf2=1;if(e.burnT>0){e.burnT-=dt;e.hp-=e.burnD*dt;if(g.parts.length<PCAP&&Math.random()<0.12)g.parts.push({x:wx(e.x),y:1.1,z:wz(e.y),vx:0,vy:R(1,2),vz:0,t:0.3,c:FIREC,s:0.12});if(e.hp<=0){killBee(e);continue}}
+      let sf2=1;if(g.tsl>0)sf2*=0.35;if(e.hb>0){e.hb-=dt;sf2*=0.3}e.slowT=(g.tsl>0||e.hb>0)?1:0;
+      if(e.kind==='thief'&&e.grab){e.y-=e.sp*1.5*dt;e.x+=(180-e.x)*dt;if(e.y<-50){e.dead=true;e.esc=1}continue}
+      if(e.kind==='thief'&&!e.grab&&e.y>PY-125&&g.units>0&&Math.abs(e.x-g.px)<70){e.grab=1;g.units--;teamHitFx(1);addFloat(g.px,PY-70,L.stolen,'#ff7a7a',1);burst(e.x,e.y,'#ff7a7a',10,4);AU.play('snarl',0.4,1.6,0.1);continue}
+      if(e.kind==='heal'&&(e.healT=(e.healT||1)-dt)<=0){e.healT=1.3;let n=0;for(const o of g.bees){if(o.dead||o===e||o.r>20||o.hid)continue;if(Math.abs(o.x-e.x)<55&&Math.abs(o.y-e.y)<55&&o.hp<o.max){o.hp=Math.min(o.max,o.hp+o.max*0.2);n++}}if(n){shock(e.x,e.y,60,'#6aff8a',0.35);burst(e.x,e.y,'#6aff8a',6,2,1.2,0.8)}}
+      if(e.kind==='dig'&&e.hid){if(e.y>=e.popY){e.hid=0;e.sp*=0.85;burst(e.x,e.y,'#8a6a40',22,5,0.3,1.4);shock(e.x,e.y,50,'#c8a070',0.45);AU.play('splat',0.4,0.7,0.1)}
+        else{if(g.parts.length<PCAP&&Math.random()<0.8)g.parts.push({x:wx(e.x+R(-5,5)),y:0.1,z:wz(e.y+R(-4,4)),vx:R(-.4,.4),vy:R(0.8,2),vz:R(-.3,.3),t:R(.25,.5),c:DIRTC,s:R(.07,.13),add:0});if(e.popY-e.y<60&&(e.ringT=(e.ringT||0)-dt)<=0){e.ringT=0.25;shock(e.x,e.popY,26,'#ffcf6a',0.25)}}}if(e.burnT>0){e.burnT-=dt;e.hp-=e.burnD*dt;if(g.parts.length<PCAP&&Math.random()<0.12)g.parts.push({x:wx(e.x),y:1.1,z:wz(e.y),vx:0,vy:R(1,2),vz:0,t:0.3,c:FIREC,s:0.12});if(e.hp<=0){killBee(e);continue}}
       e.y+=e.sp*sf2*dt;e.x+=Math.sin(g.t*3+e.ph)*12*dt;
       if(e.y>LH*0.45){const d=tgt-e.x;e.x+=Math.sign(d)*Math.min(Math.abs(d),22*dt)}
       e.x=cl(e.x,128,232);
     }
   }
   GRID.clear();
-  for(const e of g.bees){if(e.dead||e.r>20||e.y<-60)continue;const k=((e.x/24)|0)*64+(((e.y+120)/24)|0);let a=GRID.get(k);if(!a)GRID.set(k,a=[]);a.push(e)}
+  for(const e of g.bees){if(e.dead||e.r>20||e.y<-60||e.hid)continue;const k=((e.x/24)|0)*64+(((e.y+120)/24)|0);let a=GRID.get(k);if(!a)GRID.set(k,a=[]);a.push(e)}
   const bigs=g.bees.filter(e=>!e.dead&&e.r>20);
   for(let i=g.bul.length-1;i>=0;i--){
     const b=g.bul[i];b.y-=560*dt;b.x+=b.vx*dt;
@@ -1966,7 +1998,7 @@ function update(dt){
     if(!hit){const cx=Math.floor(b.x/24),cy=Math.floor((b.y+120)/24);
       outer:for(let ox=-1;ox<=1;ox++)for(let oy=-1;oy<=1;oy++){const a=GRID.get((cx+ox)*64+cy+oy);if(!a)continue;
         for(const e of a){if(e.dead||b.hits.includes(e.id))continue;const dx=b.x-e.x,dy=b.y-e.y,rr=e.r+b.r;if(dx*dx+dy*dy<rr*rr){hit=e;break outer}}}}
-    if(hit){const cr=st.crit&&Math.random()<st.crit;hit.hp-=b.dmg*(cr?2:1);hit.flash=0.08;if(cr&&Math.random()<0.3)burst(b.x,b.y,'#ffffff',4,4,1.1,1.2);
+    if(hit){const cr=st.crit&&Math.random()<st.crit;const shR=hit.kind==='shld'&&b.sty!=='multi'&&b.sty!=='pierce'&&!b.big?0.25:1;if(shR<1&&Math.random()<0.4)burst(b.x,b.y+8,'#9ac8ff',3,4,1.1,0.8);hit.hp-=b.dmg*(cr?2:1)*shR;hit.flash=0.08;if(cr&&Math.random()<0.3)burst(b.x,b.y,'#ffffff',4,4,1.1,1.2);
       if(b.big)aoe(b.x,b.y,b.dmg*0.5);else if(Math.random()<0.35)burst(b.x,b.y,HITC[b.sty]||'#ffc23a',b.sty==='pierce'?3:2,b.sty==='rate'?5:3,1.0,0.8);
       if(hit.hp<=0)killBee(hit);
       if(b.pr>0){b.pr--;b.hits.push(hit.id)}else g.bul.splice(i,1)}
@@ -2060,6 +2092,7 @@ const bulHead=new T.InstancedMesh(MG([P(Cyl(0.05,0.05,0.16,8),'#c9973a',M4(0,0,0
 const PELLETC=new T.Color('#d8d0c0'),FROSTC=new T.Color(3,4.5,6);
 const rkIM=new T.InstancedMesh(MG([P(Cyl(0.11,0.11,0.75,10),'#4e5d2c',M4(0,0,0,PI/2,0,0)),P(Cyl(0.112,0.112,0.06,10),'#e8d040',M4(0,0,-0.2,PI/2,0,0)),P(Cone(0.11,0.3,10),'#3a4422',M4(0,0,-0.52,-PI/2,0,0)),P(Box(0.36,0.03,0.18),'#3a4422',M4(0,0,0.3)),P(Box(0.03,0.36,0.18),'#3a4422',M4(0,0,0.3)),P(Cyl(0.08,0.06,0.08,8),'#2a2a2a',M4(0,0,0.4,PI/2,0,0)),P(Sph(0.11,8,6),'#ffd040',M4(0,0,0.5))]),vMat,60);
 const grIM=new T.InstancedMesh(MG([P(Sph(0.2,10,8),'#4e5d2c',M4(0,0,0,0,0,0,1,1.2,1)),...[-1,0,1].map(k=>P(Cyl(0.205,0.205,0.03,10),'#3a4422',M4(0,k*0.09,0))),P(Cyl(0.07,0.07,0.1,6),'#9aa0a6',M4(0,0.25,0)),P(Box(0.04,0.18,0.06),'#9aa0a6',M4(0.08,0.17,0,0,0,-0.3))]),vMat,40);
+const hbIM=new T.InstancedMesh(MG([P(new T.CircleGeometry(1,28),'#c87a08',M4(0,0,0,-PI/2,0,0)),P(new T.CircleGeometry(0.7,22),'#ffb020',M4(0.08,0.005,0.05,-PI/2,0,0)),P(new T.CircleGeometry(0.3,14),'#ffe080',M4(-0.2,0.01,-0.15,-PI/2,0,0))]),new T.MeshStandardMaterial({vertexColors:true,roughness:0.15,metalness:0.1,emissive:'#ff9a00',emissiveIntensity:0.25,transparent:true,opacity:0.85,depthWrite:false}),1);hbIM.count=0;hbIM.frustumCulled=false;hbIM.renderOrder=3;scene.add(hbIM);
 const pudIM=new T.InstancedMesh(MG([P(new T.CircleGeometry(1,20),'#1a1410',M4(0,0,0,-PI/2,0,0)),P(new T.CircleGeometry(0.55,14),'#ff5a10',M4(0.15,0.005,0.1,-PI/2,0,0)),P(new T.CircleGeometry(0.25,10),'#ffc040',M4(0.2,0.01,0.15,-PI/2,0,0))]),new T.MeshStandardMaterial({vertexColors:true,roughness:0.9,emissive:'#ff3a00',emissiveIntensity:0.25,transparent:true,opacity:0.8,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}),30);
 [rkIM,grIM,pudIM].forEach(m=>{m.count=0;m.frustumCulled=false;scene.add(m)});rkIM.castShadow=grIM.castShadow=true;
 const BCOL={rate:'#fff2a0',multi:'#ffa040',pierce:'#8ad8ff',turret:'#ff9a3a',rocket:'#ffd36a',grenade:'#ffd36a',flame:'#ffd36a'};
@@ -2181,6 +2214,7 @@ function syncActors(t){
   }
   rkIM.count=g.rk.length;g.rk.forEach((r,i)=>setM(rkIM,i,wx(r.x),1.1,wz(r.y),0,Math.atan2(-r.vx,-r.vy),r.t*8,1.4,1.4,1.4));rkIM.instanceMatrix.needsUpdate=true;
   grIM.count=g.gr.length;g.gr.forEach((q,i)=>{const p2=q.t/q.dur;setM(grIM,i,wx(q.x0+(q.x1-q.x0)*p2),1+Math.sin(PI*p2)*3.2,wz(q.y0+(q.y1-q.y0)*p2),q.t*9,q.t*7,0,1.3,1.3,1.3)});grIM.instanceMatrix.needsUpdate=true;
+  if(g.hb){const h=g.hb,f=Math.min(1,(h.T-h.t)*4)*Math.min(1,h.t*2),sc=h.r*S*f;hbIM.count=1;setM(hbIM,0,wx(h.x),0.04,wz(h.y),0,0,0,sc,1,sc*0.9);hbIM.instanceMatrix.needsUpdate=true}else hbIM.count=0;
   pudIM.count=g.pud.length;g.pud.forEach((d,i)=>{const sc=d.r*S*Math.min(1,d.t*1.5)*Math.min(1,(3.5-d.t)*6+0.2);setM(pudIM,i,wx(d.x),0.03,wz(d.y),0,d.x,0,sc,1,sc)});pudIM.instanceMatrix.needsUpdate=true;
   stgIM.count=Math.min(80,g.stg.length);
   for(let i=0;i<stgIM.count;i++){const s=g.stg[i],sc=s.big?2.2:s.fx?1.8:1.3;setM(stgIM,i,wx(s.x),1.1,wz(s.y),0,Math.atan2(s.vx,s.vy),0,sc,sc,sc);stgIM.setColorAt(i,s.fx==='frost'?FROSTC:WHITE3)}
@@ -2291,7 +2325,7 @@ function bakeAnim(gltf,clipPart,F,meshFilter,colFn){
   }
   return frames;
 }
-const BEECOL={bee:new T.Color(1,1,1),fast:new T.Color('#e8ffb0'),armor:new T.Color('#8a96a8'),spit:new T.Color('#c890ff'),boom:new T.Color('#ff5a3a'),boom2:new T.Color('#ffb060'),split:new T.Color('#70f0d0'),tiny:new T.Color('#90ffe0'),ice:new T.Color('#9fdcff'),flash:new T.Color(2,2,2)};
+const BEECOL={shld:new T.Color('#a8c8ff'),heal:new T.Color('#a8ffb8'),thief:new T.Color('#ff9a8a'),dig:new T.Color('#d8b080'),bee:new T.Color(1,1,1),fast:new T.Color('#e8ffb0'),armor:new T.Color('#8a96a8'),spit:new T.Color('#c890ff'),boom:new T.Color('#ff5a3a'),boom2:new T.Color('#ffb060'),split:new T.Color('#70f0d0'),tiny:new T.Color('#90ffe0'),ice:new T.Color('#9fdcff'),flash:new T.Color(2,2,2)};
 const KF=8,BF=6,WEAP={base:'Pistol',rate:'AK',multi:'Shotgun',pierce:'Sniper',turret:'ShortCannon',dmg:'Pistol',rocket:'RocketLauncher',grenade:'GrenadeLauncher',flame:'SMG'};
 let hzGltf=null,beeIMs=[],keeperSkin=null;
 const KC={run:['Run_Shoot',12],idle:['Idle_Shoot',12],hit:['HitReact',10],death:['Death',12],wave:['Wave',12]};
@@ -2561,6 +2595,11 @@ function mkAcc(){if(ACC.armor)return;const mk=(geo,mat)=>{const m=new T.Instance
   ACC.spit=mk(MG([P(Sph(0.34,12,10),'#7aff3a',M4(0,0.5,-0.3,0,0,0,1,0.75,1.1)),P(Sph(0.14,8,6),'#c8ff6a',M4(0.12,0.62,-0.1)),P(Cyl(0.05,0.02,0.3,6),'#7aff3a',M4(0.1,-0.3,0.55))]),new T.MeshStandardMaterial({vertexColors:true,emissive:new T.Color('#4aa010'),roughness:0.15,transparent:true,opacity:0.92}));
   ACC.boom=mk(Sph(0.78,14,12),new T.MeshBasicMaterial({color:'#ff6a10',transparent:true,opacity:0.32,blending:T.AdditiveBlending,depthWrite:false}));
   ACC.split=mk(MG([P(Sph(0.17,8,6),'#7af0d0',M4(0.25,0.55,-0.1)),P(Sph(0.15,8,6),'#7af0d0',M4(-0.22,0.52,-0.25)),P(Sph(0.13,8,6),'#7af0d0',M4(0.02,0.62,-0.45)),P(Box(0.05,0.04,0.7),'#123a2e',M4(0.12,0.5,0.05,0,0.6,0)),P(Box(0.05,0.04,0.6),'#123a2e',M4(-0.14,0.48,-0.05,0,-0.5,0))]),new T.MeshStandardMaterial({vertexColors:true,emissive:new T.Color('#1a8a60'),roughness:0.4}));
+  ACC.shld=mk(MG([P(new T.SphereGeometry(0.75,16,8,-0.9,1.8,0.5,1.4),'#4a8aff',M4(0,0.35,0.15)),P(Box(0.1,0.7,0.06),'#e8f0ff',M4(0,0.4,0.86)),P(Box(0.5,0.1,0.06),'#e8f0ff',M4(0,0.45,0.86))]),new T.MeshStandardMaterial({vertexColors:true,metalness:0.6,roughness:0.25,emissive:new T.Color('#1a3a8a'),side:T.DoubleSide}));
+  ACC.heal=mk(MG([P(new T.TorusGeometry(1.1,0.05,6,28),'#6aff8a',M4(0,-0.2,0,PI/2,0,0)),P(Box(0.12,0.4,0.12),'#ffffff',M4(0,1.0,0)),P(Box(0.4,0.12,0.12),'#ffffff',M4(0,1.0,0))]),new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.75,blending:T.AdditiveBlending,depthWrite:false}));
+  ACC.thief=mk(MG([P(Box(0.86,0.16,0.5),'#1a1a1a',M4(0,0.5,0.35)),P(Cone(0.08,0.35,5),'#d8d8d8',M4(-0.25,-0.45,0.4,PI,0,0)),P(Cone(0.08,0.35,5),'#d8d8d8',M4(0.25,-0.45,0.4,PI,0,0))]),new T.MeshStandardMaterial({vertexColors:true,roughness:0.5,metalness:0.3}));
+  ACC.dig=mk(MG([P(Cone(0.22,0.6,8),'#9aa0a8',M4(0,0.35,0.85,PI/2,0,0)),P(Sph(0.45,10,8),'#6a4a28',M4(0,-0.5,0,0,0,0,1.4,0.5,1.4))]),new T.MeshStandardMaterial({vertexColors:true,roughness:0.6,metalness:0.4}));
+  ACC.sack=mk(MG([P(Sph(0.45,10,8),'#8a7a5a',M4(0,-0.5,0)),P(Box(0.3,0.36,0.3),'#c8ccd4',M4(0,-0.15,0))]),new T.MeshStandardMaterial({vertexColors:true,roughness:0.8}));
   ACC.fast=mk(Cone(0.32,2.2,8).rotateX(-PI/2).translate(0,0.1,-1.7),new T.MeshBasicMaterial({color:'#fff6a0',transparent:true,opacity:0.3,blending:T.AdditiveBlending,depthWrite:false}))}
 const TC2=new T.Color(),RM=new T.Matrix4(),RT=new T.Matrix4(),RV=new T.Vector3(),RQ=new T.Quaternion(),RE=new T.Euler(),RS=new T.Vector3();
 function rwIM(style){const key=WKEY[style]||'rate';if(RW[key])return RW[key];const geo=WGEO[key]||WGEO.rate;if(!geo)return null;const gg=geo.clone();gg.computeBoundingBox();const sz=gg.boundingBox.getSize(new T.Vector3());const k=0.95/Math.max(sz.x,sz.y,sz.z);gg.scale(k,k,k);
@@ -2588,11 +2627,12 @@ function syncModels(t,list){
   if(hatIM){hatIM.count=nh;hatIM.instanceMatrix.needsUpdate=true;if(hatIM.material.userData.pulse)hatIM.material.emissiveIntensity=0.5+0.5*Math.sin(t*4)}
   if(beretIM){beretIM.count=list.some(e=>e[10])&&!(hatIM)?1:0;beretIM.instanceMatrix.needsUpdate=true}
   ensureFlag();if(flagG){flagG.visible=!!g;if(flagG.cloth.material.userData.pulse)flagG.cloth.material.emissiveIntensity=0.6+0.5*Math.sin(t*3);if(g){const R0=tier()[2];flagG.position.set(wx(g.px)-0.3,0,wz(PY+R0*0.75+14));const a=flagG.cloth.geometry.attributes.position,b=flagG.base;for(let i=0;i<a.count;i++){const xx=b[i*3];a.array[i*3+2]=Math.sin(xx*4-t*7)*0.12*xx;a.array[i*3+1]=b[i*3+1]+Math.sin(xx*3-t*5)*0.03*xx}a.needsUpdate=true;flagG.cloth.geometry.computeVertexNormals()}}
-  const bc=new Array(BF).fill(0),ac={armor:0,spit:0,boom:0,split:0,fast:0};let nsd=0;
+  const bc=new Array(BF).fill(0),ac={armor:0,spit:0,boom:0,split:0,fast:0,shld:0,heal:0,thief:0,dig:0,sack:0};let nsd=0;
   if(g)for(const e of g.bees){
-    if(e.dead||e.r>20)continue;const k=((t*14+e.ph*2)|0)%BF;if(bc[k]>=MAXB)continue;
+    if(e.dead||e.r>20||e.hid)continue;const k=((t*14+e.ph*2)|0)%BF;if(bc[k]>=MAXB)continue;
     const s=e.r*S*1.9*(1+e.flash*3),y=1.0+Math.sin(t*5+e.ph)*0.15+cl((-60-e.y)/500,0,1)*2.2;
     const ii=bc[k]++;setM(beeIMs[k],ii,wx(e.x),y,wz(e.y),0,Math.sin(t*2+e.ph)*0.25,0,s,s,s);if(nsd<MAXB){const ss=s*1.6*(1-cl((y-0.6)/3,0,0.6));setM(shadIM,nsd++,wx(e.x),0.03,wz(e.y),0,0,0,ss,1,ss*0.8)}
+    if(e.grab&&ac.sack<MAXB)setM(ACC.sack,ac.sack++,wx(e.x),y-0.35,wz(e.y),0,0,0,s,s,s);
     {const A=ACC[e.kind];if(A&&ac[e.kind]<MAXB){const j=ac[e.kind]++,ps=e.kind==='boom'||e.kind==='spit'?1+0.12*Math.sin(t*(e.kind==='boom'?18:6)+e.ph):1;setM(A,j,wx(e.x),y,wz(e.y),0,Math.sin(t*2+e.ph)*0.25,0,s*ps,s*ps,s*ps)}}
     beeIMs[k].setColorAt(ii,e.flash>0?BEECOL.flash:e.slowT>0?BEECOL.ice:e.kind==='boom'?(Math.sin(t*12+e.ph)>0?BEECOL.boom:BEECOL.boom2):(BEECOL[e.kind]||BEECOL.bee));
   }
@@ -2646,7 +2686,7 @@ function loopBody(now){
       const ns=g.shields||0;for(let i=0;i<ns;i++)L2.push([wx(g.px+(i-(ns-1)/2)*26),0,wz(PY-tr[2]*0.7-4),0,0.85,i*0.5,'idle',undefined,true]);
       for(const f of g.fallen)L2.push([wx(f.x),-Math.max(0,f.t-1.1)*1.2,wz(f.y),0,0.85,0,'death',Math.min(0.999,f.t/0.9),true,f.ry]);
       syncModels(time,L2)}}
-  else{player.position.set(0,Math.abs(Math.sin(time*3))*0.05,0);allyIM.count=0;rkIM.count=grIM.count=pudIM.count=0;beeIM.count=beeWing.count=0;bulIM.count=0;bulHead.count=0;stgIM.count=0;player.visible=true;teamGlow.visible=false;crateM.visible=crateM.ring.visible=jetM.visible=heliM.visible=lzM.visible=lzCore.visible=false;shIM.count=0;drones.forEach(d=>d.visible=false);dogs.forEach(d=>d.visible=false);ribGeo.setDrawRange(0,0);boltGeo.setDrawRange(0,0);projIM.count=emIM.count=spikeIM.count=0;beamPool.forEach(b=>b.gp.visible=false);slabPool.forEach(m=>m.visible=false);resPool.forEach(m=>m.visible=false);turrets.forEach(t=>t.visible=false);syncModels(time,[[0,0,0,0,1.25,0,Math.sin(time*0.7)>0.6?'wave':'idle',undefined,false,0,1],[-1.3,0,-0.7,0,1,0.3,'idle'],[1.3,0,-0.7,0,1,0.6,'idle'],[-0.7,0,-1.5,0,1,0.9,'idle'],[0.7,0,-1.5,0,1,1.2,'idle']])}
+  else{player.position.set(0,Math.abs(Math.sin(time*3))*0.05,0);allyIM.count=0;rkIM.count=grIM.count=pudIM.count=hbIM.count=0;beeIM.count=beeWing.count=0;bulIM.count=0;bulHead.count=0;stgIM.count=0;player.visible=true;teamGlow.visible=false;crateM.visible=crateM.ring.visible=jetM.visible=heliM.visible=lzM.visible=lzCore.visible=false;shIM.count=0;drones.forEach(d=>d.visible=false);dogs.forEach(d=>d.visible=false);ribGeo.setDrawRange(0,0);boltGeo.setDrawRange(0,0);projIM.count=emIM.count=spikeIM.count=0;beamPool.forEach(b=>b.gp.visible=false);slabPool.forEach(m=>m.visible=false);resPool.forEach(m=>m.visible=false);turrets.forEach(t=>t.visible=false);syncModels(time,[[0,0,0,0,1.25,0,Math.sin(time*0.7)>0.6?'wave':'idle',undefined,false,0,1],[-1.3,0,-0.7,0,1,0.3,'idle'],[1.3,0,-0.7,0,1,0.6,'idle'],[-0.7,0,-1.5,0,1,0.9,'idle'],[0.7,0,-1.5,0,1,1.2,'idle']])}
   {const inGame=g&&state!=='menu'&&!$('menu').classList.contains('on');AU.music(inGame?g.lvl-1:-1,!inGame,inGame&&!!bossAlive(),inGame?(g.wave||0)+1:0);{const pl=inGame&&state==='play';AU.loop('flame',pl&&g.st.flame?0.28:0);AU.loop('heli',pl&&g.heli>0?0.55:0);const bq=pl&&bossAlive();AU.loop('bossbuzz',bq&&(bq.kind==='queen'||bDef(bq).f==='wasp')?0.3:0)}
   AU.hum(inGame&&state==='play'?Math.min(0.16,g.bees.filter(e=>!e.dead&&e.y>-60).length/700):0)}
   syncWeather(dt,time);syncNight(dt);syncHive(time,dt);syncChunks(dt);syncFarFX(dt,time);
