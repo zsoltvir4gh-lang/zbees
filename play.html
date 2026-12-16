@@ -284,10 +284,10 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
 {
 const $=id=>document.getElementById(id);
 const ERR=[];const _ce=console.error.bind(console);
-function logErr(m,quiet){const t=new Date().toISOString().slice(11,19);ERR.push(t+' '+String(m).slice(0,600));if(ERR.length>25)ERR.shift();if(quiet)return;try{const b=$('errB');if(b)b.style.display='block'}catch(e){}}
+function logErr(m,quiet,stk){const t=new Date().toISOString().slice(11,19);ERR.push(t+' '+String(m).slice(0,600));if(ERR.length>25)ERR.shift();if(quiet)return;try{if(typeof ER!=='undefined')ER.add(String(m),stk)}catch(e){}try{const b=$('errB');if(b)b.style.display='block'}catch(e){}}
 console.error=(...a)=>{try{logErr(a.map(x=>x&&x.message?x.message:String(x)).join(' '))}catch(e){}_ce(...a)};
-addEventListener('error',e=>logErr((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+e.lineno));
-addEventListener('unhandledrejection',e=>logErr('promise: '+(e.reason&&e.reason.message||e.reason)));
+addEventListener('error',e=>logErr((e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+e.lineno,false,e.error&&e.error.stack));
+addEventListener('unhandledrejection',e=>logErr('promise: '+(e.reason&&e.reason.message||e.reason),false,e.reason&&e.reason.stack));
 const T=THREE,PI=Math.PI;
 const cl=(v,a,b)=>v<a?a:v>b?b:v;
 const R=(a,b)=>a+Math.random()*(b-a);
@@ -1135,8 +1135,8 @@ const CL=(()=>{let idT=null,idExp=0,tm=null,busy=false;
     const j=await r.json();idT=j.id_token;idExp=Date.now()+(+j.expires_in-120)*1000;if(j.refresh_token&&j.refresh_token!==a.rt){a.rt=j.refresh_token;persistRaw()}return idT}
   const docURL=()=>base().fs+`projects/${cfg().pid}/databases/(default)/documents/saves/${save.acct.uid}`;
   async function get(){const t=await token();const r=await fetch(docURL(),{headers:{Authorization:'Bearer '+t}});if(r.status===404)return null;if(!r.ok)throw new Error(await err(r));const j=await r.json();const f=j.fields||{};return {ts:+((f.ts||{}).integerValue||0),data:JSON.parse((f.data||{}).stringValue||'{}')}}
-  function pack(){const c=JSON.parse(JSON.stringify(save));for(const k of ['perf','beta','acct','dirty','syncTs','dealSeen'])delete c[k];if(c.set){delete c.set.gfx;delete c.set.gm}return c}
-  function apply(d,ts){const keep={perf:save.perf,beta:save.beta,acct:save.acct,set:save.set};for(const k of Object.keys(save))if(!(k in keep))delete save[k];Object.assign(save,d);save.perf=keep.perf;save.beta=keep.beta;save.acct=keep.acct;save.set=Object.assign({},d.set||{},{gfx:keep.set&&keep.set.gfx,gm:keep.set&&keep.set.gm});
+  function pack(){const c=JSON.parse(JSON.stringify(save));for(const k of ['perf','beta','acct','dirty','syncTs','dealSeen','lbs'])delete c[k];if(c.set){delete c.set.gfx;delete c.set.gm}return c}
+  function apply(d,ts){const keep={perf:save.perf,beta:save.beta,acct:save.acct,set:save.set,lbs:save.lbs};for(const k of Object.keys(save))if(!(k in keep))delete save[k];Object.assign(save,d);save.perf=keep.perf;save.beta=keep.beta;save.acct=keep.acct;save.lbs=keep.lbs;save.set=Object.assign({},d.set||{},{gfx:keep.set&&keep.set.gfx,gm:keep.set&&keep.set.gm});
     save.syncTs=ts;save.dirty=0;persistRaw();try{if(save.lang&&I18N[save.lang])applyLang&&applyLang(save.lang)}catch(e){}try{applyLook()}catch(e){}refreshMenu()}
   async function put(){const t=await token(),ts=Date.now();const body={fields:{data:{stringValue:JSON.stringify(pack())},ts:{integerValue:String(ts)},email:{stringValue:save.acct.email||''}}};
     const r=await fetch(docURL(),{method:'PATCH',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await err(r));save.syncTs=ts;save.dirty=0;save.acct.last=ts;persistRaw();return ts}
@@ -1150,8 +1150,39 @@ const CL=(()=>{let idT=null,idExp=0,tm=null,busy=false;
       if(['play','pause','dead','won'].includes(state))return;const w=await ask(c);if(w==='cloud')apply(c.data,c.ts);else await put()}
     finally{busy=false;try{if($('acct').classList.contains('on'))buildAcct()}catch(e){}}}
   function soon(){if(!ready())return;clearTimeout(tm);tm=setTimeout(()=>{if(typeof state!=='undefined'&&state==='play'){soon();return}sync(false).catch(e=>logErr('cloud: '+e.message,1))},5000)}
-  async function enter(ep,email,pw){const j=await auth(ep,{email,password:pw,returnSecureToken:true});save.acct={uid:j.localId,email:j.email||email,rt:j.refreshToken};idT=j.idToken;idExp=Date.now()+(+j.expiresIn-120)*1000;save.syncTs=0;persistRaw();await sync(true)}
-  return {ready,enter,sync,soon,reset:email=>auth('sendOobCode',{requestType:'PASSWORD_RESET',email}),out:()=>{save.acct=null;idT=null;save.syncTs=0;persistRaw()},put:async()=>{busy=true;try{return await put()}finally{busy=false}}}})();
+  async function enter(ep,email,pw){const j=await auth(ep,{email,password:pw,returnSecureToken:true});save.acct={uid:j.localId,email:j.email||email,rt:j.refreshToken};idT=j.idToken;idExp=Date.now()+(+j.expiresIn-120)*1000;save.syncTs=0;save.lbs={};persistRaw();await sync(true);try{WLB.soon()}catch(x){}}
+  return {tok:token,base,cfg,ready,enter,sync,soon,reset:email=>auth('sendOobCode',{requestType:'PASSWORD_RESET',email}),out:()=>{save.acct=null;idT=null;save.syncTs=0;persistRaw()},put:async()=>{busy=true;try{return await put()}finally{busy=false}}}})();
+/* ---------- world leaderboard (Firestore: lb/{board}/s/{uid}) ---------- */
+const WLB=(()=>{let tm=null,cache={};
+  const docs=b=>`${CL.base().fs}projects/${CL.cfg().pid}/databases/(default)/documents/lb/${b}`;
+  function boards(){const db=hsDB(),out={};for(const df of ['n','h']){const d=db[df];if(!d)continue;
+      for(const l in d.lv){const a=d.lv[l];if(a&&a.length)out[`lv${l}_${df}`]=[a[0].s,+l]}
+      if(d.camp&&d.camp.length)out[`camp_${df}`]=[d.camp[0].s,d.camp[0].l||0];
+      if(d.end&&d.end.length)out[`end_${df}`]=[d.end[0].s,d.end[0].l||0];
+      if(d.tot)out[`tot_${df}`]=[d.tot,0]}
+    if(save.daySc&&save.daySc.k===dayKey())out['day'+save.daySc.k]=[save.daySc.s,0];return out}
+  async function push(){if(!CL.ready()||!save.acct||!save.nick)return;const sent=save.lbs=save.lbs||{},all=boards();const t=await CL.tok();
+    for(const b in all){const [sc,l]=all[b];const v=Math.round(sc);if(!(v>0)||(sent[b]||0)>=v)continue;
+      const body={fields:{s:{integerValue:String(v)},n:{stringValue:String(save.nick).slice(0,16)},ts:{integerValue:String(Date.now())},l:{integerValue:String(l|0)}}};
+      const r=await fetch(`${docs(b)}/s/${save.acct.uid}`,{method:'PATCH',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(r.ok){sent[b]=v;delete cache[b]}else break}
+    persistRaw()}
+  function soon(){clearTimeout(tm);tm=setTimeout(()=>push().catch(e=>logErr('lb: '+e.message,1)),3000)}
+  async function top(b){const c=cache[b];if(c&&Date.now()-c.t<60000)return c.v;
+    const r=await fetch(`${docs(b)}:runQuery?key=${CL.cfg().key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredQuery:{from:[{collectionId:'s'}],orderBy:[{field:{fieldPath:'s'},direction:'DESCENDING'}],limit:50}})});
+    if(!r.ok)throw new Error('NET');const j=await r.json();const list=j.filter(x=>x.document).map(x=>{const f=x.document.fields||{};return {uid:x.document.name.split('/').pop(),s:+((f.s||{}).integerValue||0),n:(f.n||{}).stringValue||'?',l:+((f.l||{}).integerValue||0),ts:+((f.ts||{}).integerValue||0)}});
+    let me=null;if(save.acct&&!list.some(e=>e.uid===save.acct.uid)){const my=(save.lbs||{})[b];if(my){const q=await fetch(`${docs(b)}:runAggregationQuery?key=${CL.cfg().key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'s'}],where:{fieldFilter:{field:{fieldPath:'s'},op:'GREATER_THAN',value:{integerValue:String(my)}}}},aggregations:[{alias:'c',count:{}}]}})});
+        if(q.ok){const a=await q.json();const c2=a[0]&&a[0].result&&a[0].result.aggregateFields&&a[0].result.aggregateFields.c;if(c2)me={rank:+c2.integerValue+1,s:my,n:save.nick}}}}
+    const v={list,me};cache[b]={t:Date.now(),v};return v}
+  return {soon,push,top}})();
+/* ---------- crash / error reporter (Firestore: errors) ---------- */
+const ER=(()=>{const seen=new Set();let n=0,q=[],tm=null;
+  function add(m,stk){if(!CL.ready()||n>=8||/^(lb|cloud): |Script error|ResizeObserver/.test(m))return;const k=m.slice(0,120);if(seen.has(k))return;seen.add(k);n++;
+    let c='';try{c=diagText().split('\n').slice(0,7).join(' | ')}catch(e){}
+    q.push({m:m.slice(0,1500),st:String(stk||'').slice(0,1500),v:typeof BUILD!=='undefined'?BUILD:0,ua:navigator.userAgent.slice(0,300),t:Date.now(),u:(save.acct&&save.acct.uid)||'',c:(c+(save.beta?' | beta':'')).slice(0,1500)});clearTimeout(tm);tm=setTimeout(flush,2500)}
+  async function flush(){const items=q.splice(0);for(const e of items){const f={};for(const k in e)f[k]=typeof e[k]==='number'?{integerValue:String(e[k])}:{stringValue:e[k]};
+      try{await fetch(`${CL.base().fs}projects/${CL.cfg().pid}/databases/(default)/documents/errors?key=${CL.cfg().key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f})})}catch(x){}}}
+  return {add}})();
 function acMsg(t){$('acMsg').textContent=t||''}
 function acErr(e){const A=AL(),m=e&&e.message;acMsg(A.E[m]||(m==='NET'||/fetch|network/i.test(m)?A.net:(m||'?')))}
 function buildAcct(){const A=AL();$('hAcct').textContent=A.acct;$('acBack').textContent=A.back;$('acMail').placeholder=A.mail;$('acPw').placeholder=A.pw;$('acLogin').textContent=A.login;$('acReg').textContent=A.reg;$('acForgot').textContent=A.forgot;$('acSync').textContent=A.sync;$('acOutB').textContent=A.out;
@@ -1167,7 +1198,7 @@ $('acOutB').onclick=()=>{CL.out();acMsg('');buildAcct()};
 $('acBack').onclick=()=>{buildSet();show('set')};
 $('bAcct').onclick=()=>{acMsg('');buildAcct();show('acct')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&save.acct&&save.dirty)CL.sync(false).catch(()=>{})});
-setTimeout(()=>{if(save.acct)CL.sync(false).catch(e=>logErr('cloud: '+e.message,1))},2500);
+setTimeout(()=>{if(save.acct)CL.sync(false).catch(e=>logErr('cloud: '+e.message,1));if(save.acct)WLB.soon()},2500);
 function buildSet(){$('bAcct').textContent='☁️ '+AL().acctB+(save.acct?' ✓':'');$('hSet').textContent=L.settings;$('bDiag').textContent=L.diag;$('sSfx').textContent=L.sfxL;$('sMus').textContent=L.musL;$('sVib').textContent=L.vibL;$('sGfx').textContent=L.gfxL;$('sInfo').textContent=L.gfxInfo;
   document.querySelectorAll('#set .tabs').forEach(t=>{const k=t.dataset.k;t.querySelectorAll('button').forEach(b=>{const v=b.dataset.v;b.textContent=k==='gm'?(v==='hi'?L.gHi:v==='lo'?L.gLo:L.gAuto):(v==='1'?L.on:L.off);b.classList.toggle('on',String(SET()[k])===v);
     b.onclick=()=>{if(k==='gm'){SET().gm=v;resolveGfx(true);persist();location.reload();return}SET()[k]=+v;persist();AU.apply();applyGfx();muteIcon();buildSet()}})})}
@@ -1638,22 +1669,35 @@ function brk(){g.cmb=0;if(g.phase&&g.phase!=='wave')g.bossHit=true}
 function hsDB(){if(!save.hs)save.hs={n:{lv:{},camp:[],tot:0},h:{lv:{},camp:[],tot:0}};if(!save.pid)save.pid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);return save.hs}
 function chk(e){let h=2166136261;const str=`${save.pid}|${e.s}|${e.l||0}|${e.d}|${e.df}|zb7`;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 function hsAdd(list,e){list.push(e);list.sort((a,b)=>b.s-a.s);const best=list[0]===e;list.length=Math.min(list.length,10);return best&&list.length>0}
-function hsRecord(kind,score,lvl){const db=hsDB(),df=g.hard?'h':'n',d=new Date().toISOString().slice(0,10),e={s:score,n:save.nick||'?',d,l:lvl,df,v:typeof BUILD!=='undefined'?BUILD:0,pid:save.pid};e.c=chk(e);
+function hsRecord(kind,score,lvl){if(kind!=='day')setTimeout(()=>{try{WLB.soon()}catch(x){}},0);const db=hsDB(),df=g.hard?'h':'n',d=new Date().toISOString().slice(0,10),e={s:score,n:save.nick||'?',d,l:lvl,df,v:typeof BUILD!=='undefined'?BUILD:0,pid:save.pid};e.c=chk(e);
   if(kind==='lv'){const a=db[df].lv[lvl]=db[df].lv[lvl]||[];const best=hsAdd(a,e);persist();return best}
   if(kind==='camp'){const best=hsAdd(db[df].camp,e);persist();return best}
+  if(kind==='day')save.daySc={k:dayKey(),s:score};try{WLB.soon()}catch(x){}
   if(kind==='end'||kind==='day'){const a=db[df][kind]=db[df][kind]||[];const best=hsAdd(a,e);persist();return best}}
 function ensureNick(cb){if(save.nick)return cb();modal(L.nickT,'',L.nickOk,()=>{const v=$('mIn').value.trim().slice(0,14);if(!v)return;save.nick=v;const db=hsDB();for(const df of['n','h']){Object.values(db[df].lv).forEach(a=>a.forEach(e=>{if(e.n==='?'){e.n=v;e.c=chk(e)}}));db[df].camp.forEach(e=>{if(e.n==='?'){e.n=v;e.c=chk(e)}})}persist();cb()});
   $('mIn').value='';$('mIn').style.display='';$('mIn').style.textTransform='none';setTimeout(()=>$('mIn').focus(),100)}
 const hsV={src:'me',diff:'n',cat:'lv',lv:1};
+const WL={hu:{load:'Betöltés…',err:'Nincs kapcsolat a ranglistához',empty:'Még senki nincs a listán – légy te az első!',you:'Te',login:'Jelentkezz be a Fiók oldalon, hogy felkerülj a listára',acct:'Fiók / bejelentkezés',today:'Mai napi kihívás',nonick:'Add meg a neved egy pálya teljesítésekor, hogy felkerülj'},
+ en:{load:'Loading…',err:'Cannot reach the leaderboard',empty:'Nobody here yet – be the first!',you:'You',login:'Log in on the Account page to appear on the list',acct:'Account / log in',today:"Today's daily challenge",nonick:'Set your name after finishing a level to appear'},
+ de:{load:'Lädt…',err:'Rangliste nicht erreichbar',empty:'Noch niemand hier – sei der Erste!',you:'Du',login:'Melde dich auf der Kontoseite an, um auf die Liste zu kommen',acct:'Konto / Anmelden',today:'Heutige Tagesaufgabe',nonick:'Gib nach einem Level deinen Namen ein, um zu erscheinen'}};
+let wReq=0;
+async function buildWorld(L2){const W=WL[save.lang]||WL.en,df=hsV.diff,b=hsV.cat==='lv'?`lv${hsV.lv}_${df}`:hsV.cat==='day'?'day'+dayKey():`${hsV.cat}_${df}`;const id=++wReq;
+  if(!CL.ready()){L2.innerHTML=`<p>${W.err}</p>`;return}
+  L2.innerHTML=`<p>🌍 ${W.load}</p>`;let v;try{v=await WLB.top(b)}catch(e){if(id===wReq)L2.innerHTML=`<p>${W.err}</p>`;return}if(id!==wReq)return;
+  const esc=t=>String(t).replace(/[<>&"]/g,''),mine=save.acct&&save.acct.uid,ex=hsV.cat==='end'||hsV.cat==='camp';
+  let h=(hsV.cat==='day'?`<p style="margin:0 0 6px">📅 ${W.today}</p>`:'')+(v.list.length?v.list.map((e,i)=>`<div class="r"${e.uid===mine?' style="background:rgba(255,200,30,.25);outline:2px solid #ffc81e"':''}><i>${i+1}.</i><span>${esc(e.n)}${e.uid===mine?' ('+W.you+')':''}<small>${new Date(e.ts).toISOString().slice(0,10)}${ex&&e.l?' · '+(hsV.cat==='end'?ML().reached:L.reached)+': '+e.l:''}</small></span><b>${fmtS(e.s)}</b></div>`).join(''):`<p>${W.empty}</p>`);
+  if(v.me)h+=`<div class="r" style="margin-top:10px;background:rgba(255,200,30,.25);outline:2px solid #ffc81e"><i>${v.me.rank}.</i><span>${esc(v.me.n)} (${W.you})</span><b>${fmtS(v.me.s)}</b></div>`;
+  if(!save.acct)h+=`<p style="margin-top:12px">${W.login}</p><button class="btn sec" id="wAcct" style="margin-top:6px">☁️ ${W.acct}</button>`;else if(!save.nick)h+=`<p style="margin-top:12px">${W.nonick}</p>`;
+  L2.innerHTML=h;const ba=$('wAcct');if(ba)ba.onclick=()=>{acMsg('');buildAcct();show('acct')}}
 function buildHs(){
   $('hHs').textContent=L.hsBtn;const db=hsDB();
   const tab=(id,labels,key)=>{const el=$(id);el.querySelectorAll('button').forEach((b,i)=>{b.textContent=labels[i];b.classList.toggle('on',b.dataset.v===hsV[key]);b.onclick=()=>{hsV[key]=b.dataset.v;buildHs()}})};
   tab('hsSrc',[L.mine,L.world],'src');tab('hsDiff',[L.diffN,L.diffH],'diff');tab('hsCat',[L.tabLv,L.tabCamp,ML().tabEnd,ML().tabDay,L.tabTot],'cat');
-  const lvEl=$('hsLv');lvEl.style.display=hsV.src==='me'&&hsV.cat==='lv'?'flex':'none';
+  const lvEl=$('hsLv');lvEl.style.display=hsV.cat==='lv'?'flex':'none';
   lvEl.innerHTML=[...Array(NLV)].map((_,i)=>i+1).map(l=>`<button data-l="${l}" class="${hsV.lv===l?'on':''}">${l}</button>`).join('');lvEl.querySelectorAll('button').forEach(b=>b.onclick=()=>{hsV.lv=+b.dataset.l;buildHs()});
-  $('hsDiff').style.display=$('hsCat').style.display=hsV.src==='me'?'flex':'none';
+  $('hsDiff').style.display=$('hsCat').style.display='flex';if(hsV.src==='world'&&hsV.cat==='day')$('hsDiff').style.display='none';
   const L2=$('hsList');
-  if(hsV.src==='world'){L2.innerHTML=`<p>🌍 ${L.soon}</p>`;return}
+  if(hsV.src==='world'){buildWorld(L2);return}
   const d=db[hsV.diff];
   if(hsV.cat==='tot'){L2.innerHTML=`<div class="r"><span>${L.totalPts}</span><b>${fmtS(d.tot||0)}</b></div>`;return}
   const list=hsV.cat==='lv'?(d.lv[hsV.lv]||[]):hsV.cat==='end'?(d.end||[]):hsV.cat==='day'?(d.day||[]):d.camp;
@@ -1914,7 +1958,7 @@ function updHaz(dt){
 function lose(msg){
   if(state!=='play')return;
   state='dead';AU.sfx('lose');buzz([60,40,120]);shake=1;
-  {const db=hsDB(),df=g.hard?'h':'n';db[df].tot=(db[df].tot||0)+(g.score||0)}
+  {const db=hsDB(),df=g.hard?'h':'n';db[df].tot=(db[df].tot||0)+(g.score||0);try{WLB.soon()}catch(x){}}
   save.coins+=Math.round(g.coins*(1+0.1*upL('u_coin')));persist();
   g.lives--;ST().earned+=g.coins;
   if(g.mode&&g.lives<=0){setTimeout(()=>{const d=dayInfo();let best=false,extra='';
