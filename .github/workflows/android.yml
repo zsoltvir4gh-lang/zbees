@@ -32,8 +32,8 @@ jobs:
       - name: Web assets
         run: |
           mkdir -p app/www
-          cp -r index.html three.min.js fx.js models sounds textures icons manifest.webmanifest icon-192.png icon-512.png app/www/
-          sed -i "s/__BUILD__/${{ github.run_number }}/" app/www/index.html
+          cp -r play.html three.min.js fx.js models sounds textures icons manifest.webmanifest icon-192.png icon-512.png app/www/
+          mv app/www/play.html app/www/index.html && sed -i "s/__BUILD__/${{ github.run_number }}/" app/www/index.html
           grep -c "parseInt('${{ github.run_number }}')" app/www/index.html
 
       - name: Capacitor Android project

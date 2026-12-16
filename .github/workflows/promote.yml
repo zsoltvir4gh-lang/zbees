@@ -35,3 +35,37 @@ jobs:
           files: zbees.apk
           prerelease: false
           make_latest: true
+
+  pages:
+    needs: promote
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Find the live commit
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view apk-beta -R ${{ github.repository }} --json body -q .body > body.txt
+          echo "build=$(grep -o 'build=[0-9]*' body.txt | cut -d= -f2)" >> $GITHUB_OUTPUT
+          echo "sha=$(grep -oE '\([0-9a-f]{40}\)' body.txt | tr -d '()')" >> $GITHUB_OUTPUT
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.live.outputs.sha }}
+      - name: Assemble the website (landing page + web game of the live build)
+        run: |
+          mkdir _site
+          cp -r index.html play.html three.min.js fx.js models sounds textures icons shots manifest.webmanifest icon-192.png icon-512.png _site/
+          sed -i "s/__BUILD__/${{ steps.live.outputs.build }}/" _site/play.html
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
