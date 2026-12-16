@@ -228,6 +228,8 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
 <div id="acct" class="scr bg">
   <h2 id="hAcct"></h2>
   <div id="acOut">
+    <p class="t" id="acWel" style="font-size:15px;max-width:320px;display:none"></p>
+    <input id="acNick" type="text" autocomplete="nickname" maxlength="14" class="acin">
     <input id="acMail" type="email" autocomplete="email" class="acin">
     <input id="acPw" type="password" autocomplete="current-password" class="acin">
     <button class="btn" id="acLogin"></button>
@@ -241,6 +243,7 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
   </div>
   <p class="t" id="acMsg" style="font-size:14px;min-height:20px"></p>
   <button class="btn sec" id="acBack"></button>
+  <button class="btn sec" id="acLater" style="display:none"></button>
 </div>
 
 <div id="hs" class="scr bg">
@@ -1114,13 +1117,13 @@ setTimeout(()=>{applyPerf();applyGfx();muteIcon()},0);
 function muteIcon(){$('bMute').textContent=(SET().sfx||SET().music)?'🔊':'🔇'}
 /* ---------- account + cloud save (Firebase REST, no SDK) ---------- */
 const FB={key:'AIzaSyCol6xkDN6rj1zjJjBlFainsKegu03wA1o',pid:'zbees-af60d'};
-const ACL={hu:{acct:'Fiók és felhőmentés',login:'Bejelentkezés',reg:'Új fiók',forgot:'Elfelejtett jelszó',mail:'E-mail cím',pw:'Jelszó (min. 6 karakter)',who:e=>`Bejelentkezve: ${e}`,last:t=>`Utolsó felhőmentés: ${t}`,never:'Még nincs felhőmentés',sync:'Mentés most',out:'Kijelentkezés',back:'Vissza',busy:'Kapcsolódás…',ok:'Kész!',saved:'Elmentve a felhőbe',sent:'Elküldtük a jelszó-visszaállító e-mailt',noCfg:'A felhőmentés még nincs beállítva',net:'Nincs kapcsolat – később újrapróbálom',
+const ACL={hu:{acct:'Fiók és felhőmentés',nick:'Neved a ranglistán',wel:'Hozz létre egy fiókot, és felkerülsz a világranglistára! A haladásod is a felhőbe mentődik.',later:'Később',haveAcc:'Már van fiókom? Írd be az e-mailt és a jelszót, majd Bejelentkezés.',nudge:'☁️ Regisztrálj, hogy felkerülj a világranglistára!',needNick:'Add meg a neved',login:'Bejelentkezés',reg:'Új fiók',forgot:'Elfelejtett jelszó',mail:'E-mail cím',pw:'Jelszó (min. 6 karakter)',who:e=>`Bejelentkezve: ${e}`,last:t=>`Utolsó felhőmentés: ${t}`,never:'Még nincs felhőmentés',sync:'Mentés most',out:'Kijelentkezés',back:'Vissza',busy:'Kapcsolódás…',ok:'Kész!',saved:'Elmentve a felhőbe',sent:'Elküldtük a jelszó-visszaállító e-mailt',noCfg:'A felhőmentés még nincs beállítva',net:'Nincs kapcsolat – később újrapróbálom',
   E:{EMAIL_EXISTS:'Ezzel az e-maillel már van fiók – jelentkezz be',INVALID_LOGIN_CREDENTIALS:'Hibás e-mail vagy jelszó',INVALID_PASSWORD:'Hibás jelszó',EMAIL_NOT_FOUND:'Nincs ilyen fiók',INVALID_EMAIL:'Érvénytelen e-mail cím',WEAK_PASSWORD:'Túl rövid jelszó (min. 6 karakter)',MISSING_PASSWORD:'Add meg a jelszót',TOO_MANY_ATTEMPTS_TRY_LATER:'Túl sok próbálkozás, próbáld később',USER_DISABLED:'A fiók le van tiltva'},
   cfT:'Melyik haladás maradjon?',cfS:'A felhőben és ezen a telefonon is van mentés.',cloud:'Felhő',phone:'Ez a telefon',sum:d=>`◉ ${d.coins||0} · ${d.unlocked||1}. pálya · 🏆 ${Object.keys(d.tro||{}).length}`,acctB:'Fiók / felhőmentés'},
- en:{acct:'Account & cloud save',login:'Log in',reg:'Create account',forgot:'Forgot password',mail:'E-mail',pw:'Password (min. 6 characters)',who:e=>`Logged in: ${e}`,last:t=>`Last cloud save: ${t}`,never:'No cloud save yet',sync:'Save now',out:'Log out',back:'Back',busy:'Connecting…',ok:'Done!',saved:'Saved to the cloud',sent:'Password reset e-mail sent',noCfg:'Cloud save is not set up yet',net:'No connection – will retry later',
+ en:{acct:'Account & cloud save',nick:'Your name on the leaderboard',wel:'Create an account to appear on the world leaderboard! Your progress is saved to the cloud too.',later:'Later',haveAcc:'Already have an account? Enter e-mail and password, then Log in.',nudge:'☁️ Sign up to appear on the world leaderboard!',needNick:'Enter your name',login:'Log in',reg:'Create account',forgot:'Forgot password',mail:'E-mail',pw:'Password (min. 6 characters)',who:e=>`Logged in: ${e}`,last:t=>`Last cloud save: ${t}`,never:'No cloud save yet',sync:'Save now',out:'Log out',back:'Back',busy:'Connecting…',ok:'Done!',saved:'Saved to the cloud',sent:'Password reset e-mail sent',noCfg:'Cloud save is not set up yet',net:'No connection – will retry later',
   E:{EMAIL_EXISTS:'An account with this e-mail exists – log in',INVALID_LOGIN_CREDENTIALS:'Wrong e-mail or password',INVALID_PASSWORD:'Wrong password',EMAIL_NOT_FOUND:'No such account',INVALID_EMAIL:'Invalid e-mail',WEAK_PASSWORD:'Password too short (min. 6)',MISSING_PASSWORD:'Enter a password',TOO_MANY_ATTEMPTS_TRY_LATER:'Too many attempts, try later',USER_DISABLED:'Account disabled'},
   cfT:'Which progress should stay?',cfS:'There is a save in the cloud and on this phone.',cloud:'Cloud',phone:'This phone',sum:d=>`◉ ${d.coins||0} · level ${d.unlocked||1} · 🏆 ${Object.keys(d.tro||{}).length}`,acctB:'Account / cloud save'},
- de:{acct:'Konto & Cloud-Speicher',login:'Anmelden',reg:'Konto erstellen',forgot:'Passwort vergessen',mail:'E-Mail',pw:'Passwort (min. 6 Zeichen)',who:e=>`Angemeldet: ${e}`,last:t=>`Letzte Cloud-Speicherung: ${t}`,never:'Noch keine Cloud-Speicherung',sync:'Jetzt speichern',out:'Abmelden',back:'Zurück',busy:'Verbinde…',ok:'Fertig!',saved:'In der Cloud gespeichert',sent:'E-Mail zum Zurücksetzen gesendet',noCfg:'Cloud-Speicher ist noch nicht eingerichtet',net:'Keine Verbindung – später neuer Versuch',
+ de:{acct:'Konto & Cloud-Speicher',nick:'Dein Name in der Rangliste',wel:'Erstelle ein Konto und erscheine in der Weltrangliste! Dein Fortschritt wird auch in der Cloud gespeichert.',later:'Später',haveAcc:'Schon ein Konto? E-Mail und Passwort eingeben, dann Anmelden.',nudge:'☁️ Registriere dich, um in die Weltrangliste zu kommen!',needNick:'Gib deinen Namen ein',login:'Anmelden',reg:'Konto erstellen',forgot:'Passwort vergessen',mail:'E-Mail',pw:'Passwort (min. 6 Zeichen)',who:e=>`Angemeldet: ${e}`,last:t=>`Letzte Cloud-Speicherung: ${t}`,never:'Noch keine Cloud-Speicherung',sync:'Jetzt speichern',out:'Abmelden',back:'Zurück',busy:'Verbinde…',ok:'Fertig!',saved:'In der Cloud gespeichert',sent:'E-Mail zum Zurücksetzen gesendet',noCfg:'Cloud-Speicher ist noch nicht eingerichtet',net:'Keine Verbindung – später neuer Versuch',
   E:{EMAIL_EXISTS:'Konto existiert bereits – bitte anmelden',INVALID_LOGIN_CREDENTIALS:'Falsche E-Mail oder Passwort',INVALID_PASSWORD:'Falsches Passwort',EMAIL_NOT_FOUND:'Kein solches Konto',INVALID_EMAIL:'Ungültige E-Mail',WEAK_PASSWORD:'Passwort zu kurz (min. 6)',MISSING_PASSWORD:'Passwort eingeben',TOO_MANY_ATTEMPTS_TRY_LATER:'Zu viele Versuche, später erneut',USER_DISABLED:'Konto gesperrt'},
   cfT:'Welcher Fortschritt soll bleiben?',cfS:'Es gibt einen Spielstand in der Cloud und auf diesem Handy.',cloud:'Cloud',phone:'Dieses Handy',sum:d=>`◉ ${d.coins||0} · Level ${d.unlocked||1} · 🏆 ${Object.keys(d.tro||{}).length}`,acctB:'Konto / Cloud-Speicher'}};
 const AL=()=>ACL[save.lang]||ACL.en;
@@ -1185,19 +1188,22 @@ const ER=(()=>{const seen=new Set();let n=0,q=[],tm=null;
   return {add}})();
 function acMsg(t){$('acMsg').textContent=t||''}
 function acErr(e){const A=AL(),m=e&&e.message;acMsg(A.E[m]||(m==='NET'||/fetch|network/i.test(m)?A.net:(m||'?')))}
-function buildAcct(){const A=AL();$('hAcct').textContent=A.acct;$('acBack').textContent=A.back;$('acMail').placeholder=A.mail;$('acPw').placeholder=A.pw;$('acLogin').textContent=A.login;$('acReg').textContent=A.reg;$('acForgot').textContent=A.forgot;$('acSync').textContent=A.sync;$('acOutB').textContent=A.out;
+function buildAcct(){const A=AL();const wel=!!window._acWel&&!save.acct;$('acWel').style.display=wel?'':'none';$('acWel').innerHTML=A.wel+'<br><small>'+A.haveAcc+'</small>';$('acNick').style.display=save.nick?'none':'';$('acNick').placeholder=A.nick;$('acLater').textContent=A.later;$('acLater').style.display=wel?'':'none';$('acBack').style.display=wel?'none':'';$('hAcct').textContent=A.acct;$('acBack').textContent=A.back;$('acMail').placeholder=A.mail;$('acPw').placeholder=A.pw;$('acLogin').textContent=A.login;$('acReg').textContent=A.reg;$('acForgot').textContent=A.forgot;$('acSync').textContent=A.sync;$('acOutB').textContent=A.out;
   const inn=!!save.acct;$('acOut').style.display=inn?'none':'flex';$('acIn').style.display=inn?'flex':'none';
   if(inn)$('acWho').innerHTML=A.who(save.acct.email)+'<br><small>'+(save.acct.last?A.last(new Date(save.acct.last).toLocaleString(save.lang==='hu'?'hu-HU':save.lang==='de'?'de-DE':'en-GB')):A.never)+'</small>';
   if(!CL.ready())acMsg(A.noCfg)}
 async function acDo(fn,okMsg){const A=AL();if(!CL.ready()){acMsg(A.noCfg);return}acMsg(A.busy);document.querySelectorAll('#acct button').forEach(b=>b.disabled=true);try{await fn();acMsg(okMsg||A.ok);buildAcct()}catch(e){acErr(e)}finally{document.querySelectorAll('#acct button').forEach(b=>b.disabled=false)}}
-$('acLogin').onclick=()=>acDo(()=>CL.enter('signInWithPassword',$('acMail').value.trim(),$('acPw').value));
-$('acReg').onclick=()=>acDo(()=>CL.enter('signUp',$('acMail').value.trim(),$('acPw').value));
+$('acLogin').onclick=()=>{const nk=$('acNick').value.trim().slice(0,14);acDo(async()=>{await CL.enter('signInWithPassword',$('acMail').value.trim(),$('acPw').value);if(!save.nick&&nk){save.nick=nk;persist()}acDone()})};
+function acDone(){save.welcomed=1;persistRaw();try{WLB.soon()}catch(x){}if(window._acWel){window._acWel=0;const rt=window._acRet||'menu';window._acRet=0;setTimeout(()=>{if($('acct').classList.contains('on')){refreshMenu();show(rt)}},900)}}
+$('acLater').onclick=()=>{window._acWel=0;save.welcomed=1;persistRaw();refreshMenu();const rt=window._acRet||'menu';window._acRet=0;show(rt)};
+$('acReg').onclick=()=>{const nk=$('acNick').value.trim().slice(0,14);if(!save.nick&&!nk){acMsg(AL().needNick);return}if(nk&&!save.nick){save.nick=nk;persist()}acDo(async()=>{await CL.enter('signUp',$('acMail').value.trim(),$('acPw').value);acDone()})};
 $('acForgot').onclick=()=>acDo(()=>CL.reset($('acMail').value.trim()),AL().sent);
 $('acSync').onclick=()=>acDo(async()=>{await CL.sync(false);if(save.dirty||!save.acct.last)await CL.put()},AL().saved);
 $('acOutB').onclick=()=>{CL.out();acMsg('');buildAcct()};
 $('acBack').onclick=()=>{buildSet();show('set')};
 $('bAcct').onclick=()=>{acMsg('');buildAcct();show('acct')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&save.acct&&save.dirty)CL.sync(false).catch(()=>{})});
+setTimeout(()=>{if(!save.acct&&!save.welcomed&&CL.ready()&&state==='menu'&&$('menu').classList.contains('on')){window._acWel=1;acMsg('');buildAcct();show('acct')}},3500);
 setTimeout(()=>{if(save.acct)CL.sync(false).catch(e=>logErr('cloud: '+e.message,1));if(save.acct)WLB.soon()},2500);
 function buildSet(){$('bAcct').textContent='☁️ '+AL().acctB+(save.acct?' ✓':'');$('hSet').textContent=L.settings;$('bDiag').textContent=L.diag;$('sSfx').textContent=L.sfxL;$('sMus').textContent=L.musL;$('sVib').textContent=L.vibL;$('sGfx').textContent=L.gfxL;$('sInfo').textContent=L.gfxInfo;
   document.querySelectorAll('#set .tabs').forEach(t=>{const k=t.dataset.k;t.querySelectorAll('button').forEach(b=>{const v=b.dataset.v;b.textContent=k==='gm'?(v==='hi'?L.gHi:v==='lo'?L.gLo:L.gAuto):(v==='1'?L.on:L.off);b.classList.toggle('on',String(SET()[k])===v);
@@ -1369,6 +1375,7 @@ function buildShop(){
 function modal(t,s,a,fa,b,fb){
   $('mT').textContent=t;$('mS').innerHTML=s;
   $('mA').textContent=a;$('mA').onclick=fa;
+  if(window._regNudge&&!save.acct&&s){window._regNudge=0;save.reminded=1;persistRaw();$('mS').insertAdjacentHTML('beforeend',`<br><button class="btn sec" id="regNudge" style="margin-top:12px;font-size:15px">${AL().nudge}</button>`);$('regNudge').onclick=()=>{window._acWel=1;window._acRet='modal';acMsg('');buildAcct();show('acct')}}
   $('mB').style.display=b?'':'none';if(b){$('mB').textContent=b;$('mB').onclick=fb}
   $('mIn').style.display='none';
   show('modal');
@@ -1669,7 +1676,8 @@ function brk(){g.cmb=0;if(g.phase&&g.phase!=='wave')g.bossHit=true}
 function hsDB(){if(!save.hs)save.hs={n:{lv:{},camp:[],tot:0},h:{lv:{},camp:[],tot:0}};if(!save.pid)save.pid=Math.random().toString(36).slice(2,10)+Date.now().toString(36);return save.hs}
 function chk(e){let h=2166136261;const str=`${save.pid}|${e.s}|${e.l||0}|${e.d}|${e.df}|zb7`;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 function hsAdd(list,e){list.push(e);list.sort((a,b)=>b.s-a.s);const best=list[0]===e;list.length=Math.min(list.length,10);return best&&list.length>0}
-function hsRecord(kind,score,lvl){if(kind!=='day')setTimeout(()=>{try{WLB.soon()}catch(x){}},0);const db=hsDB(),df=g.hard?'h':'n',d=new Date().toISOString().slice(0,10),e={s:score,n:save.nick||'?',d,l:lvl,df,v:typeof BUILD!=='undefined'?BUILD:0,pid:save.pid};e.c=chk(e);
+function hsRecord(kind,score,lvl){const r=hsRecord0(kind,score,lvl);if(r&&!save.acct&&!save.reminded&&CL.ready())window._regNudge=1;return r}
+function hsRecord0(kind,score,lvl){if(kind!=='day')setTimeout(()=>{try{WLB.soon()}catch(x){}},0);const db=hsDB(),df=g.hard?'h':'n',d=new Date().toISOString().slice(0,10),e={s:score,n:save.nick||'?',d,l:lvl,df,v:typeof BUILD!=='undefined'?BUILD:0,pid:save.pid};e.c=chk(e);
   if(kind==='lv'){const a=db[df].lv[lvl]=db[df].lv[lvl]||[];const best=hsAdd(a,e);persist();return best}
   if(kind==='camp'){const best=hsAdd(db[df].camp,e);persist();return best}
   if(kind==='day')save.daySc={k:dayKey(),s:score};try{WLB.soon()}catch(x){}
