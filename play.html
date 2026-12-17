@@ -339,8 +339,8 @@ const skinCol=()=>(SKINS.find(s=>s.id===save.skin)||SKINS[0]).c;
 const I18N={
 hu:{play:'Játék',apk:'Android app letöltése',shop:'Bolt',help:'Hogyan játssz?',pickLvl:'Válassz pályát',diag:"Diagnosztika",copy:"Másolás",copied:"Kimásolva!",perfLo:"Gyenge eszköz – egyszerűsített grafika bekapcsolva",errT:"Hiba történt",close:"Bezár",noErr:"Nincs rögzített hiba.",sigN:["Kettős fullánk-legyező!", "Jégeső!", "Méregfelhő!", "Homokörvény!", "Tűzgolyó-zápor!", "Buborékcsapda!", "Földrengető zuhanás!", "Lézerháló!", "Meteorzápor!", "Palotaőrök!","Gépágyú-sorozat!","Földrengető zuhanás!","Buborékcsapda!","Meteorzápor!","Lézerháló!","Levélvihar!","Gépágyú-sorozat!","Lézerháló!","Halálfelhő!","Pokoli őrök!"],trapped:"Csapdába estél!",guardsUp:"Az őrök védik!",guardsDown:"Pajzs leomlott!",cdGo:"HARC!",bon:{"bDmg": "Sebzés +10%", "bRate": "Tűzgyorsaság +8%", "bPierce": "Átütés +1", "bCrit": "Kritikus +5%", "bHeal": "Erősítés"},spU:{"shield": "Pajzsos katona", "drone": "Drónpilóta", "dog": "K9 kutya"},shieldUp:"Pajzs!",blocked:"Hárítva!",warnT:"FIGYELEM!",warnS:"Boss közeledik",swarmIn:"A raj érkezik:",hats:"Sisakok",kfx:"Ölési effektek",flags:"Zászlók",none:"Nincs",enraged:'Feldühödött!',settings:"Beállítások",sfxL:"Hangeffektek",musL:"Zene",vibL:"Rezgés",gfxL:"Grafika",on:"Be",off:"Ki",gHi:"Magas",gLo:"Alacsony",gAuto:"Auto",gfxInfo:"Alacsony grafika: nincs ragyogás és árnyék – gyengébb telefonokra.",hsBtn:"Ranglista",tabLv:"Pályák",tabCamp:"Kampány",tabTot:"Összes pont",mine:"Saját",world:"Világ",soon:"Hamarosan! A felhős ranglista később érkezik.",nickT:"Add meg a beceneved",nickOk:"Mentés",pts:"Pont",bLives:"Túlélési bónusz",bTeam:"Csapatbónusz",bClean:"Érintetlen bónusz",bTime:"Időbónusz",lvlScore:"Pálya pontszám",runScore:"Kampány összesen",newBest:"Új rekord!",noScores:"Még nincs eredmény.",reached:"Elért pálya",totalPts:"Összes szerzett pont",diffN:'Normál',diffH:'Nehéz',hardTag:'Nehéz',honeyN:'Mézbomba',slowN:'Időlassítás',skT:'Képességek',ph2:'II. fázis!',ph3:'Végső fázis!',stolen:'Elrabolva!',rescued:'+1 kiszabadítva',honeyGo:'Mézbomba!',slowGo:'Időlassítás!',airN:'Légicsapás',mgN:'Harci helikopter',spReady:'Új fegyver: ',airGo:'Légicsapás!',mgGo:'Helikopter érkezik!',back:'Vissza',
  help1:'Húzd az ujjad balra-jobbra, a méhész magától lő.',
- help2:'<b style="color:#7fe3ff">Jobb oldal:</b> mézblokkok segítő méhészekkel. Lődd szét őket, és megkapod az egységeket.',
- help3:'<b style="color:#d6a8ff">Bal oldal:</b> mézblokkok fegyverekkel. Szétlőve azonnal a tiéd a fejlesztés.',
+ help2:'<b style="color:#7fe3ff">Jobb oldal:</b> világító kapuk (+N, ×2). Fuss át rajtuk, és nő az osztag, de közben ne engedd át a méheket középen!',
+ help3:'<b style="color:#d6a8ff">Bal oldal:</b> mézes hordók fegyverekkel. Szétlőve azonnal a tiéd a fejlesztés.',
  help4:'<b style="color:#9be04a">Közép:</b> a kasból három hullámban jönnek a zombiméhek, közöttük a Zombidarázs, a végén a Darázskirálynő. Ha egy méh áttör vagy hozzád ér, elveszítesz egy életet.',
  coins:'méz-érme',locked:'zárva',equipped:'Felvéve',equip:'Felvesz',suits:'MÉHÉSZRUHA',bullets:'LÖVEDÉK',
  skins:['Klasszikus olíva','Arany méhész','Rózsaszín','Éjfekete','Neonzöld'],trails:['Sárga nyomjelző','Kék nyomjelző','Vörös nyomjelző','Szivárvány'],
@@ -381,7 +381,7 @@ en:{play:'Play',apk:'Download Android app',shop:'Shop',help:'How to play',pickLv
  permT:'Permission needed',permS:'To update, allow Zbees to install apps in the settings, then come back.',permOpen:'Open settings',dl:'Downloading…',dlFail:'Download failed, try again later.',beta:'beta'},
 de:{play:'Spielen',apk:'Android-App herunterladen',shop:'Shop',help:'Spielanleitung',pickLvl:'Level wählen',diag:"Diagnose",copy:"Kopieren",copied:"Kopiert!",perfLo:"Langsames Gerät – vereinfachte Grafik aktiviert",errT:"Ein Fehler ist aufgetreten",close:"Schließen",noErr:"Keine Fehler aufgezeichnet.",sigN:["Doppelter Stachelfächer!", "Hagelsturm!", "Giftwolke!", "Sandtornado!", "Feuerballhagel!", "Blasenfalle!", "Erdbebensturz!", "Lasergitter!", "Meteoritenschauer!", "Palastwachen!","Kanonenhagel!","Erdbebensturz!","Blasenfalle!","Meteoritenschauer!","Lasergitter!","Laubsturm!","Kanonenhagel!","Lasergitter!","Todeswolke!","Höllenwachen!"],trapped:"Gefangen!",guardsUp:"Die Wachen schützen sie!",guardsDown:"Schild gefallen!",cdGo:"KAMPF!",bon:{"bDmg": "Schaden +10%", "bRate": "Feuerrate +8%", "bPierce": "Durchschlag +1", "bCrit": "Kritisch +5%", "bHeal": "Verstärkung"},spU:{"shield": "Schildsoldat", "drone": "Drohnenpilot", "dog": "K9-Hund"},shieldUp:"Schild!",blocked:"Abgewehrt!",warnT:"WARNUNG!",warnS:"Boss nähert sich",swarmIn:"Schwarm kommt:",hats:"Helme",kfx:"Kill-Effekte",flags:"Flaggen",none:"Keine",enraged:'Wütend!',settings:"Einstellungen",sfxL:"Soundeffekte",musL:"Musik",vibL:"Vibration",gfxL:"Grafik",on:"An",off:"Aus",gHi:"Hoch",gLo:"Niedrig",gAuto:"Auto",gfxInfo:"Niedrige Grafik: kein Leuchten, keine Schatten – für schwächere Handys.",hsBtn:"Bestenliste",tabLv:"Level",tabCamp:"Kampagne",tabTot:"Gesamtpunkte",mine:"Eigene",world:"Welt",soon:"Demnächst! Die Online-Bestenliste kommt später.",nickT:"Gib deinen Spitznamen ein",nickOk:"Speichern",pts:"Punkte",bLives:"Überlebensbonus",bTeam:"Teambonus",bClean:"Makellos-Bonus",bTime:"Zeitbonus",lvlScore:"Levelpunkte",runScore:"Kampagne gesamt",newBest:"Neuer Rekord!",noScores:"Noch keine Ergebnisse.",reached:"Erreichtes Level",totalPts:"Insgesamt erzielte Punkte",diffN:'Normal',diffH:'Schwer',hardTag:'Schwer',honeyN:'Honigbombe',slowN:'Zeitlupe',skT:'Fähigkeiten',ph2:'Phase II!',ph3:'Letzte Phase!',stolen:'Entführt!',rescued:'+1 befreit',honeyGo:'Honigbombe!',slowGo:'Zeitlupe!',airN:'Luftschlag',mgN:'Kampfhubschrauber',spReady:'Neue Waffe: ',airGo:'Luftschlag!',mgGo:'Hubschrauber im Anflug!',back:'Zurück',
  help1:'Wische nach links und rechts, der Imker schießt von selbst.',
- help2:'<b style="color:#7fe3ff">Rechts:</b> Honigblöcke mit Helfer-Imkern. Zerschieß sie und du bekommst die Einheiten.',
+ help2:'<b style="color:#7fe3ff">Rechts:</b> leuchtende Tore (+N, ×2). Lauf hindurch und dein Trupp wächst, aber lass die Bienen in der Mitte nicht durch!',
  help3:'<b style="color:#d6a8ff">Links:</b> Honigblöcke mit Waffen. Zerschossen gehört das Upgrade sofort dir.',
  help4:'<b style="color:#9be04a">Mitte:</b> Zombiebienen strömen in drei Wellen aus dem Bienenstock, dazwischen die Zombiewespe und am Ende die Wespenkönigin. Bricht eine Biene durch oder erwischt dich, verlierst du ein Leben.',
  coins:'Honigmünzen',locked:'gesperrt',equipped:'Ausgerüstet',equip:'Ausrüsten',suits:'IMKERANZUG',bullets:'GESCHOSSE',
@@ -1438,7 +1438,7 @@ const FJ=FORM.map(()=>[R(-3.5,3.5),R(-2.5,2.5)]);
 function memberPos(i){return [cl(g.px+FORM[i][0],10,350),PY+FORM[i][1]]}
 function clearLevel(){
   if(!g)return;
-  if(g.cols)[...g.cols.L,...g.cols.R].forEach(killBlock);(g.haz||[]).forEach(killHz);hive3.visible=false;
+  if(g.cols)[...g.cols.L,...g.cols.R].forEach(killBlock);(g.gates||[]).forEach(killGate);if(g)g.gates=[];(g.haz||[]).forEach(killHz);hive3.visible=false;
   miniM.visible=queenM.visible=false;
 }
 function startRun(l,carry){save.plays=(save.plays||0)+1;try{DEV.soon()}catch(x){}clearLevel();applyGun();const md=carry&&carry.mode;g={lvl:l,lives:1,hard:md?false:save.diff==='h',run:carry?carry.run:0,camp:md?false:(carry?carry.camp:l===1),mode:md||null,rule:md==='day'?carry.rule:null,stage:carry&&carry.stage||1,emul:carry&&carry.emul||1};startLevel()}
@@ -1453,7 +1453,7 @@ function startLevel(){
     boss:null,miniB:null,won:0,coins:0,kills:0,atkT:3,inv:0,cols:{L:[],R:[]},blkN:{L:0,R:0},noBlocks:false,pud:[],corps:[],fx:[],shotQ:[],rc:[],hitM:[],fallen:[],heli:0,slow:0,delayT:3.4,delayN:0,bWarn:0,shields:0,drones:0,tsT:0,lzT:0,lz:0,camF:null,dying:null,safe:null,score:0,cmb:0,bossHit:false,qT0:0,drop:null,sps:[],air:0,airT:0,mg:0,rk:[],gr:[],wl:{rate:0,dmg:0,multi:0,pierce:0,turret:0,rocket:0,grenade:0,flame:0,tesla:0,laser:0}});
   g.units+=upL('u_units');if(upL('u_wlvl')){g.wl.rate=upL('u_wlvl');g.style='rate'}if(g.rule==='shotgun'){g.style='multi';g.st.multi=2;g.wl.multi=1}if(g.endKeep){Object.assign(g,g.endKeep);g.endKeep=null}g.delayT=Math.max(1.2,3.4-upL('u_start')*0.7);g.skUsed=0;g.tsl=0;g.hb=null;
   if(l>=2||g.mode)for(const sk of SKILLS)if(skL(sk.k)>0)g.sps.push({k:sk.k,cd:sk.k==='air'?6:4,m:skCd(sk.k),sk:1});
-  for(const sd of['L','R'])for(let i=0;i<8;i++)g.cols[sd].push(newBlock(sd,i,slotY(i)));
+  for(let i=0;i<8;i++)g.cols.L.push(newBlock('L',i,slotY(i)));(g.gates||[]).forEach(killGate);g.gates=[];g.gateT=2.5;g.gateN=0;
   hive3.visible=true;
   banner(g.mode==='end'?`♾️ ${ML().stage(g.stage)} · ${L.themes[l-1]}`:g.mode==='day'?`📅 ${ML().rules[g.rule][0]} · ${L.themes[l-1]}`:`${L.lvl(l)} · ${L.themes[l-1]}`,1.6);
   state='play';show(null);
@@ -1501,7 +1501,35 @@ function newBlock(side,slot,y){
   Object.assign(bk,{max:bk.hp,x:side==='L'?60:300,slot,y,pulse:0,lastI:Math.ceil(bk.hp)});
   makeBlock(bk);return bk;
 }
-function clearBlocks(){for(const sd of['L','R']){g.cols[sd].forEach(bk=>{burst(bk.x,bk.y,'#ffb020',16,5,1.0);killBlock(bk)});g.cols[sd]=[]}g.noBlocks=true}
+/* ---------- gates on the right lane: run through them ---------- */
+const GX=300,gateTexC={};
+function gateTex(lbl,c1,c2){const key=lbl+c1;if(gateTexC[key])return gateTexC[key];const cv=document.createElement('canvas');cv.width=256;cv.height=144;const x=cv.getContext('2d');
+  const gr=x.createLinearGradient(0,0,0,144);gr.addColorStop(0,c1);gr.addColorStop(1,c2);x.fillStyle=gr;x.globalAlpha=0.78;x.fillRect(0,0,256,144);x.globalAlpha=1;
+  x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=8;x.strokeRect(4,4,248,136);
+  x.font="92px 'Lilita One','Arial Black',sans-serif";x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.strokeStyle='rgba(10,20,60,.7)';x.lineWidth=12;x.strokeText(lbl,128,78);x.fillStyle='#fff';x.fillText(lbl,128,78);
+  const t=new T.CanvasTexture(cv);t.encoding=T.sRGBEncoding;return gateTexC[key]=t}
+const gatePost=new T.BoxGeometry(0.13,1.7,0.13),gatePanel=new T.PlaneGeometry(2.6,1.5);
+function makeGate(gt){const grp=new T.Group();const col=gt.mul?['#ffd84a','#ff9a1a']:gt.sp?['#6affc8','#1a9a7a']:gt.v>=6?['#c86aff','#6a2ad8']:['#5ab8ff','#1a5ad8'];
+  const lbl=gt.sp?({shield:'🛡',drone:'🛸',dog:'🐕'}[gt.sp]):gt.mul?'×'+gt.mul:'+'+gt.v;
+  const pm=new T.MeshBasicMaterial({map:gateTex(lbl,col[0],col[1]),transparent:true,depthWrite:false,side:T.DoubleSide});const pn=new T.Mesh(gatePanel,pm);pn.position.y=1.0;pn.renderOrder=7;
+  const postM=new T.MeshStandardMaterial({color:col[0],emissive:col[0],emissiveIntensity:0.6,roughness:0.3});
+  for(const sx of[-1.35,1.35]){const p2=new T.Mesh(gatePost,postM);p2.position.set(sx,0.85,0);p2.castShadow=true;grp.add(p2)}
+  grp.add(pn);scene.add(grp);gt.m=grp;gt.pm=pm;gt.postM=postM}
+function killGate(gt){if(gt&&gt.m){scene.remove(gt.m);gt.pm.dispose();gt.postM.dispose();gt.m=null}}
+function updGates(dt){if(!g.gates)g.gates=[];
+  if((g.phase==='wave'||g.phase==='mini')&&!g.won&&!(g.delayT>0)&&(g.gateT-=dt)<=0){g.gateT=R(3.2,4.8);const n=g.gateN++;const gt={y:-30,used:false,f:1};
+    const rr=Math.random();if(rr<0.08&&n>=2){const c=[];if((g.shields||0)<3)c.push('shield');if((g.drones||0)<2)c.push('drone');if((g.dogs||0)<2&&ITHDOG.frames)c.push('dog');if(c.length)gt.sp=c[(Math.random()*c.length)|0]}
+    if(!gt.sp){if(rr<0.22&&g.units>=4&&n>=2)gt.mul=2;else gt.v=Math.max(1,2+Math.floor(g.lvl/3)+Math.floor(n*0.3)+Math.round(R(-1,1.4)))}
+    makeGate(gt);g.gates.push(gt)}
+  for(let i=g.gates.length-1;i>=0;i--){const gt=g.gates[i];gt.y+=72*dt;
+    if(!gt.used&&gt.y>=PY-26&&gt.y<=PY+14&&Math.abs(g.px-GX)<62){gt.used=true;
+      if(gt.sp)applyReward({side:'R',sp:gt.sp});else{const v=gt.mul?Math.max(1,g.units*(gt.mul-1)):gt.v;applyReward({side:'R',v})}
+      AU.sfx('pick');buzz(40);shock(g.px,PY-10,90,gt.mul?'#ffd84a':'#7fd8ff',0.5);burst(g.px,PY-20,gt.mul?'#ffd84a':'#9fe8ff',18,5,1.0,1.2);
+      if(gt.mul)addFloat(g.px,PY-80,'×'+gt.mul,'#ffd84a',1)}
+    if(gt.used)gt.f=Math.max(0,gt.f-dt*3);
+    if(gt.m){gt.m.position.set(wx(GX),0,wz(gt.y));gt.pm.opacity=gt.f;gt.m.scale.setScalar(gt.used?1+(1-gt.f)*0.4:1);gt.m.visible=gt.f>0.01}
+    if(gt.y>PY+90||gt.f<=0){killGate(gt);g.gates.splice(i,1)}}}
+function clearBlocks(){(g.gates||[]).forEach(killGate);g.gates=[];for(const sd of['L','R']){g.cols[sd].forEach(bk=>{burst(bk.x,bk.y,'#ffb020',16,5,1.0);killBlock(bk)});g.cols[sd]=[]}g.noBlocks=true}
 const chunkIM=new T.InstancedMesh(MG([P(Box(0.5,0.4,0.4),'#ffb020'),P(Box(0.3,0.25,0.3),'#ffd860',M4(0.2,0.15,0.1))]),new T.MeshStandardMaterial({vertexColors:true,roughness:0.25,transparent:true,opacity:0.95}),80);chunkIM.count=0;chunkIM.frustumCulled=false;chunkIM.castShadow=true;scene.add(chunkIM);
 let chunks=[];const HONEYD=new T.Color('#ff9a10');
 const DUSTC=['#b89868','#ffffff','#5a7a4a','#e0c890','#5a4a40','#bfefff','#6a5a3a','#8a7aff','#aaaab4','#ffd060'].map(c=>new T.Color(c));
@@ -1571,7 +1599,7 @@ function killBee(b){
   if(big){burst(b.x,b.y,'#ffd84a',25,6);shake=Math.max(shake,0.5);addFloat(b.x,b.y,'+'+c+' ◉','#ffd35c')}
   if(b.kind==='mini'||b.kind==='queen')bossDie(b);
   if(b.kind==='guard'){blast(b.x,b.y,50);AU.play('bigboom',0.6,1.2);if(!(g.guards||[]).some(e=>!e.dead)){banner(L.guardsDown,1.3);shock(g.boss?g.boss.x:180,g.boss?g.boss.y:150,160,'#ffd84a',0.6)}}
-  if(b.kind==='mini'&&g.hard){g.noBlocks=false;for(const sd of['L','R'])for(let i=g.cols[sd].length;i<8;i++)g.cols[sd].push(newBlock(sd,i,slotY(i)-60))}
+  if(b.kind==='mini'&&g.hard){g.noBlocks=false;for(const sd of['L'])for(let i=g.cols[sd].length;i<8;i++)g.cols[sd].push(newBlock(sd,i,slotY(i)-60))}
   if(b.kind==='mini'){{const has=k=>g.sps.some(q=>q.k===k);let k=g.wave?'mg':'air';if(has(k))k=has('air')?(has('mg')?'bonus':'mg'):'air';g.drop={x:180,y:Math.max(b.y,80),k,t:0}}g.miniB=null;clearHaz();g.wave++;g.phase='wave';g.waveLeft=g.W;g.waveT=8;g.swarmT=0.6;banner(L.miniDown(g.wave+1),2)}
   if(b.kind==='queen'){g.won=2;g.phase='done';banner(L.queenDown,2.2);clearHaz();hiveBreak();hive3.visible=false;
     for(let k=0;k<4;k++){burst(180+R(-40,40),HIVE_Y+R(-10,10),k%2?'#ffb020':'#c98a18',40,9,2.5,1.8)}
@@ -2119,6 +2147,7 @@ function update(dt){
   if((g.dripT=(g.dripT||0)-dt)<=0){g.dripT=0.18;const sd=Math.random()<.5?'L':'R',bk=g.cols[sd][(Math.random()*8)|0];
     if(bk&&g.parts.length<PCAP)g.parts.push({x:wx(bk.x+R(-40,40)),y:0.35,z:wz(bk.y)+R(-0.5,0.6),vx:0,vy:-0.2,vz:0,t:R(0.5,0.9),c:HONEYC,s:R(0.05,0.09)})}
   for(const sd of['L','R'])for(const bk of g.cols[sd]){bk.y+=(slotY(bk.slot)-bk.y)*Math.min(1,dt*6);bk.pulse=Math.max(0,bk.pulse-dt*5)}
+  updGates(dt);
   const tgt=cl(g.px,130,230);
   for(const e of g.bees){
     if(e.dead)continue;e.flash=Math.max(0,e.flash-dt);
