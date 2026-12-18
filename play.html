@@ -81,6 +81,7 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
 #tut p{font:900 18px Nunito,system-ui,sans-serif;color:#fff;background:rgba(20,12,2,.72);border:2px solid #ffc81e;border-radius:14px;padding:8px 14px;margin:6px 20px 0;text-align:center;text-shadow:0 2px 3px #000}
 #tut .hand{font-size:54px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.6));animation:tutSw 1.4s ease-in-out infinite}#tut.pt .hand{animation:tutPt 1s ease-in-out infinite}
 @keyframes tutSw{0%,100%{transform:translateX(-70px)}50%{transform:translateX(70px)}}@keyframes tutPt{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+#newsList .nv{background:rgba(59,42,16,.85);border-radius:14px;padding:10px 14px;margin-bottom:8px;text-align:left}#newsList .nv b{font:900 16px Nunito,system-ui,sans-serif;color:#ffd35c}#newsList .nv small{color:#c8b890;font:700 12px Nunito,system-ui,sans-serif;margin-left:6px}#newsList ul{margin:6px 0 0 0;padding-left:18px;color:#fff;font:700 14px/1.4 Nunito,system-ui,sans-serif}#newsList li.adm{color:#9fd8ff}#newsList li.gen{color:#c8b890;font-style:italic}
 #dayInfo{font:800 13px Nunito,system-ui,sans-serif;color:#e8d8b4;text-align:center;max-width:300px;margin:-4px 0 4px;line-height:1.35}#dayInfo b{color:#ffd35c}
 #toast{position:fixed;left:50%;top:-120px;transform:translateX(-50%);z-index:9;display:flex;gap:10px;align-items:center;background:linear-gradient(#5b4420,#2b1e08);border:2px solid #ffd35c;border-radius:16px;padding:10px 16px;color:#fff;font:900 14px Nunito,system-ui,sans-serif;box-shadow:0 8px 20px rgba(0,0,0,.5);transition:top .45s cubic-bezier(.2,1.4,.4,1);max-width:86vw}
 #toast.on{top:max(14px,env(safe-area-inset-top))}#toast i{font-style:normal;font-size:26px}#toast small{display:block;color:#ffd35c;font:800 12px Nunito,system-ui,sans-serif}
@@ -192,6 +193,7 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
   <button class="btn sec" id="bShop">Bolt</button>
   <button class="btn sec" id="bSet">Beállítások</button>
   <button class="btn sec" id="bHelp">Hogyan játssz?</button>
+  <button class="btn sec" id="bNews">📰 Újdonságok</button>
   <button id="bMute" aria-label="mute"></button>
   <div id="langs"><button data-lang="hu">HU</button><button data-lang="en">EN</button><button data-lang="de">DE</button></div>
   <div class="ver" id="ver"></div>
@@ -230,6 +232,11 @@ p.t{font-size:17px;color:#f2e6cc;text-align:center;max-width:300px}
   <button class="btn sec" id="bAcct"></button>
   <button class="btn sec" id="bStats" style="display:none">📊 Statisztika</button>
   <button class="btn sec" id="bDiag"></button>
+  <button class="btn sec" data-back>Vissza</button>
+</div>
+<div id="news" class="scr bg">
+  <h2 id="hNews"></h2>
+  <div class="hsl" id="newsList"></div>
   <button class="btn sec" data-back>Vissza</button>
 </div>
 <div id="admst" class="scr bg">
@@ -410,7 +417,7 @@ const navL=((navigator.language||'en').slice(0,2)).toLowerCase();
 let L=I18N[save.lang]||I18N[navL]||I18N.en;
 function applyLang(){
   document.documentElement.lang=save.lang||(I18N[navL]?navL:'en');
-  $('bPlay').textContent=L.play;$('bApk').textContent=L.apk;$('bShop').textContent=L.shop;$('bHs').textContent=L.hsBtn;$('bSet').textContent=L.settings;$('bHelp').textContent=L.help;{const BI={"bPlay": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z'/%3E%3C/svg%3E\")", "bApk": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z'/%3E%3C/svg%3E\")", "bHs": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12v3h3v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A6 6 0 0 1 7.6 14 5 5 0 0 1 3 9V6h3zm0 5H5v1a3 3 0 0 0 1.2 2.4A7 7 0 0 1 6 10zm12 0v2a7 7 0 0 1-.2 1.4A3 3 0 0 0 19 9V8z'/%3E%3C/svg%3E\")", "bShop": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h2.2l.6 3H21l-2 8H8.2l.4 2H19v2H7L4.6 6H4zM9 20.5a1.5 1.5 0 1 0 0 .01zm9 0a1.5 1.5 0 1 0 0 .01z'/%3E%3C/svg%3E\")", "bSet": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z'/%3E%3C/svg%3E\")", "bHelp": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2zm2.1-7.8-.9.9c-.7.7-1.2 1.3-1.2 2.9h-2v-.5c0-1.1.4-2.1 1.2-2.8l1.2-1.3a1.9 1.9 0 0 0-1.4-3.3A2 2 0 0 0 10 8H8a4 4 0 0 1 8 0 3.2 3.2 0 0 1-.9 2.2z'/%3E%3C/svg%3E\")"};for(const k in BI){const b=$(k);if(b){b.classList.add('hi');const i=document.createElement('i');i.className='bi';i.style.setProperty('--ic',BI[k]);b.prepend(i)}}}
+  $('bPlay').textContent=L.play;$('bApk').textContent=L.apk;$('bShop').textContent=L.shop;$('bHs').textContent=L.hsBtn;$('bSet').textContent=L.settings;$('bHelp').textContent=L.help;try{refreshNewsDot()}catch(e){}{const BI={"bPlay": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z'/%3E%3C/svg%3E\")", "bApk": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z'/%3E%3C/svg%3E\")", "bHs": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 3h12v3h3v3a5 5 0 0 1-4.6 5A6 6 0 0 1 13 16.9V19h4v2H7v-2h4v-2.1A6 6 0 0 1 7.6 14 5 5 0 0 1 3 9V6h3zm0 5H5v1a3 3 0 0 0 1.2 2.4A7 7 0 0 1 6 10zm12 0v2a7 7 0 0 1-.2 1.4A3 3 0 0 0 19 9V8z'/%3E%3C/svg%3E\")", "bShop": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h2.2l.6 3H21l-2 8H8.2l.4 2H19v2H7L4.6 6H4zM9 20.5a1.5 1.5 0 1 0 0 .01zm9 0a1.5 1.5 0 1 0 0 .01z'/%3E%3C/svg%3E\")", "bSet": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z'/%3E%3C/svg%3E\")", "bHelp": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 16h-2v-2h2zm2.1-7.8-.9.9c-.7.7-1.2 1.3-1.2 2.9h-2v-.5c0-1.1.4-2.1 1.2-2.8l1.2-1.3a1.9 1.9 0 0 0-1.4-3.3A2 2 0 0 0 10 8H8a4 4 0 0 1 8 0 3.2 3.2 0 0 1-.9 2.2z'/%3E%3C/svg%3E\")"};for(const k in BI){const b=$(k);if(b){b.classList.add('hi');const i=document.createElement('i');i.className='bi';i.style.setProperty('--ic',BI[k]);b.prepend(i)}}}
   $('hLv').textContent=L.pickLvl;$('hHelp').textContent=L.help;$('hShop').textContent=L.shop;
   document.querySelectorAll('[data-back]').forEach(b=>b.textContent=L.back);
   ['help1','help2','help3','help4'].forEach(k=>$(k).innerHTML=L[k]);
@@ -1108,7 +1115,7 @@ function hzMesh(kind){
 function killHz(h){if(h.m){scene.remove(h.m);h.m.mats.forEach(m=>m.dispose());if(h.m.exc){scene.remove(h.m.exc);h.m.exc.material.dispose()}h.m=null}}
 
 /* ================= screens ================= */
-const screens=['menu','levels','shop','help','modal','hs','set','modes','tro','acct','admst'];
+const screens=['menu','levels','shop','help','modal','hs','set','modes','tro','acct','admst','news'];
 function show(id){
   {const f=$('fade');if(f){f.style.transition='none';f.style.opacity=1;requestAnimationFrame(()=>{f.style.transition='opacity .3s';f.style.opacity=0})}}
   if(id!=='shop'&&$('shop').classList.contains('on'))shopRevert();
@@ -1261,6 +1268,34 @@ function buildSet(){$('bStats').style.display=save.beta?'':'none';$('bAcct').tex
   document.querySelectorAll('#set .tabs').forEach(t=>{const k=t.dataset.k;t.querySelectorAll('button').forEach(b=>{const v=b.dataset.v;b.textContent=k==='gm'?(v==='hi'?L.gHi:v==='lo'?L.gLo:L.gAuto):(v==='1'?L.on:L.off);b.classList.toggle('on',String(SET()[k])===v);
     b.onclick=()=>{if(k==='gm'){SET().gm=v;resolveGfx(true);persist();location.reload();return}SET()[k]=+v;persist();AU.apply();applyGfx();muteIcon();buildSet()}})})}
 $('bHs').onclick=()=>{hsV.diff=save.diff||'n';buildHs();show('hs')};
+const CHG=[
+ {v:'1.31',d:'2026-12-18',p:{hu:['Újdonságok menü: itt látod, mi változott'],en:['News menu: see what has changed'],de:['Neuigkeiten-Menü: hier siehst du, was sich geändert hat']},a:['Beragadt „FIGYELEM!” felirat eltüntetése a bónusz elején']},
+ {v:'1.30',d:'2026-12-18',p:{hu:['Bónuszszakasz a királynő után: lődd szét a szorzókat, és többszöröződik az érméd','Tankos hordók: szétlőve 15 mp-ig tank harcol melletted','Találati reakciók: hátralökődő méhek, mézfoltok, hordószilánkok','Oktató az első pályán'],en:['Bonus stage after the queen: shoot the multipliers to multiply your coins','Tank barrels: break one and a tank fights beside you for 15 s','Hit reactions: knocked-back bees, honey splats, barrel shards','Tutorial on the first level'],de:['Bonusabschnitt nach der Königin: Schieß die Multiplikatoren und vervielfache deine Münzen','Panzerfässer: zerschossen kämpft 15 s ein Panzer an deiner Seite','Trefferreaktionen: zurückgestoßene Bienen, Honigflecken, Fasssplitter','Tutorial im ersten Level']},a:[]},
+ {v:'1.29',d:'2026-12-18',p:{hu:['A jobb sávban újra egységadó hordók vannak'],en:['Unit barrels are back on the right lane'],de:['Auf der rechten Spur gibt es wieder Einheitenfässer']},a:['Kapus rendszer kikapcsolva']},
+ {v:'1.28',d:'2026-12-17',p:{hu:[],en:[],de:[]},a:['Indulási hiba javítása (57-es béta: aposztróf a súgóban)']},
+ {v:'1.26',d:'2026-12-17',p:{hu:['Kapuk a jobb sávban (később visszavonva)'],en:['Gates on the right lane (later reverted)'],de:['Tore auf der rechten Spur (später zurückgenommen)']},a:[]},
+ {v:'1.25',d:'2026-12-17',p:{hu:['Folyamatos méháradat a királynőig','Nincs több élet: a csillagot a túlélő egységek adják','A +1 élet fejlesztés árát visszakaptad','Új napi szabály: Kevés egység','A miniboss nem dobja azt a képességet, ami már megvan'],en:['Continuous bee stream until the queen','No more lives: stars come from surviving units','The +1 life upgrade was refunded','New daily rule: Few units','Minibosses no longer drop a skill you already have'],de:['Durchgehender Bienenstrom bis zur Königin','Keine Leben mehr: Sterne gibt es für überlebende Einheiten','Das +1-Leben-Upgrade wurde erstattet','Neue Tagesregel: Wenige Einheiten','Minibosse lassen keine Fähigkeit mehr fallen, die du schon hast']},a:[]},
+ {v:'1.24',d:'2026-12-16',p:{hu:[],en:[],de:[]},a:['Admin statisztika képernyő javítása (azonosító-ütközés)','Kisebb torkolattűz a sörétesnél és mesterlövésznél','Robotok rakétatartó helyett puskát fognak']},
+ {v:'1.23',d:'2026-12-16',p:{hu:['Új, közelebbi kamera és világosabb pályák','Mézes hordók nagy számmal és világító jutalommal','Sebzésszámok és koponyás boss-életcsík'],en:['New closer camera and brighter levels','Honey barrels with big numbers and glowing rewards','Damage numbers and skull boss health bar'],de:['Neue, nähere Kamera und hellere Level','Honigfässer mit großen Zahlen und leuchtenden Belohnungen','Schadenszahlen und Totenkopf-Bosslebensleiste']},a:['Admin statisztika és használati jelzés (Firestore dev)']},
+ {v:'1.22',d:'2026-12-16',p:{hu:['Regisztráció felajánlása az első indításkor'],en:['Sign-up offer on first launch'],de:['Registrierungsangebot beim ersten Start']},a:[]},
+ {v:'1.21',d:'2026-12-16',p:{hu:['Világranglista'],en:['World leaderboard'],de:['Weltrangliste']},a:['Hibafigyelő (errors gyűjtemény)']},
+ {v:'1.20',d:'2026-12-16',p:{hu:['Weboldal: zeeapps.net, böngészős játékkal'],en:['Website: zeeapps.net, playable in the browser'],de:['Webseite: zeeapps.net, im Browser spielbar']},a:['A web csak az élő buildet kapja']},
+ {v:'1.19',d:'2026-12-16',p:{hu:['Fiók és felhőmentés'],en:['Account and cloud save'],de:['Konto und Cloud-Speicher']},a:[]},
+ {v:'1.18',d:'2026-12-16',p:{hu:[],en:[],de:[]},a:['Renderhiba javítása (instanceColor, three r128)']},
+ {v:'1.17',d:'2026-12-16',p:{hu:['Aktív képességek: Légicsapás, Mézbomba, Időlassítás','Többfázisú bossok','Új méhek: pajzsos, gyógyító, rabló, ásó'],en:['Active skills: Airstrike, Honey bomb, Slow time','Multi-phase bosses','New bees: shield, healer, thief, burrower'],de:['Aktive Fähigkeiten: Luftschlag, Honigbombe, Zeitlupe','Mehrphasige Bosse','Neue Bienen: Schild, Heiler, Dieb, Gräber']},a:[]},
+ {v:'1.16',d:'2026-12-16',p:{hu:['Játékmódok: Végtelen mód és Napi kihívás','Trófeák','Rétegzett zene, új effektek','Vállkiegészítők és napi ajánlat a boltban'],en:['Game modes: Endless and Daily challenge','Trophies','Layered music, new effects','Shoulder gear and daily deal in the shop'],de:['Spielmodi: Endlos und Tägliche Herausforderung','Trophäen','Mehrschichtige Musik, neue Effekte','Schulterausrüstung und Tagesangebot im Shop']},a:[]},
+ {v:'1.15',d:'2026-12-16',p:{hu:['Új alkalmazásikon'],en:['New app icon'],de:['Neues App-Symbol']},a:[]},
+ {v:'1.14',d:'2026-12-16',p:{hu:['Vegyes robotosztag négy robottípussal','Megújult bolt: festés, kiegészítők, fejlesztések, felpróbálás'],en:['Mixed robot squad with four robot types','Redesigned shop: paint, gear, upgrades, try-on'],de:['Gemischter Robotertrupp mit vier Robotertypen','Neuer Shop: Lack, Ausrüstung, Upgrades, Anprobe']},a:[]},
+ {v:'1.13',d:'2026-12-15',p:{hu:['20 pálya, bossok, fegyverek, robotosztag, bolt és ranglista: az első nagy kiadás'],en:['20 levels, bosses, weapons, robot squad, shop and leaderboard: the first big release'],de:['20 Level, Bosse, Waffen, Robotertrupp, Shop und Rangliste: das erste große Release']},a:[]}];
+
+const NWL={hu:{t:'Újdonságok',fix:'Hibajavítások és csiszolás',newT:v=>`Újdonságok · v${v}`},en:{t:'News',fix:'Bug fixes and polish',newT:v=>`What's new · v${v}`},de:{t:'Neuigkeiten',fix:'Fehlerbehebungen und Feinschliff',newT:v=>`Neu · v${v}`}};
+const NW=()=>NWL[save.lang]||NWL.en;
+function newsItems(e){const pub=(e.p[save.lang]||e.p.en||[]).map(x=>`<li>${x}</li>`);if(save.beta)return pub.concat(e.a.map(x=>`<li class="adm">🔧 ${x}</li>`));if(e.a.length)pub.push(`<li class="gen">${NW().fix}</li>`);return pub}
+function fmtD(d){try{return new Date(d+'T12:00:00').toLocaleDateString(save.lang==='hu'?'hu-HU':save.lang==='de'?'de-DE':'en-GB')}catch(e){return d}}
+function buildNews(){$('hNews').textContent='📰 '+NW().t;$('newsList').innerHTML=CHG.map(e=>`<div class="nv"><b>v${e.v}</b><small>${fmtD(e.d)}</small><ul>${newsItems(e).join('')}</ul></div>`).join('');save.newsSeen=CHG[0].v;persistRaw();refreshNewsDot()}
+function refreshNewsDot(){const b=$('bNews');if(b)b.innerHTML='📰 '+NW().t+(save.newsSeen!==CHG[0].v?' <b style="color:#ff4a3a">●</b>':'')}
+$('bNews').onclick=()=>{buildNews();show('news')};
+setTimeout(()=>{if(!save.newsSeen){save.newsSeen=CHG[0].v;persistRaw()}else if(save.newsSeen!==CHG[0].v&&state==='menu'&&$('menu').classList.contains('on')){const e=CHG[0];save.newsSeen=e.v;persistRaw();modal(NW().newT(e.v),`<ul style="text-align:left;margin:0;padding-left:18px">${newsItems(e).join('')}</ul>`,'OK',()=>show('menu'))}refreshNewsDot()},4200);
 $('bHelp').onclick=()=>show('help');
 const TICO={};function themeIco(i){return 'icons/lv'+(i+1)+'.jpg';const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');const TH2=THEMES[i];const gr=x.createLinearGradient(0,0,0,96);gr.addColorStop(0,TH2.top);gr.addColorStop(1,TH2.ground[0]);x.fillStyle=gr;x.beginPath();x.arc(48,48,48,0,7);x.fill();
   x.save();x.beginPath();x.arc(48,48,46,0,7);x.clip();const g2=(c2)=>x.fillStyle=c2;
