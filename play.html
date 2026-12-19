@@ -1269,6 +1269,7 @@ function buildSet(){$('bStats').style.display=save.beta?'':'none';$('bAcct').tex
     b.onclick=()=>{if(k==='gm'){SET().gm=v;resolveGfx(true);persist();location.reload();return}SET()[k]=+v;persist();AU.apply();applyGfx();muteIcon();buildSet()}})})}
 $('bHs').onclick=()=>{hsV.diff=save.diff||'n';buildHs();show('hs')};
 const CHG=[
+ {v:'1.36',d:'2026-12-19',p:{hu:['A földön járó bossok most a talpukon állnak az úton (nem lóg a lábuk az aszfaltba)'],en:['Ground bosses now stand on the road (no more legs sinking into the asphalt)'],de:['Bodenbosse stehen jetzt auf der Straße (keine Beine mehr im Asphalt)']},a:['setupBoss: half-height + fly flag; mini y = half*scaleY ha nem repülő']},
  {v:'1.35',d:'2026-12-19',p:{hu:['A rakétavető most már tényleg rendes színű','Javítva: a kisboss eltűnt, amikor különleges méhek is voltak a pályán'],en:['Rocket launcher finally has proper colours','Fixed: miniboss vanished when special bees were on the field'],de:['Raketenwerfer hat jetzt wirklich richtige Farben','Behoben: Miniboss verschwand, wenn Spezialbienen auf dem Feld waren']},a:['Normalizált (uint16) vertex-színek helyes kezelése a statikus modell-sütésben (fehér rakétavető oka)','VALÓDI OK: a különleges méhek (páncélos, ásó stb.) a kisboss modelljét mozgatták a saját helyükre (syncBees else-ág) — a folyamatos raj óta együtt vannak a bossal','Boss-láthatóság önellenőrzés + automatikus hibajelentés (bossvis)','CI: artifactok 1 napig maradnak']},
  {v:'1.34',d:'2026-12-19',p:{hu:['Légicsapás: a gépek a középső sáv elejétől a végéig szőnyegbombáznak, látható bombákkal','Mézbomba: igazi bombaként repül oda, ahol a legtöbb méh van (vagy a bossra), robban, és a boss is lelassul benne','Időlassítás: 5 mp, kék keret, a boss és a lövedékei is lelassulnak','A rakétavető rendes színt kapott','Eltűnő kisboss javítva'],en:['Airstrike: jets carpet-bomb the middle lane from start to end, with visible bombs','Honey bomb: thrown like a real bomb to the densest swarm (or the boss), explodes, and slows the boss too','Slow time: 5 s, blue frame, boss and projectiles slow down too','Rocket launcher has proper colours now','Fixed miniboss disappearing','Gunship renamed to Attack heli'],de:['Luftschlag: Flugzeuge bombardieren die mittlere Spur von Anfang bis Ende, mit sichtbaren Bomben','Honigbombe: fliegt wie eine echte Bombe zum dichtesten Schwarm (oder zum Boss), explodiert und verlangsamt auch den Boss','Zeitlupe: 5 s, blauer Rahmen, auch Boss und Geschosse werden langsamer','Raketenwerfer hat jetzt richtige Farben','Verschwindender Miniboss behoben']},a:['Valódi ok: DUSTC tömb 10 elemű, 11+. pályán undefined szín (themeI%len)','syncDying nem rejti el az új kisbosst','Boss láthatóság + NaN védelem']},
  {v:'1.33',d:'2026-12-19',p:{hu:[],en:[],de:[]},a:['A részecske-javítás hibájának javítása (pc nem elérhető a syncParts-ban)']},
@@ -2486,8 +2487,8 @@ function syncActors(t){
         if(L2.t<out&&g.parts.length<PCAP)g.parts.push({x:wx(bx),y:1,z:wz(by),vx:0,vy:0.5,vz:0,t:0.3,c:SMOKE2,s:0.25,gr:1.2,sm:1,add:0});
         if(!L2.boom&&L2.t>=out){L2.boom=1;shock(bx,by,80,'#ffffff',0.4);blast(bx,by,30)}if(L2.t>=L2.dur)e.lg=null}
       const wnd=e.wind>0?1+0.08*Math.sin(t*22):1,puff=bDef(e).atk==='puff'&&e.wind>0?1.35:1;
-      m.position.set(wx(bx),(e.kind==='queen'?1.8+Math.sin(t*2)*0.2:1.3+Math.sin(t*3)*0.15)+cl((-60-by)/500,0,1)*2+bh,wz(by));
-      m.scale.set(s*wnd*puff,s*(2-wnd)*puff,s*wnd*puff);
+      m.scale.set(s*wnd*puff,s*(2-wnd)*puff,s*wnd*puff);{const st0=bSet(e),gr=e.kind==='mini'&&st0&&!st0.fly&&st0.half;
+      m.position.set(wx(bx),(gr?st0.half*m.scale.y+0.03:e.kind==='queen'?1.8+Math.sin(t*2)*0.2:1.3+Math.sin(t*3)*0.15)+cl((-60-by)/500,0,1)*2+bh,wz(by))}
       const bs=bSet(e);if(bs&&bs.mats){const k=e.flash>0?0.22:e.wind>0?0.4+0.4*Math.sin(t*20):e.rage?0.35+0.25*Math.sin(t*8):0,col=e.flash>0?BHITC:e.wind>0?pcol(e.windC):RAGEC;bs.mats.forEach((mm,ii)=>{mm.emissive.copy(bs.baseE[ii]).lerp(col,k)});
         if(e.flash>0&&bs.acts&&bs.acts.hit&&!bs.cur&&g.t-(e.hitA||0)>1.6&&!(e.wind>0)){e.hitA=g.t;bPlay(bs,'hit',1.4)}}m.w.scale.x=flap;m.rotation.z=Math.sin(t*1.4)*0.08;
       if((e.visT=(e.visT||0)-dtA)<=0){e.visT=1;const bad=[];if(bs&&bs.pivot){let o=bs.pivot;while(o&&o!==scene){if(!o.visible){bad.push('hid:'+(o===bs.pivot?'pivot':o===m?'M':(o.name||o.type)));o.visible=true}o=o.parent}if(!o){bad.push('detached');m.add(bs.pivot)}let mc=0;bs.pivot.traverse(n=>{if(n.isMesh&&n.visible)mc++});if(!mc)bad.push('nomesh')}
@@ -2823,7 +2824,7 @@ function setupBoss(gltf,o){
   const find=re=>gltf.animations.find(a=>re.test(a.name)&&!/Death|Dead/.test(a.name));
   const acts={main:clip?mixer.clipAction(clip):null};
   for(const [k,re] of [['attack',/Attack|Bite_Front|Shoot|Punch|Headbutt/],['jump',/Jump(?!_?Idle|_?Land|_?To)/],['hit',/HitRe/]]){const c=find(re);if(c&&c!==clip)acts[k]=mixer.clipAction(c)}
-  const set={pivot,mixer,inner,wig:o.wiggle,clips:gltf.animations,main:clip,mats,baseE:mats.map(m=>m.emissive.clone()),acts,mv:o.mv};
+  const set={pivot,mixer,inner,wig:o.wiggle,clips:gltf.animations,main:clip,mats,baseE:mats.map(m=>m.emissive.clone()),acts,mv:o.mv,half:sz.y*s/2,fly:!!(o.queen||/Fly|Swim/.test(o.clip||'')||/wasp|Drone|Alien|Shark|Puffer/.test(o.f||''))};
   mixer.addEventListener('finished',ev=>{if(set.cur&&ev.action===set.cur&&acts.main){acts.main.reset().fadeIn(0.15).play();ev.action.fadeOut(0.15);set.cur=null}});
   return set;
 }
@@ -3081,7 +3082,7 @@ const _rm=refreshMenu;refreshMenu=function(){_rm();setTimeout(showUpd,300)};
 loadModels().then(()=>window.ZINTRO&&ZINTRO.ready());
 requestAnimationFrame(loop);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(g&&g.cols)[...g.cols.L,...g.cols.R].forEach(drawBlock)});
-window.__zb={WGEO,cam0:CAM0,look:LOOK,get save(){return save},CL:()=>CL,setSh:v=>{save.sh=v},ith:()=>({ITH,ITHDOG,WGEO,KB,KMV}),fx:()=>({composer,bloom,grade,ren,scene}),get g(){return g},startRun,get state(){return state},step:n=>{for(let i=0;i<n&&state==='play';i++)update(1/30)},atk:()=>{const b=bossAlive();if(b)attack(b);return g.haz.length},attack,tier,setState:v=>{state=v},spawn:(k,x,y)=>spawnBee(k,x,y),dbg:{beeOut:()=>beeOut,beeMat:()=>beeMat,bees:()=>beeIMs},skin:id=>{save.skin=id;buildKeepers();buildKeeperFrames()},cam:(z,y)=>{CAM0.set(0,y,z);LOOK.set(0,0,z-8)},camL:(a,b,c,d,e,f)=>{CAM0.set(a,b,c);LOOK.set(d,e,f)}};
+window.__zb={WGEO,bossSet,cam0:CAM0,look:LOOK,get save(){return save},CL:()=>CL,setSh:v=>{save.sh=v},ith:()=>({ITH,ITHDOG,WGEO,KB,KMV}),fx:()=>({composer,bloom,grade,ren,scene}),get g(){return g},startRun,get state(){return state},step:n=>{for(let i=0;i<n&&state==='play';i++)update(1/30)},atk:()=>{const b=bossAlive();if(b)attack(b);return g.haz.length},attack,tier,setState:v=>{state=v},spawn:(k,x,y)=>spawnBee(k,x,y),dbg:{beeOut:()=>beeOut,beeMat:()=>beeMat,bees:()=>beeIMs},skin:id=>{save.skin=id;buildKeepers();buildKeeperFrames()},cam:(z,y)=>{CAM0.set(0,y,z);LOOK.set(0,0,z-8)},camL:(a,b,c,d,e,f)=>{CAM0.set(a,b,c);LOOK.set(d,e,f)}};
 }
 </script>
 </body>
