@@ -1269,6 +1269,7 @@ function buildSet(){$('bStats').style.display=save.beta?'':'none';$('bAcct').tex
     b.onclick=()=>{if(k==='gm'){SET().gm=v;resolveGfx(true);persist();location.reload();return}SET()[k]=+v;persist();AU.apply();applyGfx();muteIcon();buildSet()}})})}
 $('bHs').onclick=()=>{hsV.diff=save.diff||'n';buildHs();show('hs')};
 const CHG=[
+ {v:'1.35',d:'2026-12-19',p:{hu:['A rakétavető most már tényleg rendes színű','Javítva: a kisboss eltűnt, amikor különleges méhek is voltak a pályán'],en:['Rocket launcher finally has proper colours','Fixed: miniboss vanished when special bees were on the field'],de:['Raketenwerfer hat jetzt wirklich richtige Farben','Behoben: Miniboss verschwand, wenn Spezialbienen auf dem Feld waren']},a:['Normalizált (uint16) vertex-színek helyes kezelése a statikus modell-sütésben (fehér rakétavető oka)','VALÓDI OK: a különleges méhek (páncélos, ásó stb.) a kisboss modelljét mozgatták a saját helyükre (syncBees else-ág) — a folyamatos raj óta együtt vannak a bossal','Boss-láthatóság önellenőrzés + automatikus hibajelentés (bossvis)','CI: artifactok 1 napig maradnak']},
  {v:'1.34',d:'2026-12-19',p:{hu:['Légicsapás: a gépek a középső sáv elejétől a végéig szőnyegbombáznak, látható bombákkal','Mézbomba: igazi bombaként repül oda, ahol a legtöbb méh van (vagy a bossra), robban, és a boss is lelassul benne','Időlassítás: 5 mp, kék keret, a boss és a lövedékei is lelassulnak','A rakétavető rendes színt kapott','Eltűnő kisboss javítva'],en:['Airstrike: jets carpet-bomb the middle lane from start to end, with visible bombs','Honey bomb: thrown like a real bomb to the densest swarm (or the boss), explodes, and slows the boss too','Slow time: 5 s, blue frame, boss and projectiles slow down too','Rocket launcher has proper colours now','Fixed miniboss disappearing','Gunship renamed to Attack heli'],de:['Luftschlag: Flugzeuge bombardieren die mittlere Spur von Anfang bis Ende, mit sichtbaren Bomben','Honigbombe: fliegt wie eine echte Bombe zum dichtesten Schwarm (oder zum Boss), explodiert und verlangsamt auch den Boss','Zeitlupe: 5 s, blauer Rahmen, auch Boss und Geschosse werden langsamer','Raketenwerfer hat jetzt richtige Farben','Verschwindender Miniboss behoben']},a:['Valódi ok: DUSTC tömb 10 elemű, 11+. pályán undefined szín (themeI%len)','syncDying nem rejti el az új kisbosst','Boss láthatóság + NaN védelem']},
  {v:'1.33',d:'2026-12-19',p:{hu:[],en:[],de:[]},a:['A részecske-javítás hibájának javítása (pc nem elérhető a syncParts-ban)']},
  {v:'1.32',d:'2026-12-18',p:{hu:[],en:[],de:[]},a:['Részecske-hiba javítása (syncParts: hiányzó szín, 11. pálya)','Szövegként megadott részecskeszínek helyes kezelése']},
@@ -2478,7 +2479,7 @@ function syncActors(t){
       const s=e.r*S*1.9*pop,ry=Math.sin(t*2+e.ph)*0.25;
       setM(beeIM,n,wx(e.x),y,wz(e.y),0,ry,0,s,s,s);
       setM(beeWing,n,wx(e.x),y,wz(e.y),0,ry,0,s*flap,s,s);n++;
-    }else{
+    }else if(e.kind==='mini'||e.kind==='queen'){
       const m=e.kind==='queen'?queenM:miniM,s=e.r*S*1.6*pop;m.visible=true;if(!isFinite(e.x)||!isFinite(e.y)){e.x=180;e.y=115}
       let bx=e.x,by=e.y,bh=e.vh||0;
       if(e.lg){const L2=e.lg;L2.t+=dtA;const out=L2.hit,f=L2.t<out?L2.t/out:L2.t<out+0.1?1:Math.max(0,1-(L2.t-out-0.1)/(L2.dur-out-0.1));const ee=f*f*(3-2*f);bx=e.x+(L2.x1-e.x)*ee;by=e.y+(L2.y1-e.y)*ee;bh+=Math.sin(PI*Math.min(1,L2.t/out)*0.5+(L2.t<out?0:PI/2))*L2.arc*(L2.t<out?1:f);
@@ -2489,6 +2490,9 @@ function syncActors(t){
       m.scale.set(s*wnd*puff,s*(2-wnd)*puff,s*wnd*puff);
       const bs=bSet(e);if(bs&&bs.mats){const k=e.flash>0?0.22:e.wind>0?0.4+0.4*Math.sin(t*20):e.rage?0.35+0.25*Math.sin(t*8):0,col=e.flash>0?BHITC:e.wind>0?pcol(e.windC):RAGEC;bs.mats.forEach((mm,ii)=>{mm.emissive.copy(bs.baseE[ii]).lerp(col,k)});
         if(e.flash>0&&bs.acts&&bs.acts.hit&&!bs.cur&&g.t-(e.hitA||0)>1.6&&!(e.wind>0)){e.hitA=g.t;bPlay(bs,'hit',1.4)}}m.w.scale.x=flap;m.rotation.z=Math.sin(t*1.4)*0.08;
+      if((e.visT=(e.visT||0)-dtA)<=0){e.visT=1;const bad=[];if(bs&&bs.pivot){let o=bs.pivot;while(o&&o!==scene){if(!o.visible){bad.push('hid:'+(o===bs.pivot?'pivot':o===m?'M':(o.name||o.type)));o.visible=true}o=o.parent}if(!o){bad.push('detached');m.add(bs.pivot)}let mc=0;bs.pivot.traverse(n=>{if(n.isMesh&&n.visible)mc++});if(!mc)bad.push('nomesh')}
+        const p=m.position;if(![p.x,p.y,p.z,m.scale.x,m.scale.y].every(isFinite)||m.scale.x<=0)bad.push('xf:'+[p.x,p.y,p.z,m.scale.x].map(v=>+(+v).toFixed(2)).join('/'));
+        if(bad.length&&!e.visLog){e.visLog=1;logErr('bossvis '+e.kind+' L'+g.lvl+' w'+g.wave+' y'+Math.round(e.y)+': '+bad.join(','))}}
     }
   }
   beeIM.count=beeWing.count=n;beeIM.instanceMatrix.needsUpdate=beeWing.instanceMatrix.needsUpdate=true;
@@ -2559,7 +2563,7 @@ function colorParts(o,geo,colFn){
   const n=geo.attributes.position.count,c=new Float32Array(n*3);
   const groups=geo.groups.length?geo.groups:[{start:0,count:n,materialIndex:0}];
   for(const gr of groups){const m=mats[gr.materialIndex||0],col=colFn(m);for(let i=gr.start;i<Math.min(n,gr.start+gr.count);i++){c[i*3]=col.r;c[i*3+1]=col.g;c[i*3+2]=col.b}}
-  const vc=geo.attributes.color;if(vc&&vc.count===n)for(let i=0;i<n;i++){c[i*3]*=vc.getX(i);c[i*3+1]*=vc.getY(i);c[i*3+2]*=vc.getZ(i)}
+  const vc=geo.attributes.color;if(vc&&vc.count===n){const A=vc.array,k=vc.normalized?(A instanceof Uint16Array?1/65535:A instanceof Uint8Array?1/255:A instanceof Int16Array?1/32767:A instanceof Int8Array?1/127:1):1;for(let i=0;i<n;i++){c[i*3]*=vc.getX(i)*k;c[i*3+1]*=vc.getY(i)*k;c[i*3+2]*=vc.getZ(i)*k}}
   return c;
 }
 function partsToGeo(parts){
@@ -3077,7 +3081,7 @@ const _rm=refreshMenu;refreshMenu=function(){_rm();setTimeout(showUpd,300)};
 loadModels().then(()=>window.ZINTRO&&ZINTRO.ready());
 requestAnimationFrame(loop);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(g&&g.cols)[...g.cols.L,...g.cols.R].forEach(drawBlock)});
-window.__zb={cam0:CAM0,look:LOOK,get save(){return save},CL:()=>CL,setSh:v=>{save.sh=v},ith:()=>({ITH,ITHDOG,WGEO,KB,KMV}),fx:()=>({composer,bloom,grade,ren,scene}),get g(){return g},startRun,get state(){return state},step:n=>{for(let i=0;i<n&&state==='play';i++)update(1/30)},atk:()=>{const b=bossAlive();if(b)attack(b);return g.haz.length},attack,tier,setState:v=>{state=v},spawn:(k,x,y)=>spawnBee(k,x,y),dbg:{beeOut:()=>beeOut,beeMat:()=>beeMat,bees:()=>beeIMs},skin:id=>{save.skin=id;buildKeepers();buildKeeperFrames()},cam:(z,y)=>{CAM0.set(0,y,z);LOOK.set(0,0,z-8)},camL:(a,b,c,d,e,f)=>{CAM0.set(a,b,c);LOOK.set(d,e,f)}};
+window.__zb={WGEO,cam0:CAM0,look:LOOK,get save(){return save},CL:()=>CL,setSh:v=>{save.sh=v},ith:()=>({ITH,ITHDOG,WGEO,KB,KMV}),fx:()=>({composer,bloom,grade,ren,scene}),get g(){return g},startRun,get state(){return state},step:n=>{for(let i=0;i<n&&state==='play';i++)update(1/30)},atk:()=>{const b=bossAlive();if(b)attack(b);return g.haz.length},attack,tier,setState:v=>{state=v},spawn:(k,x,y)=>spawnBee(k,x,y),dbg:{beeOut:()=>beeOut,beeMat:()=>beeMat,bees:()=>beeIMs},skin:id=>{save.skin=id;buildKeepers();buildKeeperFrames()},cam:(z,y)=>{CAM0.set(0,y,z);LOOK.set(0,0,z-8)},camL:(a,b,c,d,e,f)=>{CAM0.set(a,b,c);LOOK.set(d,e,f)}};
 }
 </script>
 </body>
