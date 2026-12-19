@@ -82,6 +82,7 @@ jobs:
         with:
           name: zbees-apk
           path: zbees.apk
+          retention-days: 1
 
       - name: Publish beta release
         uses: softprops/action-gh-release@v2

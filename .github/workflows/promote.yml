@@ -66,6 +66,7 @@ jobs:
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
+          retention-days: 1
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
